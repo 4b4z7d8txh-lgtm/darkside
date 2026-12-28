@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Levels are never coloured good or bad: one hue for "you", one for
+ * "other people", greys for the comparison group. Every pair below passes WCAG AA.
+ */
+:root {
+  color-scheme: light dark;
+
+  --canvas: #f2f5f4;
+  --surface: #ffffff;
+  --sunken: #e6ecea;
+  --ink: #13201d;
+  --muted: #4b5b56;
+  --line: #cdd7d3;
+  --control: #74857f;
+  --brand: #0b5c4d;
+  --brand-strong: #084438;
+  --brand-ink: #ffffff;
+  --brand-soft: #d6e9e3;
+  --note-bg: #fdf3dc;
+  --note-ink: #3a2c05;
+  --note-line: #d9b45a;
+  --care-bg: #fbe9e4;
+  --care-ink: #4a1c12;
+  --care-line: #c9705a;
+  --danger: #a3281a;
+  --danger-ink: #ffffff;
+  --chart-you: #00806a;
+  --chart-others: #d0600f;
+  --chart-group: #8a9a94;
+  --chart-grid: #dde4e1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #0d1412;
+    --surface: #151d1b;
+    --sunken: #0a100f;
+    --ink: #e8efec;
+    --muted: #a7b6b0;
+    --line: #2b3835;
+    --control: #74867f;
+    --brand: #7cd0bb;
+    --brand-strong: #a5e3d3;
+    --brand-ink: #06221c;
+    --brand-soft: #17352e;
+    --note-bg: #2c2410;
+    --note-ink: #f3e6c3;
+    --note-line: #7d6526;
+    --care-bg: #321c17;
+    --care-ink: #f8ddd5;
+    --care-line: #b86752;
+    --danger: #ff9c8c;
+    --danger-ink: #2c0a05;
+    --chart-you: #2fa58b;
+    --chart-others: #d9772f;
+    --chart-group: #7f908a;
+    --chart-grid: #26322f;
+  }
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-note: var(--note-bg);
+  --color-note-ink: var(--note-ink);
+  --color-note-line: var(--note-line);
+  --color-care: var(--care-bg);
+  --color-care-ink: var(--care-ink);
+  --color-care-line: var(--care-line);
+  --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
+  --color-chart-you: var(--chart-you);
+  --color-chart-others: var(--chart-others);
+  --color-chart-group: var(--chart-group);
+
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1rem;
+  --radius-control: 0.625rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-block: 1.5rem;
+  }
+
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  /* One focus style everywhere, visible on every background. */
+  :focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+
+  /* Focus is sent to headings and messages by script. They aren't controls. */
+  [tabindex="-1"]:focus-visible {
+    outline: none;
+  }
+
+  ::selection {
+    background: var(--brand-soft);
+    color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Long-form text keeps a readable measure. */
+  .prose-measure {
+    max-width: 68ch;
+  }
+
+  .link {
+    color: var(--brand);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-thickness 120ms ease-out;
+  }
+
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+}

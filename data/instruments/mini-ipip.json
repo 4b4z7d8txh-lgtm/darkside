@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "id": "mini-ipip",
+  "version": "1.0.0",
+  "mode": "live",
+  "language": "en",
+  "family": "context",
+  "name": "Big Five, short form",
+  "shortName": "Mini-IPIP",
+  "minutes": 3,
+  "measures": "Five broad traits: outgoingness, warmth, orderliness, emotional ups and downs, and imagination. Useful as context.",
+  "citation": "donnellan-2006",
+  "licence": {
+    "status": "public-domain",
+    "note": "International Personality Item Pool. The items are in the public domain and can be copied, edited and used for any purpose.",
+    "checkBeforeLaunch": false
+  },
+  "itemTextSource": {
+    "status": "verified",
+    "checkedOn": "2026-12-28",
+    "sources": [
+      "cotgreave-wolf-2024"
+    ],
+    "summary": "All 20 items, their traits and the reverse-keyed marks were copied by script from Table 1 of an open-access article. “I” was added in front of each item, which the item pool allows."
+  },
+  "instructions": "How well does each statement describe you as you are now? Answer for how you usually are, not how you would like to be.",
+  "instructionsSource": "own-wording",
+  "responseScale": {
+    "min": 1,
+    "max": 5,
+    "minLabel": "Very inaccurate",
+    "maxLabel": "Very accurate",
+    "source": "andreassen-2014"
+  },
+  "itemOrder": "fixed",
+  "items": [
+    {
+      "id": "mini-01",
+      "number": 1,
+      "text": "I am the life of the party.",
+      "reverse": false
+    },
+    {
+      "id": "mini-02",
+      "number": 2,
+      "text": "I sympathize with others’ feelings.",
+      "reverse": false
+    },
+    {
+      "id": "mini-03",
+      "number": 3,
+      "text": "I get chores done right away.",
+      "reverse": false
+    },
+    {
+      "id": "mini-04",
+      "number": 4,
+      "text": "I have frequent mood swings.",
+      "reverse": false
+    },
+    {
+      "id": "mini-05",
+      "number": 5,
+      "text": "I have a vivid imagination.",
+      "reverse": false
+    },
+    {
+      "id": "mini-06",
+      "number": 6,
+      "text": "I don’t talk a lot.",
+      "reverse": true
+    },
+    {
+      "id": "mini-07",
+      "number": 7,
+      "text": "I am not interested in other people’s problems.",
+      "reverse": true
+    },
+    {
+      "id": "mini-08",
+      "number": 8,
+      "text": "I often forget to put things back in their proper place.",
+      "reverse": true
+    },
+    {
+      "id": "mini-09",
+      "number": 9,
+      "text": "I am relaxed most of the time.",
+      "reverse": true
+    },
+    {
+      "id": "mini-10",
+      "number": 10,
+      "text": "I am not interested in abstract ideas.",
+      "reverse": true
+    },
+    {
+      "id": "mini-11",
+      "number": 11,
+      "text": "I talk to a lot of different people at parties.",
+      "reverse": false
+    },
+    {
+      "id": "mini-12",
+      "number": 12,
+      "text": "I feel others’ emotions.",
+      "reverse": false
+    },
+    {
+      "id": "mini-13",
+      "number": 13,
+      "text": "I like order.",
+      "reverse": false
+    },
+    {
+      "id": "mini-14",
+      "number": 14,
+      "text": "I get upset easily.",
+      "reverse": false
+    },
+    {
+      "id": "mini-15",
+      "number": 15,
+      "text": "I have difficulty understanding abstract ideas.",
+      "reverse": true
+    },
+    {
+      "id": "mini-16",
+      "number": 16,
+      "text": "I keep in the background.",
+      "reverse": true
+    },
+    {
+      "id": "mini-17",
+      "number": 17,
+      "text": "I am not really interested in others.",
+      "reverse": true
+    },
+    {
+      "id": "mini-18",
+      "number": 18,
+      "text": "I make a mess of things.",
+      "reverse": true
+    },
+    {
+      "id": "mini-19",
+      "number": 19,
+      "text": "I seldom feel blue.",
+      "reverse": true
+    },
+    {
+      "id": "mini-20",
+      "number": 20,
+      "text": "I do not have a good imagination.",
+      "reverse": true
+    }
+  ],
+  "subscales": [
+    {
+      "id": "extraversion",
+      "construct": "extraversion",
+      "name": "Extraversion",
+      "itemIds": [
+        "mini-01",
+        "mini-06",
+        "mini-11",
+        "mini-16"
+      ]
+    },
+    {
+      "id": "agreeableness",
+      "construct": "agreeableness",
+      "name": "Agreeableness",
+      "itemIds": [
+        "mini-02",
+        "mini-07",
+        "mini-12",
+        "mini-17"
+      ]
+    },
+    {
+      "id": "conscientiousness",
+      "construct": "conscientiousness",
+      "name": "Conscientiousness",
+      "itemIds": [
+        "mini-03",
+        "mini-08",
+        "mini-13",
+        "mini-18"
+      ]
+    },
+    {
+      "id": "neuroticism",
+      "construct": "neuroticism",
+      "name": "Neuroticism",
+      "itemIds": [
+        "mini-04",
+        "mini-09",
+        "mini-14",
+        "mini-19"
+      ]
+    },
+    {
+      "id": "intellect",
+      "construct": "intellect",
+      "name": "Intellect/Imagination",
+      "itemIds": [
+        "mini-05",
+        "mini-10",
+        "mini-15",
+        "mini-20"
+      ]
+    }
+  ],
+  "scoring": {
+    "method": "mean",
+    "missing": "require-all",
+    "source": "donnellan-2006"
+  },
+  "norms": [
+    {
+      "id": "mini-extraversion-no",
+      "subscaleId": "extraversion",
+      "primary": true,
+      "metric": "sum",
+      "mean": 14.08,
+      "sd": 3.5,
+      "n": 1124,
+      "reliability": {
+        "value": 0.78,
+        "kind": "alpha"
+      },
+      "sample": {
+        "label": "Norwegian employees",
+        "description": "1,124 employed people in Norway, sampled to represent the national workforce.",
+        "country": "Norway",
+        "language": "Not stated",
+        "representative": true
+      },
+      "source": "andreassen-2014"
+    },
+    {
+      "id": "mini-agreeableness-no",
+      "subscaleId": "agreeableness",
+      "primary": true,
+      "metric": "sum",
+      "mean": 16.96,
+      "sd": 2.71,
+      "n": 1124,
+      "reliability": {
+        "value": 0.75,
+        "kind": "alpha"
+      },
+      "sample": {
+        "label": "Norwegian employees",
+        "description": "1,124 employed people in Norway, sampled to represent the national workforce.",
+        "country": "Norway",
+        "language": "Not stated",
+        "representative": true
+      },
+      "source": "andreassen-2014"
+    },
+    {
+      "id": "mini-conscientiousness-no",
+      "subscaleId": "conscientiousness",
+      "primary": true,
+      "metric": "sum",
+      "mean": 16.56,
+      "sd": 2.74,
+      "n": 1124,
+      "reliability": {
+        "value": 0.66,
+        "kind": "alpha"
+      },
+      "sample": {
+        "label": "Norwegian employees",
+        "description": "1,124 employed people in Norway, sampled to represent the national workforce.",
+        "country": "Norway",
+        "language": "Not stated",
+        "representative": true
+      },
+      "source": "andreassen-2014"
+    },
+    {
+      "id": "mini-neuroticism-no",
+      "subscaleId": "neuroticism",
+      "primary": true,
+      "metric": "sum",
+      "mean": 10.62,
+      "sd": 3.32,
+      "n": 1124,
+      "reliability": {
+        "value": 0.66,
+        "kind": "alpha"
+      },
+      "sample": {
+        "label": "Norwegian employees",
+        "description": "1,124 employed people in Norway, sampled to represent the national workforce.",
+        "country": "Norway",
+        "language": "Not stated",
+        "representative": true
+      },
+      "source": "andreassen-2014"
+    },
+    {
+      "id": "mini-intellect-no",
+      "subscaleId": "intellect",
+      "primary": true,
+      "metric": "sum",
+      "mean": 13.99,
+      "sd": 3.24,
+      "n": 1124,
+      "reliability": {
+        "value": 0.67,
+        "kind": "alpha"
+      },
+      "sample": {
+        "label": "Norwegian employees",
+        "description": "1,124 employed people in Norway, sampled to represent the national workforce.",
+        "country": "Norway",
+        "language": "Not stated",
+        "representative": true
+      },
+      "source": "andreassen-2014"
+    }
+  ],
+  "retest": [],
+  "attentionChecks": [
+    {
+      "id": "mini-ipip-check-1",
+      "text": "This one only checks that the page is being read. Please choose 4.",
+      "expected": 4,
+      "afterItem": 10
+    }
+  ],
+  "quality": {
+    "minSecondsPerItem": 3,
+    "flagNoVariance": true,
+    "source": "zettler-2025"
+  },
+  "supportTriggers": [],
+  "limits": [
+    "Each trait is measured with four statements, so the error bands are wide.",
+    "The comparison group is from Norway. Averages in your country may differ."
+  ],
+  "limitSources": [
+    "andreassen-2014"
+  ]
+}

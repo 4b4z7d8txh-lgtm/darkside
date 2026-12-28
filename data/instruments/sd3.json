@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "id": "sd3",
+  "version": "1.0.0",
+  "mode": "live",
+  "language": "en",
+  "family": "dark-traits",
+  "name": "Short Dark Triad",
+  "shortName": "SD3",
+  "minutes": 4,
+  "measures": "Three traits: strategic use of others, self-importance, and cold-hearted impulsiveness.",
+  "citation": "jones-paulhus-2014",
+  "licence": {
+    "status": "unclear",
+    "note": "Published in a subscription journal and widely reprinted for research. We found no statement that allows public or commercial use. Ask the authors or the publisher before a public launch.",
+    "checkBeforeLaunch": true
+  },
+  "itemTextSource": {
+    "status": "verified",
+    "checkedOn": "2026-12-28",
+    "sources": [
+      "copkova-safar-2021"
+    ],
+    "summary": "All 27 English items and the five reverse-keyed items were copied by script from the appendix of an open-access validation study that prints the original wording. Two further reprints agree. The original article was not accessible to us."
+  },
+  "instructions": "Please indicate how much you agree with each of the following statements.",
+  "instructionsSource": "copkova-safar-2021",
+  "responseScale": {
+    "min": 1,
+    "max": 5,
+    "minLabel": "Disagree strongly",
+    "maxLabel": "Agree strongly",
+    "source": "copkova-safar-2021"
+  },
+  "itemOrder": "fixed",
+  "items": [
+    {
+      "id": "sd3-01",
+      "number": 1,
+      "text": "It’s not wise to tell your secrets.",
+      "reverse": false
+    },
+    {
+      "id": "sd3-02",
+      "number": 2,
+      "text": "I like to use clever manipulation to get my way.",
+      "reverse": false
+    },
+    {
+      "id": "sd3-03",
+      "number": 3,
+      "text": "Whatever it takes, you must get the important people on your side.",
+      "reverse": false
+    },
+    {
+      "id": "sd3-04",
+      "number": 4,
+      "text": "Avoid direct conflict with others because they may be useful in the future.",
+      "reverse": false
+    },
+    {
+      "id": "sd3-05",
+      "number": 5,
+      "text": "It’s wise to keep track of information that you can use against people later.",
+      "reverse": false
+    },
+    {
+      "id": "sd3-06",
+      "number": 6,
+      "text": "You should wait for the right time to get back at people.",
+      "reverse": false
+    },
+    {
+      "id": "sd3-07",
+      "number": 7,
+      "text": "There are things you should hide from other people to preserve your reputation.",
+      "reverse": false
+    },
+    {
+      "id": "sd3-08",
+      "number": 8,
+      "text": "Make sure your plans benefit yourself, not others.",
+      "reverse": false
+    },
+    {
+      "id": "sd3-09",
+      "number": 9,
+      "text": "Most people can be manipulated.",
+      "reverse": false
+    },
+    {
+      "id": "sd3-10",
+      "number": 10,
+      "text": "People see me as a natural leader.",
+      "reverse": false
+    },
+    {
+      "id": "sd3-11",
+      "number": 11,
+      "text": "I hate being the center of attention.",
+      "reverse": true
+    },
+    {
+      "id": "sd3-12",
+      "number": 12,
+      "text": "Many group activities tend to be dull without me.",
+      "reverse": false
+    },
+    {
+      "id": "sd3-13",
+      "number": 13,
+      "text": "I know that I am special because everyone keeps telling me so.",
+      "reverse": false
+    },
+    {
+      "id": "sd3-14",
+      "number": 14,
+      "text": "I like to get acquainted with important people.",
+      "reverse": false
+    },
+    {
+      "id": "sd3-15",
+      "number": 15,
+      "text": "I feel embarrassed if someone compliments me.",
+      "reverse": true
+    },
+    {
+      "id": "sd3-16",
+      "number": 16,
+      "text": "I have been compared to famous people.",
+      "reverse": false
+    },
+    {
+      "id": "sd3-17",
+      "number": 17,
+      "text": "I am an average person.",
+      "reverse": true
+    },
+    {
+      "id": "sd3-18",
+      "number": 18,
+      "text": "I insist on getting the respect I deserve.",
+      "reverse": false
+    },
+    {
+      "id": "sd3-19",
+      "number": 19,
+      "text": "I like to get revenge on authorities.",
+      "reverse": false
+    },
+    {
+      "id": "sd3-20",
+      "number": 20,
+      "text": "I avoid dangerous situations.",
+      "reverse": true
+    },
+    {
+      "id": "sd3-21",
+      "number": 21,
+      "text": "Payback needs to be quick and nasty.",
+      "reverse": false
+    },
+    {
+      "id": "sd3-22",
+      "number": 22,
+      "text": "People often say I’m out of control.",
+      "reverse": false
+    },
+    {
+      "id": "sd3-23",
+      "number": 23,
+      "text": "It’s true that I can be mean to others.",
+      "reverse": false
+    },
+    {
+      "id": "sd3-24",
+      "number": 24,
+      "text": "People who mess with me always regret it.",
+      "reverse": false
+    },
+    {
+      "id": "sd3-25",
+      "number": 25,
+      "text": "I have never gotten into trouble with the law.",
+      "reverse": true,
+      "topics": [
+        "law"
+      ]
+    },
+    {
+      "id": "sd3-26",
+      "number": 26,
+      "text": "I enjoy having sex with people I hardly know.",
+      "reverse": false,
+      "topics": [
+        "sex"
+      ]
+    },
+    {
+      "id": "sd3-27",
+      "number": 27,
+      "text": "I’ll say anything to get what I want.",
+      "reverse": false
+    }
+  ],
+  "subscales": [
+    {
+      "id": "machiavellianism",
+      "construct": "machiavellianism",
+      "name": "Machiavellianism",
+      "itemIds": [
+        "sd3-01",
+        "sd3-02",
+        "sd3-03",
+        "sd3-04",
+        "sd3-05",
+        "sd3-06",
+        "sd3-07",
+        "sd3-08",
+        "sd3-09"
+      ]
+    },
+    {
+      "id": "narcissism",
+      "construct": "narcissism",
+      "name": "Narcissism",
+      "itemIds": [
+        "sd3-10",
+        "sd3-11",
+        "sd3-12",
+        "sd3-13",
+        "sd3-14",
+        "sd3-15",
+        "sd3-16",
+        "sd3-17",
+        "sd3-18"
+      ]
+    },
+    {
+      "id": "psychopathy",
+      "construct": "psychopathy",
+      "name": "Psychopathy",
+      "itemIds": [
+        "sd3-19",
+        "sd3-20",
+        "sd3-21",
+        "sd3-22",
+        "sd3-23",
+        "sd3-24",
+        "sd3-25",
+        "sd3-26",
+        "sd3-27"
+      ]
+    }
+  ],
+  "scoring": {
+    "method": "mean",
+    "missing": "require-all",
+    "source": "jones-paulhus-2014"
+  },
+  "norms": [
+    {
+      "id": "sd3-machiavellianism-na-pooled",
+      "subscaleId": "machiavellianism",
+      "primary": true,
+      "metric": "sum",
+      "mean": 25.16,
+      "sd": 6.11,
+      "n": 12876,
+      "reliability": {
+        "value": 0.71,
+        "kind": "alpha",
+        "note": "Lowest value in the range reported for the original scale (.71 to .76)."
+      },
+      "sample": {
+        "label": "US and Canadian adults and students",
+        "description": "Twelve samples from ten published studies, pooled. Average ages run from 19 to 39, so this group is younger than the general public.",
+        "country": "USA and Canada",
+        "language": "English",
+        "representative": false
+      },
+      "source": "knitter-2025",
+      "derivation": "Recomputed from the sample-level means and SDs in Table 1. See data/norm-sources/sd3-samples.json."
+    },
+    {
+      "id": "sd3-narcissism-na-pooled",
+      "subscaleId": "narcissism",
+      "primary": true,
+      "metric": "sum",
+      "mean": 24.64,
+      "sd": 6.13,
+      "n": 13467,
+      "reliability": {
+        "value": 0.68,
+        "kind": "alpha",
+        "note": "Lowest value in the range reported for the original scale (.68 to .78)."
+      },
+      "sample": {
+        "label": "US and Canadian adults and students",
+        "description": "Thirteen samples from eleven published studies, pooled. Average ages run from 19 to 39, so this group is younger than the general public.",
+        "country": "USA and Canada",
+        "language": "English",
+        "representative": false
+      },
+      "source": "knitter-2025",
+      "derivation": "Recomputed from the sample-level means and SDs in Table 1. See data/norm-sources/sd3-samples.json."
+    },
+    {
+      "id": "sd3-psychopathy-na-pooled",
+      "subscaleId": "psychopathy",
+      "primary": true,
+      "metric": "sum",
+      "mean": 17.43,
+      "sd": 5.72,
+      "n": 12876,
+      "reliability": {
+        "value": 0.72,
+        "kind": "alpha",
+        "note": "Lowest value in the range reported for the original scale (.72 to .77)."
+      },
+      "sample": {
+        "label": "US and Canadian adults and students",
+        "description": "Twelve samples from ten published studies, pooled. Average ages run from 19 to 39, so this group is younger than the general public.",
+        "country": "USA and Canada",
+        "language": "English",
+        "representative": false
+      },
+      "source": "knitter-2025",
+      "derivation": "Recomputed from the sample-level means and SDs in Table 1. See data/norm-sources/sd3-samples.json."
+    }
+  ],
+  "retest": [
+    {
+      "value": 0.9,
+      "interval": "12 days",
+      "note": "Median across the three scales, N = 500.",
+      "source": "dragostinov-mottus-2023"
+    }
+  ],
+  "attentionChecks": [
+    {
+      "id": "sd3-check-1",
+      "text": "This one only checks that the page is being read. Please choose 2.",
+      "expected": 2,
+      "afterItem": 14
+    }
+  ],
+  "quality": {
+    "minSecondsPerItem": 3,
+    "flagNoVariance": true,
+    "source": "zettler-2025"
+  },
+  "supportTriggers": [],
+  "limits": [
+    "In a pooled analysis of eleven studies the three-scale structure did not fit well, and the Machiavellianism and psychopathy scales overlapped heavily. Read those two together."
+  ],
+  "limitSources": [
+    "knitter-2025",
+    "dragostinov-mottus-2023"
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "id": "d35",
+  "version": "1.0.0",
+  "mode": "live",
+  "language": "en",
+  "family": "dark-core",
+  "name": "Dark Factor of Personality, medium form",
+  "shortName": "D35",
+  "minutes": 5,
+  "measures": "One overall tendency: putting your own gain first when it costs other people, and finding reasons why that is fine.",
+  "citation": "moshagen-2020",
+  "licence": {
+    "status": "non-commercial",
+    "note": "The authors allow free use for non-commercial research and education. Commercial use needs their agreement. We could only see this statement through search excerpts, so check it before a public launch.",
+    "checkBeforeLaunch": true
+  },
+  "itemTextSource": {
+    "status": "incomplete",
+    "checkedOn": "2026-12-28",
+    "sources": [
+      "zettler-2025",
+      "wang-2022",
+      "tiwari-2021"
+    ],
+    "summary": "Two of the 35 items could not be confirmed. The wording of the other 33 is official, and which items belong to this form was pieced together from two studies. The missing two must be reverse-keyed, because the form has 17 reverse-keyed items and we confirmed 15. The authors stopped offering this form on their own site in 2023."
+  },
+  "instructions": "Please read each statement and decide how much you agree or disagree with that statement. Note that there are no “correct” or “incorrect” answers to the statements. Please answer every statement, even if you are not completely sure of your response. If not specified otherwise, the items refer to your behavior (towards others) in general.",
+  "instructionsSource": "zettler-2025",
+  "responseScale": {
+    "min": 1,
+    "max": 5,
+    "minLabel": "Strongly disagree",
+    "maxLabel": "Strongly agree",
+    "source": "zettler-2025"
+  },
+  "itemOrder": "random",
+  "items": [
+    {
+      "id": "d-01",
+      "number": 1,
+      "text": "It is hard for me to see someone suffering.",
+      "reverse": true
+    },
+    {
+      "id": "d-02",
+      "number": 2,
+      "text": "Payback needs to be quick and nasty.",
+      "reverse": false
+    },
+    {
+      "id": "d-03",
+      "number": 3,
+      "text": "All in all, it is better to be humble and honest than important and dishonest.",
+      "reverse": true
+    },
+    {
+      "id": "d-04",
+      "number": 4,
+      "text": "My own pleasure is all that matters.",
+      "reverse": false
+    },
+    {
+      "id": "d-05",
+      "number": 5,
+      "text": "I cannot imagine how being mean to others could ever be exciting.",
+      "reverse": true
+    },
+    {
+      "id": "d-06",
+      "number": 6,
+      "text": "People who get mistreated have usually done something to bring it on themselves.",
+      "reverse": false
+    },
+    {
+      "id": "d-07",
+      "number": 7,
+      "text": "Hurting people would make me very uncomfortable.",
+      "reverse": true
+    },
+    {
+      "id": "d-08",
+      "number": 8,
+      "text": "It’s wise to keep track of information that you can use against people later.",
+      "reverse": false
+    },
+    {
+      "id": "d-09",
+      "number": 9,
+      "text": "I feel sorry if things I do upset people.",
+      "reverse": true
+    },
+    {
+      "id": "d-10",
+      "number": 10,
+      "text": "People who mess with me always regret it.",
+      "reverse": false
+    },
+    {
+      "id": "d-11",
+      "number": 11,
+      "text": "Why should I care about other people, when no one cares about me?",
+      "reverse": false
+    },
+    {
+      "id": "d-12",
+      "number": 12,
+      "text": "I would like to make some people suffer, even if it meant that I would go to hell with them.",
+      "reverse": false
+    },
+    {
+      "id": "d-13",
+      "number": 13,
+      "text": "Most people deserve respect.",
+      "reverse": true
+    },
+    {
+      "id": "d-14",
+      "number": 14,
+      "text": "I make a point of trying not to hurt others in pursuit of my goals.",
+      "reverse": true
+    },
+    {
+      "id": "d-15",
+      "number": 15,
+      "text": "I would be willing to take a punch if it meant that someone I did not like would receive two punches.",
+      "reverse": false
+    },
+    {
+      "id": "d-16",
+      "number": 16,
+      "text": "I avoid humiliating others.",
+      "reverse": true
+    },
+    {
+      "id": "d-20",
+      "number": 17,
+      "text": "I believe that lying is necessary to maintain a competitive advantage over others.",
+      "reverse": false
+    },
+    {
+      "id": "d-21",
+      "number": 18,
+      "text": "I’ll say anything to get what I want.",
+      "reverse": false
+    },
+    {
+      "id": "d-22",
+      "number": 19,
+      "text": "If I had the opportunity, then I would gladly pay a small sum of money to see a classmate who I do not like fail his or her final exam.",
+      "reverse": false
+    },
+    {
+      "id": "d-23",
+      "number": 20,
+      "text": "Doing good deeds serves no purpose; it only makes people poor and lazy.",
+      "reverse": false
+    },
+    {
+      "id": "d-24",
+      "number": 21,
+      "text": "Never tell anyone the real reason you did something unless it is useful to do so.",
+      "reverse": false
+    },
+    {
+      "id": "d-25",
+      "number": 22,
+      "text": "A person should use any and all means that are to his advantage, taking care of course, that others do not find out.",
+      "reverse": false
+    },
+    {
+      "id": "d-28",
+      "number": 23,
+      "text": "I’m not very sympathetic to other people or their problems.",
+      "reverse": false
+    },
+    {
+      "id": "d-31",
+      "number": 24,
+      "text": "To make money there are no right and wrong ways anymore. Only easy and hard ways.",
+      "reverse": false
+    },
+    {
+      "id": "d-37",
+      "number": 25,
+      "text": "Someone who hurts me cannot count on my sympathy.",
+      "reverse": false
+    },
+    {
+      "id": "d-42",
+      "number": 26,
+      "text": "Success is based on survival of the fittest; I am not concerned about the losers.",
+      "reverse": false
+    },
+    {
+      "id": "d-44",
+      "number": 27,
+      "text": "Most people are basically good and kind.",
+      "reverse": true
+    },
+    {
+      "id": "d-45",
+      "number": 28,
+      "text": "I do not mind sharing the stage.",
+      "reverse": true
+    },
+    {
+      "id": "d-50",
+      "number": 29,
+      "text": "In principle, everyone is worth the same.",
+      "reverse": true
+    },
+    {
+      "id": "d-62",
+      "number": 30,
+      "text": "It does not give me much pleasure to see my rivals fail.",
+      "reverse": true
+    },
+    {
+      "id": "d-63",
+      "number": 31,
+      "text": "I don’t want people to be afraid of me or my impulses.",
+      "reverse": true
+    },
+    {
+      "id": "d-68",
+      "number": 32,
+      "text": "If I ever tormented others, I would feel strong remorse.",
+      "reverse": true
+    },
+    {
+      "id": "d-70",
+      "number": 33,
+      "text": "Making people feel bad about themselves does not make me feel any better.",
+      "reverse": true
+    },
+    {
+      "id": "d35-missing-1",
+      "number": 34,
+      "text": "ITEM_TEXT_REQUIRED",
+      "reverse": true
+    },
+    {
+      "id": "d35-missing-2",
+      "number": 35,
+      "text": "ITEM_TEXT_REQUIRED",
+      "reverse": true
+    }
+  ],
+  "subscales": [
+    {
+      "id": "dark-core",
+      "construct": "dark-core",
+      "name": "Dark Factor of Personality (D)",
+      "itemIds": [
+        "d-01",
+        "d-02",
+        "d-03",
+        "d-04",
+        "d-05",
+        "d-06",
+        "d-07",
+        "d-08",
+        "d-09",
+        "d-10",
+        "d-11",
+        "d-12",
+        "d-13",
+        "d-14",
+        "d-15",
+        "d-16",
+        "d-20",
+        "d-21",
+        "d-22",
+        "d-23",
+        "d-24",
+        "d-25",
+        "d-28",
+        "d-31",
+        "d-37",
+        "d-42",
+        "d-44",
+        "d-45",
+        "d-50",
+        "d-62",
+        "d-63",
+        "d-68",
+        "d-70",
+        "d35-missing-1",
+        "d35-missing-2"
+      ]
+    }
+  ],
+  "scoring": {
+    "method": "mean",
+    "missing": "require-all",
+    "source": "zettler-2025"
+  },
+  "norms": [
+    {
+      "id": "d35-uk-2",
+      "subscaleId": "dark-core",
+      "primary": true,
+      "metric": "mean",
+      "mean": 1.95,
+      "sd": 0.49,
+      "n": 359,
+      "reliability": {
+        "value": 0.91,
+        "kind": "alpha"
+      },
+      "sample": {
+        "label": "UK adults on a paid survey panel",
+        "description": "359 UK adults recruited through a paid online panel.",
+        "country": "United Kingdom",
+        "language": "English",
+        "representative": false
+      },
+      "source": "tiwari-2021"
+    },
+    {
+      "id": "d35-uk-1",
+      "subscaleId": "dark-core",
+      "primary": false,
+      "metric": "mean",
+      "mean": 1.94,
+      "sd": 0.51,
+      "n": 224,
+      "reliability": {
+        "value": 0.93,
+        "kind": "alpha"
+      },
+      "sample": {
+        "label": "UK adults on a paid survey panel (first sample)",
+        "description": "224 UK adults recruited through a paid online panel.",
+        "country": "United Kingdom",
+        "language": "English",
+        "representative": false
+      },
+      "source": "tiwari-2021"
+    }
+  ],
+  "retest": [],
+  "attentionChecks": [
+    {
+      "id": "d35-check-1",
+      "text": "This one only checks that the page is being read. Please choose 2.",
+      "expected": 2,
+      "afterItem": 17
+    }
+  ],
+  "quality": {
+    "minSecondsPerItem": 3,
+    "flagNoVariance": true,
+    "source": "zettler-2025"
+  },
+  "supportTriggers": [
+    {
+      "itemId": "d-12",
+      "atLeast": 4,
+      "topic": "hurting-others"
+    }
+  ],
+  "limits": [
+    "This form can’t be taken until the two missing items are filled in from the official source."
+  ],
+  "limitSources": [
+    "zettler-2025"
+  ]
+}

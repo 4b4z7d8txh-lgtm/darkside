@@ -1,0 +1,36 @@
+# dependencies
+node_modules/
+
+# builds
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# environment and secrets
+.env
+.env.*
+!.env.example
+
+# local databases
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# generated
+src/generated/
+prisma/postgres/schema.prisma
+
+# tests
+coverage/
+test-results/
+playwright-report/
+blob-report/
+
+# misc
+.DS_Store
+*.log
+.vercel

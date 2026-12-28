@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "id": "d16",
+  "version": "1.0.0",
+  "mode": "live",
+  "language": "en",
+  "family": "dark-core",
+  "name": "Dark Factor of Personality, short form",
+  "shortName": "D16",
+  "minutes": 2,
+  "measures": "One overall tendency: putting your own gain first when it costs other people, and finding reasons why that is fine.",
+  "citation": "moshagen-2020",
+  "licence": {
+    "status": "non-commercial",
+    "note": "The authors allow free use for non-commercial research and education. Commercial use needs their agreement. We could only see this statement through search excerpts, so check it before a public launch.",
+    "checkBeforeLaunch": true
+  },
+  "itemTextSource": {
+    "status": "verified",
+    "checkedOn": "2026-12-28",
+    "sources": [
+      "zettler-2025",
+      "castro-2020"
+    ],
+    "summary": "Copied by script from the scale authors’ own list of English items, with their reverse-key marks, in the supplement to a 2025 article. An independent open-access reprint has the same 16 items."
+  },
+  "instructions": "Please read each statement and decide how much you agree or disagree with that statement. Note that there are no “correct” or “incorrect” answers to the statements. Please answer every statement, even if you are not completely sure of your response. If not specified otherwise, the items refer to your behavior (towards others) in general.",
+  "instructionsSource": "zettler-2025",
+  "responseScale": {
+    "min": 1,
+    "max": 5,
+    "minLabel": "Strongly disagree",
+    "maxLabel": "Strongly agree",
+    "source": "zettler-2025"
+  },
+  "itemOrder": "random",
+  "items": [
+    {
+      "id": "d-01",
+      "number": 1,
+      "text": "It is hard for me to see someone suffering.",
+      "reverse": true
+    },
+    {
+      "id": "d-02",
+      "number": 2,
+      "text": "Payback needs to be quick and nasty.",
+      "reverse": false
+    },
+    {
+      "id": "d-03",
+      "number": 3,
+      "text": "All in all, it is better to be humble and honest than important and dishonest.",
+      "reverse": true
+    },
+    {
+      "id": "d-04",
+      "number": 4,
+      "text": "My own pleasure is all that matters.",
+      "reverse": false
+    },
+    {
+      "id": "d-05",
+      "number": 5,
+      "text": "I cannot imagine how being mean to others could ever be exciting.",
+      "reverse": true
+    },
+    {
+      "id": "d-06",
+      "number": 6,
+      "text": "People who get mistreated have usually done something to bring it on themselves.",
+      "reverse": false
+    },
+    {
+      "id": "d-07",
+      "number": 7,
+      "text": "Hurting people would make me very uncomfortable.",
+      "reverse": true
+    },
+    {
+      "id": "d-08",
+      "number": 8,
+      "text": "It’s wise to keep track of information that you can use against people later.",
+      "reverse": false
+    },
+    {
+      "id": "d-09",
+      "number": 9,
+      "text": "I feel sorry if things I do upset people.",
+      "reverse": true
+    },
+    {
+      "id": "d-10",
+      "number": 10,
+      "text": "People who mess with me always regret it.",
+      "reverse": false
+    },
+    {
+      "id": "d-11",
+      "number": 11,
+      "text": "Why should I care about other people, when no one cares about me?",
+      "reverse": false
+    },
+    {
+      "id": "d-12",
+      "number": 12,
+      "text": "I would like to make some people suffer, even if it meant that I would go to hell with them.",
+      "reverse": false
+    },
+    {
+      "id": "d-13",
+      "number": 13,
+      "text": "Most people deserve respect.",
+      "reverse": true
+    },
+    {
+      "id": "d-14",
+      "number": 14,
+      "text": "I make a point of trying not to hurt others in pursuit of my goals.",
+      "reverse": true
+    },
+    {
+      "id": "d-15",
+      "number": 15,
+      "text": "I would be willing to take a punch if it meant that someone I did not like would receive two punches.",
+      "reverse": false
+    },
+    {
+      "id": "d-16",
+      "number": 16,
+      "text": "I avoid humiliating others.",
+      "reverse": true
+    }
+  ],
+  "subscales": [
+    {
+      "id": "dark-core",
+      "construct": "dark-core",
+      "name": "Dark Factor of Personality (D)",
+      "itemIds": [
+        "d-01",
+        "d-02",
+        "d-03",
+        "d-04",
+        "d-05",
+        "d-06",
+        "d-07",
+        "d-08",
+        "d-09",
+        "d-10",
+        "d-11",
+        "d-12",
+        "d-13",
+        "d-14",
+        "d-15",
+        "d-16"
+      ]
+    }
+  ],
+  "scoring": {
+    "method": "mean",
+    "missing": "require-all",
+    "source": "zettler-2025"
+  },
+  "norms": [
+    {
+      "id": "d16-us",
+      "subscaleId": "dark-core",
+      "primary": true,
+      "metric": "mean",
+      "mean": 2.17,
+      "sd": 0.74,
+      "n": 144576,
+      "reliability": {
+        "value": 0.9,
+        "kind": "alpha"
+      },
+      "sample": {
+        "label": "People in the US who took it online",
+        "description": "144,576 people from all 50 US states who chose to fill in the questionnaire on the authors’ website.",
+        "country": "USA",
+        "language": "English and others",
+        "representative": false
+      },
+      "source": "zettler-2025"
+    },
+    {
+      "id": "d16-world",
+      "subscaleId": "dark-core",
+      "primary": false,
+      "metric": "mean",
+      "mean": 2.52,
+      "sd": 0.74,
+      "n": 1791542,
+      "reliability": {
+        "value": 0.88,
+        "kind": "alpha"
+      },
+      "sample": {
+        "label": "People in 183 countries who took it online",
+        "description": "1,791,542 people who chose to fill in the questionnaire on the authors’ website, in many languages. Average age 28.",
+        "country": "183 countries",
+        "language": "English and others",
+        "representative": false
+      },
+      "source": "zettler-2025"
+    }
+  ],
+  "retest": [],
+  "attentionChecks": [
+    {
+      "id": "d16-check-1",
+      "text": "This one only checks that the page is being read. Please choose 4.",
+      "expected": 4,
+      "afterItem": 9
+    }
+  ],
+  "quality": {
+    "minSecondsPerItem": 3,
+    "flagNoVariance": true,
+    "source": "zettler-2025"
+  },
+  "supportTriggers": [
+    {
+      "itemId": "d-12",
+      "atLeast": 4,
+      "topic": "hurting-others"
+    }
+  ],
+  "limits": [
+    "The comparison group chose to take a questionnaire about dark personality on a website, so it may not match the general public.",
+    "Sixteen items give a rougher estimate than seventy."
+  ],
+  "limitSources": [
+    "zettler-2025"
+  ]
+}

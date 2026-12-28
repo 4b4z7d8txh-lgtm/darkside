@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-impact",
+  "version": "1.0.0",
+  "mode": "demo",
+  "language": "en",
+  "family": "demo",
+  "name": "Demo questionnaire: how you treat hedgehogs",
+  "shortName": "Demo impact",
+  "minutes": 1,
+  "measures": "Nothing. It fills the “Impact on others” page with sample data.",
+  "citation": null,
+  "licence": {
+    "status": "demo",
+    "note": "Written for this demo. Not a real questionnaire.",
+    "checkBeforeLaunch": false
+  },
+  "itemTextSource": {
+    "status": "demo",
+    "checkedOn": "2026-12-28",
+    "sources": [],
+    "summary": "Invented for the demo. The statements measure nothing."
+  },
+  "instructions": "These statements are fake. Pick any answer you like.",
+  "instructionsSource": "own-wording",
+  "responseScale": {
+    "min": 1,
+    "max": 5,
+    "minLabel": "Strongly disagree",
+    "maxLabel": "Strongly agree",
+    "source": "own-wording"
+  },
+  "itemOrder": "fixed",
+  "items": [
+    {
+      "id": "demo-impact-01",
+      "number": 1,
+      "text": "Demo: I have never overcharged a hedgehog.",
+      "reverse": false
+    },
+    {
+      "id": "demo-impact-02",
+      "number": 2,
+      "text": "Demo: I would carry a snail across a road.",
+      "reverse": false
+    },
+    {
+      "id": "demo-impact-03",
+      "number": 3,
+      "text": "Demo: I let the other wizard go first.",
+      "reverse": false
+    },
+    {
+      "id": "demo-impact-04",
+      "number": 4,
+      "text": "Demo: My statue could be a bit smaller.",
+      "reverse": false
+    },
+    {
+      "id": "demo-impact-05",
+      "number": 5,
+      "text": "Demo: I worry about lonely left gloves.",
+      "reverse": false
+    },
+    {
+      "id": "demo-impact-06",
+      "number": 6,
+      "text": "Demo: I sell invisible hats at full price.",
+      "reverse": true
+    },
+    {
+      "id": "demo-impact-07",
+      "number": 7,
+      "text": "Demo: I hide when a robot needs help.",
+      "reverse": true
+    },
+    {
+      "id": "demo-impact-08",
+      "number": 8,
+      "text": "Demo: I argue with clouds.",
+      "reverse": true
+    },
+    {
+      "id": "demo-impact-09",
+      "number": 9,
+      "text": "Demo: I bow to my own reflection.",
+      "reverse": true
+    },
+    {
+      "id": "demo-impact-10",
+      "number": 10,
+      "text": "Demo: Sad balloons are not my problem.",
+      "reverse": true
+    }
+  ],
+  "subscales": [
+    {
+      "id": "morality",
+      "construct": "morality",
+      "name": "Morality",
+      "itemIds": [
+        "demo-impact-01",
+        "demo-impact-06"
+      ]
+    },
+    {
+      "id": "altruism",
+      "construct": "altruism",
+      "name": "Altruism",
+      "itemIds": [
+        "demo-impact-02",
+        "demo-impact-07"
+      ]
+    },
+    {
+      "id": "cooperation",
+      "construct": "cooperation",
+      "name": "Cooperation",
+      "itemIds": [
+        "demo-impact-03",
+        "demo-impact-08"
+      ]
+    },
+    {
+      "id": "modesty",
+      "construct": "modesty",
+      "name": "Modesty",
+      "itemIds": [
+        "demo-impact-04",
+        "demo-impact-09"
+      ]
+    },
+    {
+      "id": "sympathy",
+      "construct": "sympathy",
+      "name": "Sympathy",
+      "itemIds": [
+        "demo-impact-05",
+        "demo-impact-10"
+      ]
+    }
+  ],
+  "scoring": {
+    "method": "mean",
+    "missing": "require-all",
+    "source": "own-wording"
+  },
+  "norms": [
+    {
+      "id": "demo-impact-morality-fake",
+      "subscaleId": "morality",
+      "primary": true,
+      "metric": "mean",
+      "mean": 4.1,
+      "sd": 0.72,
+      "n": 1000,
+      "reliability": {
+        "value": 0.74,
+        "kind": "alpha",
+        "note": "Invented."
+      },
+      "sample": {
+        "label": "An imaginary village",
+        "description": "Made-up people. These numbers were invented so the charts have something to draw.",
+        "country": "Nowhere",
+        "language": "English",
+        "representative": false
+      },
+      "source": "invented-for-demo",
+      "derivation": "Invented for the demo."
+    },
+    {
+      "id": "demo-impact-altruism-fake",
+      "subscaleId": "altruism",
+      "primary": true,
+      "metric": "mean",
+      "mean": 4.1,
+      "sd": 0.64,
+      "n": 1000,
+      "reliability": {
+        "value": 0.73,
+        "kind": "alpha",
+        "note": "Invented."
+      },
+      "sample": {
+        "label": "An imaginary village",
+        "description": "Made-up people. These numbers were invented so the charts have something to draw.",
+        "country": "Nowhere",
+        "language": "English",
+        "representative": false
+      },
+      "source": "invented-for-demo",
+      "derivation": "Invented for the demo."
+    },
+    {
+      "id": "demo-impact-cooperation-fake",
+      "subscaleId": "cooperation",
+      "primary": true,
+      "metric": "mean",
+      "mean": 3.7,
+      "sd": 0.87,
+      "n": 1000,
+      "reliability": {
+        "value": 0.7,
+        "kind": "alpha",
+        "note": "Invented."
+      },
+      "sample": {
+        "label": "An imaginary village",
+        "description": "Made-up people. These numbers were invented so the charts have something to draw.",
+        "country": "Nowhere",
+        "language": "English",
+        "representative": false
+      },
+      "source": "invented-for-demo",
+      "derivation": "Invented for the demo."
+    },
+    {
+      "id": "demo-impact-modesty-fake",
+      "subscaleId": "modesty",
+      "primary": true,
+      "metric": "mean",
+      "mean": 3.1,
+      "sd": 0.84,
+      "n": 1000,
+      "reliability": {
+        "value": 0.72,
+        "kind": "alpha",
+        "note": "Invented."
+      },
+      "sample": {
+        "label": "An imaginary village",
+        "description": "Made-up people. These numbers were invented so the charts have something to draw.",
+        "country": "Nowhere",
+        "language": "English",
+        "representative": false
+      },
+      "source": "invented-for-demo",
+      "derivation": "Invented for the demo."
+    },
+    {
+      "id": "demo-impact-sympathy-fake",
+      "subscaleId": "sympathy",
+      "primary": true,
+      "metric": "mean",
+      "mean": 3.7,
+      "sd": 0.78,
+      "n": 1000,
+      "reliability": {
+        "value": 0.73,
+        "kind": "alpha",
+        "note": "Invented."
+      },
+      "sample": {
+        "label": "An imaginary village",
+        "description": "Made-up people. These numbers were invented so the charts have something to draw.",
+        "country": "Nowhere",
+        "language": "English",
+        "representative": false
+      },
+      "source": "invented-for-demo",
+      "derivation": "Invented for the demo."
+    }
+  ],
+  "retest": [],
+  "attentionChecks": [
+    {
+      "id": "demo-impact-check-1",
+      "text": "This one only checks that the page is being read. Please choose 4.",
+      "expected": 4,
+      "afterItem": 5
+    }
+  ],
+  "quality": {
+    "minSecondsPerItem": 3,
+    "flagNoVariance": true,
+    "source": "own-wording"
+  },
+  "supportTriggers": [],
+  "limits": [
+    "Everything here is invented. Scores from this questionnaire mean nothing."
+  ],
+  "limitSources": []
+}

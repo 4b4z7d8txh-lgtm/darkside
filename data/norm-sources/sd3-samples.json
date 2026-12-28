@@ -1,0 +1,238 @@
+{
+  "source": "knitter-2025",
+  "table": "Table 1",
+  "metric": "sum of nine items, range 9 to 45",
+  "note": "The table’s own ‘Sum’ row can’t be used for Machiavellianism or psychopathy. Its means equal the total divided by all 13,467 people, including 591 people in one sample who never took those two scales. The narcissism row is unaffected, and our pooled value matches it exactly.",
+  "publishedSumRow": {
+    "n": 13467,
+    "machiavellianism": {
+      "mean": 24.07,
+      "sd": 7.89
+    },
+    "narcissism": {
+      "mean": 24.64,
+      "sd": 6.13
+    },
+    "psychopathy": {
+      "mean": 16.67,
+      "sd": 6.64
+    }
+  },
+  "samples": [
+    {
+      "study": "Bardeen & Michel (2019), sample 1",
+      "country": "USA",
+      "n": 579,
+      "machiavellianism": {
+        "mean": 25.4,
+        "sd": 6.32
+      },
+      "narcissism": {
+        "mean": 23.5,
+        "sd": 6.24
+      },
+      "psychopathy": {
+        "mean": 18.6,
+        "sd": 6.26
+      }
+    },
+    {
+      "study": "Bardeen & Michel (2019), sample 2",
+      "country": "USA",
+      "n": 597,
+      "machiavellianism": {
+        "mean": 24.2,
+        "sd": 6.77
+      },
+      "narcissism": {
+        "mean": 22.4,
+        "sd": 6.12
+      },
+      "psychopathy": {
+        "mean": 18.6,
+        "sd": 6.2
+      }
+    },
+    {
+      "study": "Semenyna et al. (2019)",
+      "country": "Canada",
+      "n": 2046,
+      "machiavellianism": {
+        "mean": 25.5,
+        "sd": 4.61
+      },
+      "narcissism": {
+        "mean": 26.93,
+        "sd": 5.03
+      },
+      "psychopathy": {
+        "mean": 17.77,
+        "sd": 4.65
+      }
+    },
+    {
+      "study": "Szabó & Jones (2019)",
+      "country": "USA",
+      "n": 972,
+      "machiavellianism": {
+        "mean": 27.27,
+        "sd": 5.42
+      },
+      "narcissism": {
+        "mean": 26.78,
+        "sd": 4.75
+      },
+      "psychopathy": {
+        "mean": 19.38,
+        "sd": 5.16
+      }
+    },
+    {
+      "study": "Armstrong et al. (2020)",
+      "country": "USA",
+      "n": 866,
+      "machiavellianism": {
+        "mean": 26.58,
+        "sd": 5.82
+      },
+      "narcissism": {
+        "mean": 26.95,
+        "sd": 4.65
+      },
+      "psychopathy": {
+        "mean": 17.79,
+        "sd": 4.61
+      }
+    },
+    {
+      "study": "Garcia et al. (2020), sample 2",
+      "country": "USA",
+      "n": 2372,
+      "machiavellianism": {
+        "mean": 23.9,
+        "sd": 5.55
+      },
+      "narcissism": {
+        "mean": 24.5,
+        "sd": 6.02
+      },
+      "psychopathy": {
+        "mean": 15.4,
+        "sd": 5.14
+      }
+    },
+    {
+      "study": "Hart & Richardson (2020)",
+      "country": "USA",
+      "n": 567,
+      "machiavellianism": {
+        "mean": 25.3,
+        "sd": 6.33
+      },
+      "narcissism": {
+        "mean": 26.6,
+        "sd": 5.48
+      },
+      "psychopathy": {
+        "mean": 19.1,
+        "sd": 5.6
+      }
+    },
+    {
+      "study": "Hayes et al. (2020), sample 1",
+      "country": "USA",
+      "n": 540,
+      "machiavellianism": {
+        "mean": 26.12,
+        "sd": 5.89
+      },
+      "narcissism": {
+        "mean": 25.71,
+        "sd": 5.05
+      },
+      "psychopathy": {
+        "mean": 19.45,
+        "sd": 5.85
+      }
+    },
+    {
+      "study": "Miller et al. (2020), sample 1",
+      "country": "USA",
+      "n": 591,
+      "machiavellianism": null,
+      "narcissism": {
+        "mean": 22.7,
+        "sd": 6.71
+      },
+      "psychopathy": null
+    },
+    {
+      "study": "Zeigler-Hill et al. (2020), sample 2",
+      "country": "USA",
+      "n": 792,
+      "machiavellianism": {
+        "mean": 24.07,
+        "sd": 6.12
+      },
+      "narcissism": {
+        "mean": 24.74,
+        "sd": 5.72
+      },
+      "psychopathy": {
+        "mean": 17.47,
+        "sd": 5.31
+      }
+    },
+    {
+      "study": "Zeigler-Hill et al. (2020), sample 3",
+      "country": "USA",
+      "n": 755,
+      "machiavellianism": {
+        "mean": 24.07,
+        "sd": 6.66
+      },
+      "narcissism": {
+        "mean": 24.55,
+        "sd": 5.74
+      },
+      "psychopathy": {
+        "mean": 18.08,
+        "sd": 6.69
+      }
+    },
+    {
+      "study": "Kjeldgaard-Christiansen et al. (2021), sample 1",
+      "country": "USA and Canada",
+      "n": 1805,
+      "machiavellianism": {
+        "mean": 26.1,
+        "sd": 6.94
+      },
+      "narcissism": {
+        "mean": 22.3,
+        "sd": 6.89
+      },
+      "psychopathy": {
+        "mean": 18.0,
+        "sd": 6.51
+      }
+    },
+    {
+      "study": "Pfattheicher et al. (2021), sample 1c",
+      "country": "USA",
+      "n": 985,
+      "machiavellianism": {
+        "mean": 24.0,
+        "sd": 7.01
+      },
+      "narcissism": {
+        "mean": 21.8,
+        "sd": 6.6
+      },
+      "psychopathy": {
+        "mean": 14.3,
+        "sd": 5.21
+      }
+    }
+  ]
+}

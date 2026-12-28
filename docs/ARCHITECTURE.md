@@ -1,0 +1,187 @@
+# Architecture
+
+Mirror is a self-reflection and education tool. It is not a clinical or diagnostic tool.
+This document describes how it is built and why. Individual choices are logged in
+[DECISIONS.md](./DECISIONS.md).
+
+## 1. The shape of the system
+
+```
+Browser (all personal data lives here)          Server (Next.js)
+┌───────────────────────────────────┐           ┌──────────────────────────────────┐
+│ consent, drafts, results, growth  │           │ instrument registry              │
+│ journal, check-ins, settings      │  pages    │   reads /data/instruments/*.json │
+│                                   │ ◄──────── │   validates with zod             │
+│ scoring engine (pure functions)   │           │   refuses placeholder items      │
+│ quality flags                     │           │                                  │
+│ safety checks on free text        │           │ 360° mirror API  ── Prisma ── DB │
+│ charts                            │ ────────► │   anonymous observer answers     │
+└───────────────────────────────────┘  360 only └──────────────────────────────────┘
+```
+
+**Self-assessment data never reaches the server.** Answers are scored in the browser and
+the item-level answers are thrown away once scored; only scale scores are kept. The one
+feature that needs a server is the 360° mirror, because other people have to be able to
+answer. The database therefore holds observer answers only, with no names, emails, IP
+addresses or exact timestamps.
+
+## 2. Stack
+
+| Concern | Choice |
+| --- | --- |
+| Framework | Next.js 16 (App Router), React 19, TypeScript 6 (strict) |
+| Styling | Tailwind CSS 4 with CSS-variable design tokens |
+| Validation | zod 4 at every boundary: data files, local storage, imports, API input |
+| Database | Prisma 7. SQLite for local development, PostgreSQL in production |
+| Charts | Recharts 3, always paired with a text or table equivalent |
+| Text | next-intl messages plus locale-keyed content files; English first |
+| Unit tests | Vitest |
+| End-to-end tests | Playwright with axe-core for accessibility |
+
+## 3. Folders
+
+```
+data/
+  instruments/*.json        item text, keying, scoring, norms, licence note (live)
+  instruments/demo/*.json   obviously fake questionnaires (demo mode only)
+  support/regions.json      helplines per region, each with source and check date
+docs/                       this file, ethics, citations, decisions, research
+prisma/                     schema and migrations (SQLite), postgres/ (generated)
+scripts/                    norm pooling, item-text verification, purge, schema sync
+messages/en.json            interface text
+src/
+  app/                      routes
+  components/               UI
+  content/en/               long-form text: interpretations, growth modules, impact view
+  lib/instruments/          schema, registry, scoring, norms, quality, change
+  lib/store/                browser data: schema, migrations, export, import, delete
+  lib/safety/               support routing, free-text checks
+  lib/mirror/               360° mirror: rules, tokens, aggregation
+tests/                      unit and integration tests
+e2e/                        Playwright tests
+```
+
+## 4. Instruments
+
+An instrument is a JSON file plus a shared scoring function. Nothing about a questionnaire
+is hard-coded in the interface, so adding one means adding a file.
+
+```ts
+interface Instrument {
+  id; name; shortName; version; language; mode;      // "live" | "demo"
+  citation; licence; itemTextSource;                 // provenance is mandatory
+  instructions; responseScale; itemOrder;
+  items: { id; number; text; reverse }[];
+  subscales: { id; name; construct; itemIds }[];
+  scoring: { method: "mean" | "sum"; missing: "require-all" };
+  norms: { subscaleId; mean; sd; n; reliability; sample; source }[];
+  attentionChecks: { ... }[];
+  score(responses): ScoredSubscale[];
+}
+```
+
+### The live gate
+
+`assertLiveReady()` is the single gate for running a questionnaire outside demo mode. It
+rejects an instrument when any of these is true:
+
+- any item text is, or contains, `ITEM_TEXT_REQUIRED`
+- the file is marked `mode: "demo"`
+- `itemTextSource.status` is not `verified`
+- the citation or licence note is missing
+
+The gate runs on the server when the questionnaire page is requested and again in the
+scoring function in the browser. A blocked instrument is listed with the reason it is
+blocked, and its item list is never sent to the client.
+
+### Scoring
+
+1. Reverse-keyed answers become `max + min − answer`.
+2. A subscale is the mean (or sum) of its items, as published.
+3. A subscale with a skipped item is not scored. Nothing is imputed.
+4. If a norm exists: `z = (score − M) / SD`, percentile from the normal curve, and a 95%
+   band of `score ± 1.96 × SEM`, where `SEM = SD × √(1 − reliability)`.
+5. If no norm exists: the raw score only, with a sentence saying so.
+
+Levels (lower, typical, higher) are ±1 SD from the norm sample's mean. They describe
+position in a sample. They are not clinical cut-offs. When the 95% band crosses a
+boundary, the result says that it sits between two levels.
+
+### Quality flags
+
+Flags are advice about how much weight to give a result. They never change a score.
+
+| Flag | Rule |
+| --- | --- |
+| Fast answers | under 3 seconds per item on average |
+| Same answer throughout | no variance before reverse-keying |
+| Attention check | a "please choose …" item was answered differently |
+| Skipped items | at least one item skipped |
+
+The first two are the published exclusion rules used by the authors of the D scales.
+
+## 5. Browser data
+
+One versioned document per mode, validated with zod on every read:
+
+```
+mirror:live   { consent, settings, drafts, results, growth, mirrors }
+mirror:demo   the same shape, never mixed with live data
+```
+
+- Storage is `localStorage` by default. A person can choose "forget when I close this
+  tab", which uses `sessionStorage`.
+- Export is one JSON file. Import accepts that file. This is how data moves between
+  devices, which is why there are no accounts.
+- Delete removes both documents and asks the server to delete any 360° mirrors. If the
+  server cannot be reached, the page says so and keeps the key needed to try again.
+- A document that fails validation is set aside, not silently dropped, and the person is
+  offered a download of it.
+
+## 6. 360° mirror
+
+```
+owner's browser ── create ──► Mirror (id, hashed owner key, hashed link token, expiry)
+observer        ── answer ──► MirrorResponse (facet scores only, no metadata)
+owner's browser ── close ───► averages, only if ≥ 3 responses; then answers are deleted
+```
+
+- One link, at most five answers.
+- Averages appear once, after the owner closes the round, and closing needs at least three
+  answers. Without this rule an owner could look at three answers, wait for a fourth and
+  work out what the fourth person said.
+- The owner sees how many people have answered, never who or when.
+- The owner's own scores stay in their browser. The comparison is made there.
+- Rounds expire after 30 days and are purged.
+
+## 7. Safety
+
+- Consent and a plain-language disclaimer come before any questionnaire.
+- Support is one tap away on every page. The region is configurable, with the UK as default.
+- Three triggers bring support forward: weekly check-in answers, a small on-device phrase
+  check on journal text, and strong agreement with items about enjoying others' suffering.
+- Triggers show resources. They never block, score, store text elsewhere or notify anyone.
+
+## 8. Security
+
+- Security headers and a content security policy that only allows this origin.
+- API input is validated with zod, size-limited and rate-limited in memory.
+- Tokens are 256-bit random values. Only SHA-256 hashes are stored.
+- No analytics, no third-party scripts, no fonts or images from other hosts.
+- Secrets only come from environment variables. `.env` is git-ignored.
+
+## 9. Testing
+
+| Layer | What is covered |
+| --- | --- |
+| Unit | scoring against hand-calculated examples for every instrument, norms, quality flags, change over time, store migrations, safety checks, aggregation |
+| Integration | API routes against a real SQLite database |
+| End to end | consent gate, taking a questionnaire, results, history, growth, export, delete, 360° round, demo mode, keyboard-only use |
+| Accessibility | axe on every page, in light and dark themes, at phone and desktop widths |
+
+## 10. Adding things
+
+- **A questionnaire:** add a JSON file, run `npm test`. The schema test lists what is missing.
+- **A language:** add `messages/<locale>.json` and `src/content/<locale>/`. Item text must come
+  from a published, validated translation. It must never be machine-translated.
+- **A region:** add an entry to `data/support/regions.json` with a source and a check date.

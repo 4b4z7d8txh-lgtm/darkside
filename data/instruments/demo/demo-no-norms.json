@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-no-norms",
+  "version": "1.0.0",
+  "mode": "demo",
+  "language": "en",
+  "family": "demo",
+  "name": "Demo questionnaire: no comparison group",
+  "shortName": "Demo raw score",
+  "minutes": 1,
+  "measures": "Nothing. It shows what a result looks like when no published averages exist.",
+  "citation": null,
+  "licence": {
+    "status": "demo",
+    "note": "Written for this demo. Not a real questionnaire.",
+    "checkBeforeLaunch": false
+  },
+  "itemTextSource": {
+    "status": "demo",
+    "checkedOn": "2026-12-28",
+    "sources": [],
+    "summary": "Invented for the demo. The statements measure nothing."
+  },
+  "instructions": "These statements are fake. Pick any answer you like.",
+  "instructionsSource": "own-wording",
+  "responseScale": {
+    "min": 1,
+    "max": 5,
+    "minLabel": "Strongly disagree",
+    "maxLabel": "Strongly agree",
+    "source": "own-wording"
+  },
+  "itemOrder": "random",
+  "items": [
+    {
+      "id": "demo-no-norms-01",
+      "number": 1,
+      "text": "Demo: The last crisp is always mine.",
+      "reverse": false
+    },
+    {
+      "id": "demo-no-norms-02",
+      "number": 2,
+      "text": "Demo: I would swap a friend for a very good sandwich.",
+      "reverse": false
+    },
+    {
+      "id": "demo-no-norms-03",
+      "number": 3,
+      "text": "Demo: Rules are for people without capes.",
+      "reverse": false
+    },
+    {
+      "id": "demo-no-norms-04",
+      "number": 4,
+      "text": "Demo: I return shopping trolleys, even in dreams.",
+      "reverse": true
+    },
+    {
+      "id": "demo-no-norms-05",
+      "number": 5,
+      "text": "Demo: I share my cape.",
+      "reverse": true
+    },
+    {
+      "id": "demo-no-norms-06",
+      "number": 6,
+      "text": "Demo: Sandwiches should be shared equally.",
+      "reverse": true
+    }
+  ],
+  "subscales": [
+    {
+      "id": "dark-core",
+      "construct": "dark-core",
+      "name": "Dark Factor of Personality (D)",
+      "itemIds": [
+        "demo-no-norms-01",
+        "demo-no-norms-02",
+        "demo-no-norms-03",
+        "demo-no-norms-04",
+        "demo-no-norms-05",
+        "demo-no-norms-06"
+      ]
+    }
+  ],
+  "scoring": {
+    "method": "mean",
+    "missing": "require-all",
+    "source": "own-wording"
+  },
+  "norms": [],
+  "retest": [],
+  "attentionChecks": [],
+  "quality": {
+    "minSecondsPerItem": 3,
+    "flagNoVariance": true,
+    "source": "own-wording"
+  },
+  "supportTriggers": [],
+  "limits": [
+    "Everything here is invented. Scores from this questionnaire mean nothing."
+  ],
+  "limitSources": []
+}
