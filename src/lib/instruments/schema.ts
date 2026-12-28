@@ -209,6 +209,15 @@ export type Mode = InstrumentFile["mode"];
 export type Answer = number | null;
 export type Answers = Record<string, Answer>;
 
+/**
+ * - `full-text`: we had the whole paper and checked the facts we use in it
+ * - `abstract`: we read the abstract, not the paper
+ * - `search-summary`: we only saw it quoted or summarised in search results
+ * - `web-page`: an official page, such as a helpline's own site
+ */
+export const READ_LEVELS = ["full-text", "abstract", "search-summary", "web-page"] as const;
+export type ReadLevel = (typeof READ_LEVELS)[number];
+
 export const referenceSchema = z.strictObject({
   authors: z.string().min(1),
   year: z.number().int().min(1900).max(2100),
@@ -217,8 +226,8 @@ export const referenceSchema = z.strictObject({
   doi: z.string().regex(/^10\.\d{4,9}\/\S+$/).optional(),
   url: z.url().optional(),
   licence: z.string().optional(),
-  /** How closely we read the source ourselves. */
-  read: z.enum(["full-text", "abstract", "web-page"]),
+  /** How closely we read the source ourselves. See READ_LEVELS. */
+  read: z.enum(READ_LEVELS),
   note: z.string().optional(),
 });
 export type Reference = z.infer<typeof referenceSchema>;

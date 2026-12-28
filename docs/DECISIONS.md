@@ -120,3 +120,41 @@ reasonable default whenever something was unclear.
   and comparison charts use Recharts.
 - **Why:** the single-score chart appears many times per page, needs no axes and must print and
   scale cleanly.
+
+## Results and sources
+
+### 19. Results and history share one page
+- **Considered:** a separate history page.
+- **Chosen:** `/results` lists every result by questionnaire, with the trend below it.
+- **Why:** both answer "what have I got?", and one page is easier to find.
+
+### 20. Differences are judged against measurement error
+- **Considered:** showing the difference and leaving the reading to the person.
+- **Chosen:** a difference counts as a change only when it beats 1.96 × √2 × SD × √(1 −
+  reliability), after Jacobson and Truax (1991). Without published norms the page says it can't
+  tell. Results from different versions of a questionnaire are never compared.
+- **Why:** people read meaning into any movement. Most small movements are noise.
+
+### 21. The overview uses one shared axis
+- **Considered:** raw scores for every questionnaire.
+- **Chosen:** "how many in 100 people scored lower" when every scale has norms, raw scores when
+  one doesn't.
+- **Why:** averages differ a lot between scales, so raw bars side by side would mislead.
+
+### 22. Everyday descriptions are ours, findings are cited
+- **Chosen:** the texts for lower, typical and higher scores follow what a scale's statements ask
+  about. Research findings are kept apart from them, each with a source. The Methods page says so.
+- **Why:** nobody has published plain-language texts for these scales. Mixing our wording with
+  cited findings would lend it authority it doesn't have.
+
+### 23. Each source says how closely we read it
+- **Considered:** citing every source in the same way.
+- **Chosen:** four levels, from "full text" to "only seen quoted in search results", shown on the
+  Methods page.
+- **Why:** many journals weren't reachable while building. A citation shouldn't suggest a reading
+  that didn't happen.
+
+### 24. Speed and same-answer checks apply to every questionnaire
+- **Chosen:** under 3 seconds per statement, or one identical answer throughout, gives a note.
+- **Why:** the authors of the Dark Factor scales publish these rules. The other scales have none,
+  and the same thinking applies. The notes never change a score.

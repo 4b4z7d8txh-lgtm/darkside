@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { ResultList } from "@/components/results/result-list";
+import { HistoryView } from "@/components/results/history-view";
 import { Container, PageHeader } from "@/components/ui/page";
-import { getSummaries } from "@/lib/instruments/registry";
+import { getCitations, getSummaries } from "@/lib/instruments/registry";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Results");
@@ -12,9 +12,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ResultsPage() {
   const t = await getTranslations("Results");
   return (
-    <Container width="text">
+    <Container>
       <PageHeader title={t("title")} intro={t("intro")} />
-      <ResultList instruments={[...getSummaries("live"), ...getSummaries("demo")]} />
+      <HistoryView
+        instruments={[...getSummaries("live"), ...getSummaries("demo")]}
+        citations={getCitations()}
+      />
     </Container>
   );
 }

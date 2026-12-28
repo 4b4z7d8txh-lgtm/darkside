@@ -21,7 +21,8 @@
     "label": "About Mirror",
     "statement": "Mirror is for reflection and education. It doesn’t diagnose anything and it doesn’t replace professional help.",
     "terms": "Terms and limits",
-    "support": "Support"
+    "support": "Support",
+    "methods": "Methods and sources"
   },
   "Home": {
     "title": "Self-reflection on dark personality traits",
@@ -181,7 +182,7 @@
     "missingTitle": "This result isn’t in this browser",
     "missingBody": "Results are only saved in the browser where you took the questionnaire. It may also have been deleted.",
     "completedOn": "Completed on {date}",
-    "scoresTitle": "Your scores",
+    "scoresTitle": "{count, plural, one {Your score} other {Each scale in detail}}",
     "researchTerm": "Researchers call this {term}.",
     "notScored": "Not scored. You answered {answered} of its {total} statements, and it needs all of them.",
     "level": {
@@ -202,7 +203,8 @@
       "selfReport": "These scores come from your own answers. Other people might describe you differently.",
       "desirability": "Most of us lean toward answers that look good, or judge ourselves too harshly.",
       "snapshot": "This is a snapshot of one day. Taking it again can give a different score.",
-      "notDiagnosis": "A score is a position on a scale. It isn’t a diagnosis and it doesn’t sum you up."
+      "notDiagnosis": "A score is a position on a scale. It isn’t a diagnosis and it doesn’t sum you up.",
+      "summary": "These scores come from your own answers on one day. Most of us see ourselves a bit too kindly or too harshly, so read them as a rough guide. <link>More about the limits</link>"
     },
     "key": {
       "score": "Your score",
@@ -216,6 +218,72 @@
       "attention": "{missed, plural, one {One reading check wasn’t} other {# reading checks weren’t}} answered as asked, out of {total}.",
       "skipped": "You skipped {skipped, plural, one {one statement} other {# statements}}, so some scales have no score.",
       "noChange": "None of this changes your scores. If you’d like a clearer picture, take it again when you have a quiet moment."
+    },
+    "toResults": "See all your results",
+    "researchTitle": "What research says about these scales",
+    "nextTitle": "What you can do next",
+    "olderVersion": {
+      "title": "This questionnaire has changed since",
+      "body": "You took an earlier version, so this result isn’t compared with newer ones."
+    },
+    "overview": {
+      "title": "All scales side by side",
+      "introPercentile": "How many in 100 people in the comparison group scored lower than you. The middle of the group is 50, and there’s no right answer.",
+      "introRaw": "Your scores on the questionnaire’s own scale, from {min} to {max}. There’s no comparison group for every scale.",
+      "showAs": "Show as",
+      "bars": "Bars",
+      "radar": "Radar",
+      "table": "Table",
+      "keyScore": "Your score",
+      "keyRange": "Likely range, allowing for error",
+      "middle": "Middle of the group: 50",
+      "colScale": "Scale",
+      "colPercentile": "Out of 100",
+      "colRaw": "Score",
+      "colRange": "Likely range",
+      "range": "{low} to {high}",
+      "tipPercentile": "Higher than about {value} in 100 people",
+      "tipRaw": "Score: {value}",
+      "tipRange": "Likely range: {low} to {high}"
+    },
+    "meaning": {
+      "title": "What this can look like",
+      "wholeRange": "There’s no comparison group for this scale, so here’s the whole range. Higher scores sit nearer the last description.",
+      "if": {
+        "lower": "If it’s lower than typical",
+        "typical": "If it’s in the typical range",
+        "higher": "If it’s higher than typical"
+      },
+      "daily": "Day to day",
+      "upside": "What it can give",
+      "risk": "What it can cost",
+      "others": "What other scores can look like",
+      "research": "What research has found",
+      "questions": "Questions to think about",
+      "groups": "How you compare with another group",
+      "group": "{group} ({n} people): higher than about {value} in 100, and likely between {low} and {high}."
+    },
+    "history": {
+      "noteTitle": "Why scores move",
+      "noteBody": "A score moves a little by chance, even when nothing about you has changed. Mirror only calls it a change when the difference is bigger than chance would usually produce.",
+      "open": "Result from {date}",
+      "trendTitle": "How your scores have moved",
+      "table": "Show these scores as a table",
+      "colDate": "Date",
+      "cell": "{score} ({low} to {high})",
+      "tipScore": "Score: {score}",
+      "tipRange": "Likely range: {low} to {high}",
+      "changeNone": "No difference since {since, select, first {the first time} other {last time}}.",
+      "changeWithin": "{direction, select, up {Up} other {Down}} by {amount} since {since, select, first {the first time} other {last time}}. That’s small enough to be chance.",
+      "changeBeyond": "{direction, select, up {Up} other {Down}} by {amount} since {since, select, first {the first time} other {last time}}. That’s more than chance usually explains.",
+      "changeUnknown": "No spread has been published for this scale, so we can’t say whether a difference is more than chance."
+    },
+    "delete": {
+      "action": "Delete this result",
+      "title": "Delete this result?",
+      "body": "It will be removed from this browser for good. There’s no copy anywhere else.",
+      "confirm": "Delete the result",
+      "cancel": "Keep it"
     }
   },
   "Support": {
@@ -239,5 +307,50 @@
     "being-hurt": "If someone is hurting, threatening or controlling you, it isn’t your fault, and there are people who can help.",
     "conflict": "You mentioned shouting at or insulting people. If arguments are getting out of hand at home or at work, there are people you can talk to in confidence.",
     "action": "See who you can talk to"
+  },
+  "Methods": {
+    "title": "Methods and sources",
+    "intro": "How Mirror scores questionnaires, how sure those scores are, and where everything comes from.",
+    "contents": "On this page",
+    "questionnaires": "The questionnaires",
+    "sources": "Sources",
+    "sourcesIntro": "We couldn’t get hold of every paper. Each entry says how much of it we saw ourselves.",
+    "sourceLink": "Open the source",
+    "read": {
+      "full-text": "We checked the full text.",
+      "abstract": "We read the abstract only.",
+      "search-summary": "We only saw it quoted in search results.",
+      "web-page": "Official web page."
+    },
+    "instrument": {
+      "known": "{name}, version {version} of our data file",
+      "source": "Published in",
+      "measures": "Measures",
+      "format": "Format",
+      "formatBody": "{count} statements, {reverse, plural, =0 {none} other {#}} of them worded the other way round. Answers run from {min} ({minLabel}) to {max} ({maxLabel}).",
+      "wording": "Where the wording comes from",
+      "retest": "Taking it twice",
+      "retestBody": "Scores {interval} apart correlated at {value}.",
+      "limits": "Limits",
+      "licence": "Licence",
+      "licenceStatus": {
+        "public-domain": "Public domain.",
+        "free-with-conditions": "Free with conditions.",
+        "non-commercial": "Non-commercial use only.",
+        "unclear": "Unclear.",
+        "demo": "Made up for the demo."
+      }
+    },
+    "norms": {
+      "title": "Comparison groups",
+      "none": "We found no published averages that we could check, so this questionnaire shows a score without a comparison.",
+      "tableLabel": "Averages for {name}",
+      "scale": "Scale",
+      "group": "Group",
+      "mean": "Average",
+      "sd": "Spread (SD)",
+      "n": "People",
+      "reliability": "Reliability"
+    }
   }
 }

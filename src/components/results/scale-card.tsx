@@ -3,10 +3,20 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { Card } from "@/components/ui/card";
 import { getConstruct } from "@/content";
+import type { Citations, InstrumentSummary } from "@/lib/instruments/registry";
 import { inHundred, summariseLevel, type ScaleResult } from "@/lib/results/reading";
+import { Interpretation } from "./interpretation";
 import { ScoreBand } from "./score-band";
 
-export function ScaleCard({ scale }: { scale: ScaleResult }) {
+export function ScaleCard({
+  scale,
+  instrument,
+  citations,
+}: {
+  scale: ScaleResult;
+  instrument: InstrumentSummary;
+  citations: Citations;
+}) {
   const t = useTranslations("Results");
   const format = useFormatter();
   const text = getConstruct(scale.construct);
@@ -49,6 +59,12 @@ export function ScaleCard({ scale }: { scale: ScaleResult }) {
               {t("comparedWith", { group: reading.norm.sample.label, n: reading.norm.n })}
             </p>
           ) : null}
+          <Interpretation
+            scale={scale}
+            text={text}
+            instrument={instrument}
+            citations={citations}
+          />
         </>
       )}
     </Card>

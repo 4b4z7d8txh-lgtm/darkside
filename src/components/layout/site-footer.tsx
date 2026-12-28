@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/page";
 
 const LINKS = [
+  { href: "/methods", label: "methods" },
   { href: "/start", label: "terms" },
   { href: "/support", label: "support" },
 ] as const satisfies { href: Route; label: string }[];

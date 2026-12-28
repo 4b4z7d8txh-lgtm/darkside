@@ -422,6 +422,27 @@
         "representative": false
       },
       "source": "voisey-heintz-2024"
+    },
+    {
+      "id": "sd4-sadism-uk",
+      "subscaleId": "sadism",
+      "primary": false,
+      "metric": "sum",
+      "mean": 18.79,
+      "sd": 5.27,
+      "n": 160,
+      "reliability": {
+        "value": 0.75,
+        "kind": "alpha"
+      },
+      "sample": {
+        "label": "UK students and young adults",
+        "description": "160 people recruited at the University of Plymouth, mostly women aged 18 to 30.",
+        "country": "United Kingdom",
+        "language": "English",
+        "representative": false
+      },
+      "source": "voisey-heintz-2024"
     }
   ],
   "retest": [],

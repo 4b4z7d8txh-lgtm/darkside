@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
 
 /** Read the terms and agree to them through the real page. */
@@ -37,3 +38,59 @@ export const readStore = (page: Page, mode: "live" | "demo" = "live") =>
     (key) => window.localStorage.getItem(key) ?? window.sessionStorage.getItem(key),
     `mirror:${mode}`,
   );
+
+interface SavedResult {
+  id: string;
+  instrumentId: string;
+  /** Day of the result, such as "2026-06-02". */
+  day: string;
+  /** One raw score per scale, in the order of the data file. */
+  scores: (number | null)[];
+  version?: string;
+}
+
+/** Start a visit with the terms accepted and some results already saved in the browser. */
+export async function startWithResults(page: Page, saved: SavedResult[]) {
+  const results = saved.map(({ id, instrumentId, day, scores, version }) => {
+    const file = JSON.parse(
+      readFileSync(`${process.cwd()}/data/instruments/${instrumentId}.json`, "utf8"),
+    ) as { version: string; subscales: { id: string; itemIds: string[] }[] };
+    return {
+      id,
+      instrumentId,
+      instrumentVersion: version ?? file.version,
+      completedAt: `${day}T12:00:00.000Z`,
+      scores: file.subscales.map(({ id: subscaleId, itemIds }, i) => {
+        const raw = scores[i] ?? null;
+        return {
+          subscaleId,
+          raw,
+          answered: raw === null ? itemIds.length - 1 : itemIds.length,
+          total: itemIds.length,
+        };
+      }),
+      quality: {
+        flags: [],
+        secondsPerItem: 6,
+        attentionMissed: 0,
+        attentionTotal: 1,
+        skipped: 0,
+      },
+      supportTopics: [],
+    };
+  });
+  const state = JSON.stringify({
+    schemaVersion: 1,
+    consent: { version: 1, acceptedAt: "2026-01-01T12:00:00.000Z" },
+    settings: { region: null },
+    drafts: {},
+    results,
+  });
+  await page.addInitScript((value) => {
+    if (!window.localStorage.getItem("mirror:live")) {
+      window.localStorage.setItem("mirror:live", value);
+    }
+  }, state);
+}
+
+export const uuid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;

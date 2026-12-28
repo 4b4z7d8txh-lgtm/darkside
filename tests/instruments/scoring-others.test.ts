@@ -67,10 +67,15 @@ describe("SD4, worked by hand", () => {
     expect(reading?.percentile).toBeCloseTo(75.44, 1);
   });
 
-  it("compares sadism with Canadian students only", () => {
-    // The UK paper's reliability for sadism could not be read, so it is left out.
-    const countries = readAll(summarise(sd4), "sadism", 2).map((r) => r.norm.sample.country);
-    expect(countries).toEqual(["Canada"]);
+  it("compares sadism with a Canadian and a UK group", () => {
+    const readings = readAll(summarise(sd4), "sadism", 2);
+    expect(readings.map((r) => r.norm.sample.country)).toEqual(["Canada", "United Kingdom"]);
+    // UK: 7 × 2 = 14, (14 − 18.79) ÷ 5.27 = −0.909, which is the 18.2nd percentile.
+    // Error: 1.96 × 5.27 × √(1 − .75) = 5.165, so 8.835 to 19.165, or 1.262 to 2.738 per item.
+    const uk = readings[1]!;
+    expect(uk.percentile).toBeCloseTo(18.17, 1);
+    expect(uk.low).toBeCloseTo(1.262, 2);
+    expect(uk.high).toBeCloseTo(2.738, 2);
   });
 });
 

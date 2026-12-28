@@ -1,6 +1,7 @@
 import "server-only";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { shortCitation } from "./citation";
 import { canRun, liveBlockReasons, type BlockReason } from "./gate";
 import {
   instrumentSchema,
@@ -79,6 +80,15 @@ export function getRunnableInstrument(id: string, mode: Mode): InstrumentFile | 
 
 export function getReferences(): Record<string, Reference> {
   return load().references;
+}
+
+/** Short citations by reference id, such as "Moshagen et al., 2018". */
+export type Citations = Record<string, string>;
+
+export function getCitations(): Citations {
+  return Object.fromEntries(
+    Object.entries(getReferences()).map(([id, reference]) => [id, shortCitation(reference)]),
+  );
 }
 
 /** Everything about a questionnaire except its questions. Safe to send to any page. */
