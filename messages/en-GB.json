@@ -94,7 +94,7 @@
   },
   "Assess": {
     "title": "Questionnaires",
-    "intro": "Each one comes from published research. Pick any of them. There’s no set order.",
+    "intro": "Each one comes from published research, and there’s no set order. If you’re not sure where to begin, the short Dark Factor form and “How you treat people” take about five minutes together.",
     "length": "{count, plural, one {# statement} other {# statements}}, about {minutes, plural, one {# minute} other {# minutes}}",
     "open": "Take this questionnaire",
     "continue": "Continue where you left off",
@@ -103,7 +103,31 @@
       "title": "This questionnaire isn’t available yet",
       "body": "Mirror only runs a questionnaire when the official wording of every statement has been confirmed. That isn’t the case here.",
       "action": "Choose another questionnaire"
-    }
+    },
+    "family": {
+      "dark-core": {
+        "title": "Dark Factor of Personality",
+        "intro": "One overall tendency: putting your own gain first when it costs other people, and finding reasons why that is fine. Choose a length."
+      },
+      "dark-traits": {
+        "title": "Separate dark traits",
+        "intro": "These look at three or four traits one by one. Take either, not both: they overlap."
+      },
+      "impact": {
+        "title": "Effect on other people",
+        "intro": "Everyday habits that other people notice. The “Impact on others” page uses this one most."
+      },
+      "context": {
+        "title": "Wider personality",
+        "intro": "Dark traits are a small part of anyone. This gives the rest of the picture."
+      },
+      "demo": {
+        "title": "Demo questionnaires",
+        "intro": "Every statement here is made up, and so is the comparison group."
+      }
+    },
+    "withNorms": "Shows how you compare with other people who took it.",
+    "withoutNorms": "Shows your score only. We found no published averages to compare it with."
   },
   "Runner": {
     "howTitle": "How to answer",
@@ -184,6 +208,14 @@
       "score": "Your score",
       "band": "Likely range, allowing for error",
       "typical": "Typical range in the comparison group"
+    },
+    "quality": {
+      "title": "Read this result with extra care",
+      "fast": "You took about {seconds} seconds per statement. Under {limit} seconds, it’s hard to take a statement in.",
+      "no-variance": "You gave the same answer to every statement. That can be right, but it often means the statements ran together.",
+      "attention": "{missed, plural, one {One reading check wasn’t} other {# reading checks weren’t}} answered as asked, out of {total}.",
+      "skipped": "You skipped {skipped, plural, one {one statement} other {# statements}}, so some scales have no score.",
+      "noChange": "None of this changes your scores. If you’d like a clearer picture, take it again when you have a quiet moment."
     }
   },
   "Support": {
@@ -198,5 +230,14 @@
       "body": "The address may be mistyped, or the page may have moved.",
       "action": "Go to the home page"
     }
+  },
+  "SupportPrompt": {
+    "title": "Support is there if you’d like it",
+    "distress": "It sounds as if things may be hard at the moment. You don’t have to deal with that alone.",
+    "self-harm": "If you’re thinking about harming yourself, please talk to someone now. Calls are confidential.",
+    "hurting-others": "Some of your answers mention wanting others to suffer. Many people have thoughts like that when they’re angry or hurt. If they trouble you, or you’re worried about what you might do, you can talk it through in confidence.",
+    "being-hurt": "If someone is hurting, threatening or controlling you, it isn’t your fault, and there are people who can help.",
+    "conflict": "You mentioned shouting at or insulting people. If arguments are getting out of hand at home or at work, there are people you can talk to in confidence.",
+    "action": "See who you can talk to"
   }
 }

@@ -82,6 +82,8 @@ export const instrumentSchema = z
     family: z.enum(["dark-traits", "dark-core", "impact", "context", "demo"]),
     name: z.string().min(1),
     shortName: z.string().min(1),
+    /** Set when one questionnaire comes in several lengths and the person picks one. */
+    lengthLabel: z.string().min(1).optional(),
     minutes: z.number().int().positive(),
     measures: z.string().min(1),
     citation: referenceId.nullable(),

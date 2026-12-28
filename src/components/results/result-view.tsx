@@ -10,7 +10,9 @@ import type { InstrumentSummary } from "@/lib/instruments/registry";
 import { readResult } from "@/lib/results/reading";
 import { useMirror } from "@/lib/store/use-mirror";
 import { BandKey } from "./band-key";
+import { QualityNotes } from "./quality-notes";
 import { ScaleCard } from "./scale-card";
+import { SupportPrompt } from "./support-prompt";
 
 export function ResultView({
   resultId,
@@ -43,7 +45,14 @@ export function ResultView({
         title={instrument.name}
         intro={t("completedOn", { date: localDate(result.completedAt) })}
       />
-      <LimitsNotice />
+      <div className="space-y-5">
+        <SupportPrompt topics={result.supportTopics} />
+        <LimitsNotice />
+        <QualityNotes
+          quality={result.quality}
+          minSecondsPerItem={instrument.quality.minSecondsPerItem}
+        />
+      </div>
       <section aria-labelledby="scores" className="mt-10">
         <h2 id="scores" className="mb-4 text-2xl font-bold">
           {t("scoresTitle")}
