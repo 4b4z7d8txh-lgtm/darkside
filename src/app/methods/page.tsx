@@ -134,6 +134,7 @@ async function InstrumentDetails({ instrument }: { instrument: InstrumentSummary
               max,
               minLabel,
               maxLabel,
+              method: instrument.scoring.method,
             })}
           </Row>
           <Row label={t("wording")}>
@@ -241,9 +242,9 @@ async function NormTable({ instrument }: { instrument: InstrumentSummary }) {
 
 async function SourceList() {
   const t = await getTranslations("Methods");
-  const references = Object.entries(getReferences()).sort(
-    ([, a], [, b]) => a.authors.localeCompare(b.authors, "en") || a.year - b.year,
-  );
+  const references = Object.entries(getReferences())
+    .filter(([, reference]) => reference.scope !== "research-notes")
+    .sort(([, a], [, b]) => a.authors.localeCompare(b.authors, "en") || a.year - b.year);
   return (
     <section aria-labelledby="sources" className="mt-14">
       <h2 id="sources" className="text-2xl font-bold">

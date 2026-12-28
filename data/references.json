@@ -526,5 +526,291 @@
     "container": "Journal of Personality and Social Psychology, 109(5), 856–871",
     "url": "https://cris-portal.uni-muenster.de/portal/en/publication/24142437",
     "read": "search-summary"
+  },
+  "austin-2018": {
+    "authors": "Austin, E. J., Saklofske, D. H., & Smith, M. M.",
+    "year": 2018,
+    "title": "Development and validation of two short forms of the Managing the Emotions of Others (MEOS) scale",
+    "container": "Frontiers in Psychology, 9, 974",
+    "doi": "10.3389/fpsyg.2018.00974",
+    "licence": "CC BY",
+    "read": "full-text",
+    "note": "Table 5 prints every item of the MEOS-SF. Table 11 has the averages."
+  },
+  "wang-2021": {
+    "authors": "Wang, Q., Zhang, Z., Song, P., Liu, Z., Zhang, Q., Vivino, A. A., Yang, B., & Hu, P.",
+    "year": 2021,
+    "title": "Factor structure and construct validity of the short form of managing the emotions of others (MEOS-SF) scale in the Chinese sample",
+    "container": "PLoS ONE, 16(4), e0249774",
+    "doi": "10.1371/journal.pone.0249774",
+    "licence": "CC BY",
+    "read": "full-text",
+    "note": "Source of the answer scale from 1 (strongly disagree) to 5 (strongly agree)."
+  },
+  "batchelder-2017": {
+    "authors": "Batchelder, L., Brosnan, M., & Ashwin, C.",
+    "year": 2017,
+    "title": "The development and validation of the Empathy Components Questionnaire (ECQ)",
+    "container": "PLoS ONE, 12(1), e0169185",
+    "doi": "10.1371/journal.pone.0169185",
+    "licence": "CC BY",
+    "read": "full-text",
+    "note": "The S1 file holds the final questionnaire and scoring key. The S3 file holds the data we worked out averages from."
+  },
+  "ge-2023": {
+    "authors": "Ge, Y., Ashwin, C., Li, F., Cao, W., Zhang, Y., Zhao, X., Sun, B., & Li, W.",
+    "year": 2023,
+    "title": "The validation of a Mandarin version of the Empathy Components Questionnaire (ECQ-Chinese) in Chinese samples",
+    "container": "PLoS ONE, 18(1), e0275903",
+    "doi": "10.1371/journal.pone.0275903",
+    "licence": "CC BY",
+    "read": "full-text"
+  },
+  "brett-2025": {
+    "authors": "Brett, J. D., Preece, D. A., Becerra, R., Whitehouse, A., & Maybery, M. T.",
+    "year": 2025,
+    "title": "Empathy and autism: Establishing the structure and different manifestations of empathy in autistic individuals using the Perth Empathy Scale",
+    "container": "Journal of Autism and Developmental Disorders, 55(11), 3941–3954",
+    "doi": "10.1007/s10803-024-06491-3",
+    "licence": "CC BY",
+    "read": "full-text"
+  },
+  "lohmann-2024": {
+    "authors": "Lohmann, S., Cowlishaw, S., Ney, L., O’Donnell, M., & Felmingham, K.",
+    "year": 2024,
+    "title": "The trauma and mental health impacts of coercive control: A systematic review and meta-analysis",
+    "container": "Trauma, Violence, & Abuse, 25(1), 630–647",
+    "doi": "10.1177/15248380231162972",
+    "licence": "CC BY",
+    "read": "full-text"
+  },
+  "moeller-2009": {
+    "authors": "Moeller, S. J., Crocker, J., & Bushman, B. J.",
+    "year": 2009,
+    "title": "Creating hostility and conflict: Effects of entitlement and self-image goals",
+    "container": "Journal of Experimental Social Psychology, 45, 448–452",
+    "doi": "10.1016/j.jesp.2008.11.005",
+    "read": "full-text",
+    "note": "Read as the author manuscript in PubMed Central."
+  },
+  "hartgerink-2015": {
+    "authors": "Hartgerink, C. H. J., van Beest, I., Wicherts, J. M., & Williams, K. D.",
+    "year": 2015,
+    "title": "The ordinal effects of ostracism: A meta-analysis of 120 Cyberball studies",
+    "container": "PLoS ONE, 10(5), e0127002",
+    "doi": "10.1371/journal.pone.0127002",
+    "licence": "CC BY",
+    "read": "full-text"
+  },
+  "verkuil-2015": {
+    "authors": "Verkuil, B., Atasayi, S., & Molendijk, M. L.",
+    "year": 2015,
+    "title": "Workplace bullying and mental health: A meta-analysis on cross-sectional and longitudinal data",
+    "container": "PLoS ONE, 10(8), e0135225",
+    "doi": "10.1371/journal.pone.0135225",
+    "licence": "CC BY",
+    "read": "full-text"
+  },
+  "dokkedahl-2022": {
+    "authors": "Dokkedahl, S. B., Kirubakaran, R., Bech-Hansen, D., Kristensen, T. R., & Elklit, A.",
+    "year": 2022,
+    "title": "The psychological subtype of intimate partner violence and its effect on mental health: A systematic review with meta-analyses",
+    "container": "Systematic Reviews, 11, 163",
+    "doi": "10.1186/s13643-022-02025-z",
+    "licence": "CC BY",
+    "read": "full-text"
+  },
+  "davis-1983": {
+    "authors": "Davis, M. H.",
+    "year": 1983,
+    "title": "Measuring individual differences in empathy: Evidence for a multidimensional approach",
+    "container": "Journal of Personality and Social Psychology, 44(1), 113–126",
+    "doi": "10.1037/0022-3514.44.1.113",
+    "read": "search-summary",
+    "scope": "research-notes"
+  },
+  "spreng-2009": {
+    "authors": "Spreng, R. N., McKinnon, M. C., Mar, R. A., & Levine, B.",
+    "year": 2009,
+    "title": "The Toronto Empathy Questionnaire: Scale development and initial validation of a factor-analytic solution to multiple empathy measures",
+    "container": "Journal of Personality Assessment, 91(1), 62–71",
+    "doi": "10.1080/00223890802484381",
+    "read": "full-text",
+    "note": "Read as the author manuscript in PubMed Central.",
+    "scope": "research-notes"
+  },
+  "brett-2023": {
+    "authors": "Brett, J. D., Becerra, R., Maybery, M. T., & Preece, D. A.",
+    "year": 2023,
+    "title": "The psychometric assessment of empathy: Development and validation of the Perth Empathy Scale",
+    "container": "Assessment, 30(4), 1140–1156",
+    "doi": "10.1177/10731911221086987",
+    "read": "search-summary",
+    "scope": "research-notes"
+  },
+  "larionow-preece-2023": {
+    "authors": "Larionow, P., & Preece, D. A.",
+    "year": 2023,
+    "title": "The Perth Empathy Scale: Psychometric properties of the Polish version and its mental health correlates",
+    "container": "European Journal of Investigation in Health, Psychology and Education, 13(11), 2615–2629",
+    "doi": "10.3390/ejihpe13110182",
+    "licence": "CC BY",
+    "read": "full-text",
+    "scope": "research-notes"
+  },
+  "austin-odonnell-2013": {
+    "authors": "Austin, E. J., & O’Donnell, M. M.",
+    "year": 2013,
+    "title": "Development and preliminary validation of a scale to assess managing the emotions of others",
+    "container": "Personality and Individual Differences, 55, 834–839",
+    "doi": "10.1016/j.paid.2013.07.005",
+    "read": "search-summary",
+    "scope": "research-notes"
+  },
+  "murray-close-2010": {
+    "authors": "Murray-Close, D., Ostrov, J. M., Nelson, D. A., Crick, N. R., & Coccaro, E. F.",
+    "year": 2010,
+    "title": "Proactive, reactive, and romantic relational aggression in adulthood: Measurement, predictive validity, gender differences, and association with Intermittent Explosive Disorder",
+    "container": "Journal of Psychiatric Research, 44(6), 393–404",
+    "doi": "10.1016/j.jpsychires.2009.09.005",
+    "read": "full-text",
+    "note": "Read as the author manuscript in PubMed Central.",
+    "scope": "research-notes"
+  },
+  "forrest-2005": {
+    "authors": "Forrest, S., Eatough, V., & Shevlin, M.",
+    "year": 2005,
+    "title": "Measuring adult indirect aggression: The development and psychometric assessment of the Indirect Aggression Scales",
+    "container": "Aggressive Behavior, 31(1), 84–97",
+    "url": "https://irep.ntu.ac.uk/id/eprint/23377/",
+    "read": "abstract",
+    "scope": "research-notes"
+  },
+  "buss-perry-1992": {
+    "authors": "Buss, A. H., & Perry, M.",
+    "year": 1992,
+    "title": "The Aggression Questionnaire",
+    "container": "Journal of Personality and Social Psychology, 63(3), 452–459",
+    "doi": "10.1037/0022-3514.63.3.452",
+    "read": "search-summary",
+    "scope": "research-notes"
+  },
+  "webster-2014": {
+    "authors": "Webster, G. D., DeWall, C. N., Pond, R. S., et al.",
+    "year": 2014,
+    "title": "The Brief Aggression Questionnaire: Psychometric and behavioral evidence for an efficient measure of trait aggression",
+    "container": "Aggressive Behavior, 40(2), 120–139",
+    "doi": "10.1002/ab.21507",
+    "read": "abstract",
+    "scope": "research-notes"
+  },
+  "raine-2006": {
+    "authors": "Raine, A., Dodge, K., Loeber, R., Gatzke-Kopp, L., Lynam, D., Reynolds, C., Stouthamer-Loeber, M., & Liu, J.",
+    "year": 2006,
+    "title": "The Reactive–Proactive Aggression Questionnaire: Differential correlates of reactive and proactive aggression in adolescent boys",
+    "container": "Aggressive Behavior, 32(2), 159–171",
+    "doi": "10.1002/ab.20115",
+    "read": "search-summary",
+    "scope": "research-notes"
+  },
+  "murphy-hoover-1999": {
+    "authors": "Murphy, C. M., & Hoover, S. A.",
+    "year": 1999,
+    "title": "Measuring emotional abuse in dating relationships as a multifactorial construct",
+    "container": "Violence and Victims, 14(1), 39–53",
+    "doi": "10.1891/0886-6708.14.1.39",
+    "read": "abstract",
+    "scope": "research-notes"
+  },
+  "straus-1996": {
+    "authors": "Straus, M. A., Hamby, S. L., Boney-McCoy, S., & Sugarman, D. B.",
+    "year": 1996,
+    "title": "The revised Conflict Tactics Scales (CTS2): Development and preliminary psychometric data",
+    "container": "Journal of Family Issues, 17(3), 283–316",
+    "doi": "10.1177/019251396017003001",
+    "read": "search-summary",
+    "scope": "research-notes"
+  },
+  "jones-2017": {
+    "authors": "Jones, R. T., Browne, K., & Chou, S.",
+    "year": 2017,
+    "title": "A critique of the revised Conflict Tactics Scales-2 (CTS-2)",
+    "container": "Aggression and Violent Behavior, 37, 83–90",
+    "doi": "10.1016/j.avb.2017.08.005",
+    "read": "abstract",
+    "scope": "research-notes"
+  },
+  "mclindon-2025": {
+    "authors": "McLindon, E. V.-M., Brown, C., McKenzie, M., Tarzia, L., & Hegarty, K.",
+    "year": 2025,
+    "title": "Development and validation of the Psychological Abuse in Relationships Scale",
+    "container": "Journal of Interpersonal Violence, 41(9–10), 1985–2008",
+    "doi": "10.1177/08862605251325912",
+    "licence": "CC BY",
+    "read": "full-text",
+    "scope": "research-notes"
+  },
+  "march-2025": {
+    "authors": "March, E., Kay, C. S., Dinić, B. M., Wagstaff, D., Grabovac, B., & Jonason, P. K.",
+    "year": 2025,
+    "title": "“It’s all in your head”: Personality traits and gaslighting tactics in intimate relationships",
+    "container": "Journal of Family Violence, 40, 259–268",
+    "doi": "10.1007/s10896-023-00582-y",
+    "read": "search-summary",
+    "scope": "research-notes"
+  },
+  "campbell-2004": {
+    "authors": "Campbell, W. K., Bonacci, A. M., Shelton, J., Exline, J. J., & Bushman, B. J.",
+    "year": 2004,
+    "title": "Psychological entitlement: Interpersonal consequences and validation of a self-report measure",
+    "container": "Journal of Personality Assessment, 83(1), 29–45",
+    "doi": "10.1207/s15327752jpa8301_04",
+    "read": "search-summary",
+    "scope": "research-notes"
+  },
+  "back-2013": {
+    "authors": "Back, M. D., Küfner, A. C. P., Dufner, M., Gerlach, T. M., Rauthmann, J. F., & Denissen, J. J. A.",
+    "year": 2013,
+    "title": "Narcissistic admiration and rivalry: Disentangling the bright and dark sides of narcissism",
+    "container": "Journal of Personality and Social Psychology, 105, 1013–1037",
+    "doi": "10.1037/a0034431",
+    "read": "search-summary",
+    "scope": "research-notes"
+  },
+  "leckelt-2018": {
+    "authors": "Leckelt, M., Wetzel, E., Gerlach, T. M., Ackerman, R. A., Miller, J. D., Chopik, W. J., & Back, M. D.",
+    "year": 2018,
+    "title": "Validation of the Narcissistic Admiration and Rivalry Questionnaire Short Scale (NARQ-S) in convenience and representative samples",
+    "container": "Psychological Assessment, 30(1), 86–96",
+    "doi": "10.1037/pas0000433",
+    "read": "abstract",
+    "scope": "research-notes"
+  },
+  "marcus-2014": {
+    "authors": "Marcus, D. K., Zeigler-Hill, V., Mercer, S. H., & Norris, A. L.",
+    "year": 2014,
+    "title": "The psychology of spite and the measurement of spitefulness",
+    "container": "Psychological Assessment, 26, 563–574",
+    "doi": "10.1037/a0036039",
+    "read": "search-summary",
+    "scope": "research-notes"
+  },
+  "markey-markey-2009": {
+    "authors": "Markey, P. M., & Markey, C. N.",
+    "year": 2009,
+    "title": "A brief assessment of the interpersonal circumplex: The IPIP-IPC",
+    "container": "Assessment, 16(4), 352–361",
+    "doi": "10.1177/1073191109340382",
+    "read": "abstract",
+    "scope": "research-notes"
+  },
+  "bennett-robinson-2000": {
+    "authors": "Bennett, R. J., & Robinson, S. L.",
+    "year": 2000,
+    "title": "Development of a measure of workplace deviance",
+    "container": "Journal of Applied Psychology, 85(3), 349–360",
+    "doi": "10.1037/0021-9010.85.3.349",
+    "read": "search-summary",
+    "scope": "research-notes"
   }
 }

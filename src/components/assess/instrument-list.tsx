@@ -24,7 +24,7 @@ export function InstrumentList({ instruments }: { instruments: InstrumentSummary
   const shown = instruments.filter((instrument) => instrument.mode === mirror.mode);
 
   return (
-    <div className="grid gap-x-4 gap-y-12 md:grid-cols-2">
+    <div className="space-y-12">
       {FAMILY_ORDER.map((family) => {
         const members = shown.filter((instrument) => instrument.family === family);
         if (members.length === 0) return null;
@@ -34,7 +34,7 @@ export function InstrumentList({ instruments }: { instruments: InstrumentSummary
           <section
             key={family}
             aria-labelledby={`family-${family}`}
-            className={cn("flex flex-col", members.length > 1 && "md:col-span-2")}
+            className="flex flex-col"
           >
             <h2 id={`family-${family}`} className="text-2xl font-bold">
               {t(`family.${family}.title`)}
@@ -42,7 +42,13 @@ export function InstrumentList({ instruments }: { instruments: InstrumentSummary
             <p className="prose-measure mt-1 mb-4 text-muted">{t(`family.${family}.intro`)}</p>
             {lengths.length > 0 ? <LengthPicker forms={lengths} isStarted={isStarted} /> : null}
             {others.length > 0 ? (
-              <ul className={cn("grid grow gap-4", others.length > 1 && "md:grid-cols-2")}>
+              <ul
+                className={cn(
+                  "grid grow gap-4",
+                  others.length === 2 && "md:grid-cols-2",
+                  others.length > 2 && "md:grid-cols-3",
+                )}
+              >
                 {others.map((instrument) => (
                   <li key={instrument.id}>
                     <InstrumentCard instrument={instrument} started={isStarted(instrument.id)} />

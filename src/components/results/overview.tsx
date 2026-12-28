@@ -1,11 +1,12 @@
 "use client";
 
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Segmented } from "@/components/ui/segmented";
 import { getConstruct } from "@/content";
+import { useScoreNumber } from "@/i18n/use-score-number";
 import type { Overview } from "@/lib/results/overview";
 import type { LabelledRow } from "@/components/charts/overview-charts";
 
@@ -24,13 +25,10 @@ type View = "bars" | "radar" | "table";
 /** All scales of one questionnaire on a single axis, as bars, a radar or a table. */
 export function OverviewPanel({ overview }: { overview: Overview }) {
   const t = useTranslations("Results.overview");
-  const format = useFormatter();
+  const format = useScoreNumber();
   const [view, setView] = useState<View>("bars");
   const percentile = overview.unit === "percentile";
-  const number = (value: number) =>
-    percentile
-      ? String(value)
-      : format.number(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const number = (value: number) => format(value, overview.digits);
 
   const rows: LabelledRow[] = overview.rows.map((row) => ({
     id: row.subscaleId,

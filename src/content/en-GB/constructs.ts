@@ -397,6 +397,360 @@ export const constructs = {
       "When people tell you about a problem, how do you find out whether they want advice or company?",
     ],
   },
+  "pressure-tactics": {
+    title: "Using bad feelings as pressure",
+    term: "the Worsen scale",
+    summary:
+      "How readily someone makes others feel bad, through anger, criticism, shame or worry, to change what they do.",
+    levels: {
+      lower: {
+        daily:
+          "You rarely use anger, criticism or shame to get people to change. When something bothers you, you probably raise it another way or let it go.",
+        upside: "People can make a mistake around you without bracing themselves.",
+        risk: "If letting it go is a habit, others may not know when they’ve crossed a line.",
+      },
+      typical: {
+        daily:
+          "Now and then you use a sharp word, a telling-off or a cold mood to get your point across, perhaps when you’re stressed or feel unheard.",
+        upside: "People can tell when something matters to you.",
+        risk: "What feels like a small push to you can land much harder on the other person.",
+      },
+      higher: {
+        daily:
+          "You may often use anger, criticism or embarrassment to get people to do something, or to stop them doing it.",
+        upside: "It can get quick results, and people rarely wonder where you stand.",
+        risk: "People may go along with you because they’re wary of you, and hide mistakes instead of telling you about them.",
+      },
+    },
+    findings: [
+      {
+        text: "In a UK study with more than 220 students, people who scored higher here scored lower on empathy, on agreeableness and on honesty-humility, a trait about fairness and modesty.",
+        source: "austin-2018",
+      },
+      {
+        text: "Men scored higher than women on this scale, among both UK and Canadian students.",
+        source: "austin-2018",
+      },
+    ],
+    questions: [
+      "When did you last raise your voice or criticise someone to get something done? What did you want from them?",
+      "How could you have asked for it directly?",
+      "Who goes quiet around you when you’re annoyed?",
+    ],
+  },
+  "insincere-tactics": {
+    title: "Guilt, sulking and flattery",
+    term: "the Inauthentic scale",
+    summary:
+      "How often someone uses sulking, guilt, sympathy or flattery to get a result, without asking for it outright.",
+    levels: {
+      lower: {
+        daily:
+          "You tend to say what you want instead of hinting, sulking or buttering people up.",
+        upside: "People don’t have to guess what you mean or what you’re after.",
+        risk: "Being direct can come across as blunt. A little charm does no harm.",
+      },
+      typical: {
+        daily:
+          "You sometimes sulk, play for sympathy or pay a compliment with a purpose, about as often as most people.",
+        upside: "You can smooth things over, and you notice what moves people.",
+        risk: "Hints and moods are easy to misread. The other person may feel blamed without knowing what for.",
+      },
+      higher: {
+        daily:
+          "You may often lean on guilt, sulking, sympathy or flattery to get someone to do what you’d like.",
+        upside: "It can work in the short run, and it spares you an awkward conversation.",
+        risk: "When people notice, they may stop believing your compliments, or feel that they’re always making something up to you.",
+      },
+    },
+    findings: [
+      {
+        text: "In a UK study with more than 220 students, people who scored higher here scored lower on honesty-humility, a trait about fairness and modesty, and a little lower on empathy.",
+        source: "austin-2018",
+      },
+    ],
+    questions: [
+      "When did you last go quiet or sulk? What were you hoping the other person would do?",
+      "Which request do you find hard to say out loud?",
+      "When has someone made you feel guilty on purpose? What did that do to the two of you?",
+    ],
+  },
+  comforting: {
+    title: "Comforting people",
+    term: "the Enhance scale",
+    summary:
+      "How readily someone reassures, listens and helps when another person is worried or upset.",
+    levels: {
+      lower: {
+        daily:
+          "When someone is upset, you may not know what to say, or you may prefer to give them space.",
+        upside: "You’re unlikely to take over other people’s problems.",
+        risk: "People may think you haven’t noticed or don’t mind, even when you do.",
+      },
+      typical: {
+        daily:
+          "You usually try to reassure or help when someone is worried, though not always and not with everyone.",
+        upside: "People can find some comfort with you without feeling crowded.",
+        risk: "When you’re busy or tired, you may offer a quick fix when they wanted you to listen.",
+      },
+      higher: {
+        daily:
+          "You tend to step in with calm, understanding and practical help when someone is struggling.",
+        upside: "People are likely to come to you when something is wrong.",
+        risk: "You may carry more than your share, or jump to solutions before the other person is ready.",
+      },
+    },
+    findings: [
+      {
+        text: "In a UK study with more than 220 students, people who scored higher here also scored higher on empathy.",
+        source: "austin-2018",
+      },
+    ],
+    questions: [
+      "When someone close to you is upset, what do you do first?",
+      "How do you find out whether they want comfort, advice or company?",
+      "Who comforts you?",
+    ],
+  },
+  "cheering-up": {
+    title: "Cheering people up",
+    term: "the Divert scale",
+    summary:
+      "How often someone uses humour, cheerfulness or a change of subject to lift another person’s mood.",
+    levels: {
+      lower: {
+        daily: "You rarely joke or change the subject to lift someone’s mood.",
+        upside: "People can be sad or angry around you without being hurried out of it.",
+        risk: "A tense moment may last longer than it needs to.",
+      },
+      typical: {
+        daily: "You sometimes use a joke or a cheerful word to lighten the mood, if the moment allows it.",
+        upside: "You can take the edge off a tense situation.",
+        risk: "You may not always notice when someone would rather be heard than cheered up.",
+      },
+      higher: {
+        daily: "You often reach for humour or cheerfulness when someone is low, angry or awkward.",
+        upside: "People may feel lighter after spending time with you.",
+        risk: "Someone who is really struggling may feel brushed aside.",
+      },
+    },
+    findings: [
+      {
+        text: "Among both UK and Canadian students, people who scored higher here said they were in a better mood themselves.",
+        source: "austin-2018",
+      },
+    ],
+    questions: [
+      "When you make a joke in a tense moment, who is it for: them or you?",
+      "How can you tell whether someone wants to be cheered up?",
+    ],
+  },
+  "hiding-feelings": {
+    title: "Hiding your own feelings",
+    term: "the Conceal scale",
+    summary: "How much someone keeps their own hurt, anger or worry from other people.",
+    levels: {
+      lower: {
+        daily: "When you’re hurt or angry, the people around you usually find out.",
+        upside: "Others know how you are, and that gives them the chance to help.",
+        risk: "A strong reaction in the moment may say more than you meant to.",
+      },
+      typical: {
+        daily:
+          "You share some feelings and keep others to yourself, depending on who you’re with.",
+        upside: "You can choose your moment.",
+        risk: "What you keep back may come out later as irritation or distance.",
+      },
+      higher: {
+        daily:
+          "You tend to play down hurt, anger or low moods, and to deal with problems on your own.",
+        upside: "You can stay composed when other people need you to.",
+        risk: "People can’t respond to something they don’t know about, and carrying it alone can be lonely.",
+      },
+    },
+    findings: [
+      {
+        text: "Among both UK and Canadian students, people who hid their feelings more were a little less satisfied with their lives.",
+        source: "austin-2018",
+      },
+    ],
+    questions: [
+      "Who knows when you’re having a hard time? How would they know?",
+      "What do you expect would happen if you told someone?",
+    ],
+  },
+  "wanting-to-help": {
+    title: "Wanting to help",
+    term: "affective drive",
+    summary:
+      "How much someone wants to help other people and to take their feelings into account.",
+    levels: {
+      lower: {
+        daily:
+          "Helping may not be the first thing on your mind, and you may act before you think about how others will take it.",
+        upside: "You’re clear about your own priorities, and you don’t get drawn into every problem.",
+        risk: "People may feel that they can’t turn to you, or that their feelings come second.",
+      },
+      typical: {
+        daily:
+          "You like to help and you think about people’s feelings, as long as it doesn’t cost you too much.",
+        upside: "You can be kind without wearing yourself out.",
+        risk: "When you’re under pressure, other people’s feelings may slip off your list.",
+      },
+      higher: {
+        daily: "You want to help, and you usually think about how your actions will affect people.",
+        upside: "People are likely to feel looked after around you.",
+        risk: "You may help before anyone has asked, or give more than you can spare.",
+      },
+    },
+    findings: [
+      {
+        text: "Of the five parts of empathy in this questionnaire, this one was the best guide to how much people wanted to be social, measured with a separate questionnaire.",
+        source: "batchelder-2017",
+      },
+    ],
+    questions: [
+      "Whose feelings did you take into account in your last big decision? Whose did you forget?",
+      "When do you help because you want to, and when because you feel you should?",
+    ],
+  },
+  "taking-their-view": {
+    title: "Wanting to see their side",
+    term: "cognitive drive",
+    summary:
+      "How much someone wants to know what other people think and how things look from where they stand.",
+    levels: {
+      lower: {
+        daily:
+          "In a disagreement you may stay with your own view, and what the other person thinks may not interest you much.",
+        upside: "You don’t lose yourself in other people’s opinions.",
+        risk: "You may miss something that would change your mind, and the other person may feel unheard.",
+      },
+      typical: {
+        daily:
+          "You’re often curious about how others see things, though perhaps less so when you’re upset with them.",
+        upside: "You can weigh another view without dropping your own.",
+        risk: "Your curiosity may stop just when it would help most, in the middle of an argument.",
+      },
+      higher: {
+        daily:
+          "You like to understand what people think, and you try to see their side before you judge them.",
+        upside: "It can help you settle disagreements and spot misunderstandings early.",
+        risk: "You may think so hard about their side that you forget to say yours.",
+      },
+    },
+    findings: [
+      {
+        text: "Imagining someone’s point of view didn’t make people any better at guessing it. In 25 experiments, what helped was asking them.",
+        source: "eyal-2018",
+      },
+    ],
+    questions: [
+      "Think of your last argument. Could you explain the other person’s view in words they’d agree with?",
+      "What could you have asked them?",
+    ],
+  },
+  "reading-people": {
+    title: "Reading people",
+    term: "cognitive ability",
+    summary: "How well someone feels they pick up what other people are thinking or feeling.",
+    levels: {
+      lower: {
+        daily:
+          "You may find it hard to tell what people mean or feel, and their reactions can surprise you.",
+        upside: "You may be more likely to ask than to assume.",
+        risk: "You may miss a hint that someone is uncomfortable, without meaning to.",
+      },
+      typical: {
+        daily:
+          "You usually notice when someone is uncomfortable, and you sometimes misread a person or a mood.",
+        upside: "You pick up enough to get along with most people.",
+        risk: "It’s easy to be sure and wrong. Checking costs little.",
+      },
+      higher: {
+        daily:
+          "You feel you’re quick to notice when someone is uncomfortable, or says one thing and means another.",
+        upside: "You can respond before a small problem grows.",
+        risk: "Reading people well can be used to look after them or to steer them. And feeling sure isn’t the same as being right.",
+      },
+    },
+    findings: [
+      {
+        text: "On a similar questionnaire, autistic people scored lower on average, and they differed from one another more than other people did. The average says little about any one person.",
+        source: "brett-2025",
+      },
+    ],
+    questions: [
+      "How do you check whether you’ve read someone correctly?",
+      "When did you last get someone’s feelings wrong? How did you find out?",
+    ],
+  },
+  "responding-to-feelings": {
+    title: "Responding to feelings",
+    term: "affective ability",
+    summary: "How well someone feels they respond when another person shares their feelings.",
+    levels: {
+      lower: {
+        daily: "When someone opens up, you may feel unsure what to do or say.",
+        upside: "You’re unlikely to pretend that you understand when you don’t.",
+        risk: "People may share less with you, and you may not know why.",
+      },
+      typical: {
+        daily: "You can usually respond to someone’s feelings, though some moments leave you stuck.",
+        upside: "People can talk to you about feelings, and about everything else.",
+        risk: "When you don’t know what to say, your silence may look like not caring.",
+      },
+      higher: {
+        daily: "You feel at ease with other people’s feelings, and friends may often confide in you.",
+        upside: "People are likely to feel understood around you.",
+        risk: "You may end up as everyone’s listener. Your own feelings need room too.",
+      },
+    },
+    findings: [
+      {
+        text: "In a study with 115 students, people felt more understood by someone who listened actively than by someone who gave advice. The difference was small.",
+        source: "weger-2014",
+      },
+    ],
+    questions: [
+      "What do you usually say when someone tells you about a hard day?",
+      "What helps you when you’re the one who is upset?",
+    ],
+  },
+  "feeling-with-others": {
+    title: "Feeling with others",
+    term: "affective reactivity",
+    summary: "How strongly other people’s feelings rub off on someone.",
+    levels: {
+      lower: {
+        daily:
+          "Other people’s moods may not affect you much, and you tend to keep out of their emotional problems.",
+        upside: "You can stay calm when others are upset, and that can help in a crisis.",
+        risk: "You may come across as cold, even when you do care.",
+      },
+      typical: {
+        daily: "Other people’s feelings reach you, but they don’t usually take over.",
+        upside: "You can share someone’s joy or worry and still think clearly.",
+        risk: "You may switch off when there’s a lot going on, just when someone needs you.",
+      },
+      higher: {
+        daily:
+          "You feel other people’s joy and pain strongly. When someone cries, you may be close to tears too.",
+        upside: "People can sense that what happens to them matters to you.",
+        risk: "Strong feelings can wear you out, or make you pull back to protect yourself.",
+      },
+    },
+    findings: [
+      {
+        text: "Of the five parts of empathy in this questionnaire, this one showed the largest difference between women and men. Women scored about two points higher, on a scale from 7 to 28.",
+        source: "batchelder-2017",
+      },
+    ],
+    questions: [
+      "Whose feelings affect you most? Whose barely reach you?",
+      "What do you do when someone’s distress becomes too much for you?",
+    ],
+  },
   extraversion: {
     title: "Outgoingness",
     term: "Extraversion",
@@ -521,20 +875,22 @@ export const constructs = {
 
 export type ConstructId = keyof typeof constructs;
 
-/** Findings about a whole group of scales, shown once per result page. */
-export const familyFindings: Record<string, Finding[]> = {
-  "dark-traits": [
-    {
-      text: "These traits overlap a lot, and all of them go with lower agreeableness, a broad trait about warmth and fairness.",
-      source: "muris-2017",
-    },
-    {
-      text: "They can change. In a 16-week study with 467 students, weekly challenges that practised kindness lowered scores on Machiavellianism, narcissism and psychopathy.",
-      source: "hudson-2022",
-    },
-  ],
-  "dark-core": [],
-  impact: [
+/** Findings about a questionnaire as a whole, shown once per result page. Keyed by its id. */
+const darkTraits: Finding[] = [
+  {
+    text: "These traits overlap a lot, and all of them go with lower agreeableness, a broad trait about warmth and fairness.",
+    source: "muris-2017",
+  },
+  {
+    text: "They can change. In a 16-week study with 467 students, weekly challenges that practised kindness lowered scores on Machiavellianism, narcissism and psychopathy.",
+    source: "hudson-2022",
+  },
+];
+
+export const instrumentFindings: Record<string, Finding[]> = {
+  sd3: darkTraits,
+  sd4: darkTraits,
+  "ipip-impact": [
     {
       text: "All five scales are parts of agreeableness. Across 142 meta-analyses, higher agreeableness went with better outcomes for 93% of the things researchers measured. Most of the links were modest.",
       source: "wilmot-ones-2022",
@@ -544,11 +900,16 @@ export const familyFindings: Record<string, Finding[]> = {
       source: "judge-2012",
     },
   ],
-  context: [
+  ecq: [
+    {
+      text: "Empathy can grow with practice. Across 18 randomised trials, people who were trained in it scored higher afterwards than people who weren’t.",
+      source: "teding-2016",
+    },
+  ],
+  "mini-ipip": [
     {
       text: "When 78 published links between these broad traits and life outcomes were tested again, 87% held up. The links were usually a little weaker than first reported.",
       source: "soto-2019",
     },
   ],
-  demo: [],
 };

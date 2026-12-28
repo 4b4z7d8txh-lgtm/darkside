@@ -100,6 +100,21 @@ describe("change between two results", () => {
     expect(series?.points[0]).toMatchObject({ low: null, high: null });
   });
 
+  it("puts added-up scores on their own axis, one mark per point on the answer scale", () => {
+    const meos = summarise(loadInstrument("meos-sf"));
+    const [worsen] = buildSeries(
+      [
+        result(meos, "2026-01-01", [18, 20, 20, 20, 20]),
+        result(meos, "2026-02-01", [11, 20, 20, 20, 20]),
+      ],
+      meos,
+    );
+    expect(worsen).toMatchObject({ min: 6, max: 30, ticks: [6, 12, 18, 24, 30], digits: 0 });
+    // Smallest difference beyond error: 1.96 × √2 × 3.92 × √(1 − .79) = 4.979 points.
+    expect(worsen?.sinceLast?.threshold).toBeCloseTo(4.979, 2);
+    expect(worsen?.sinceLast).toMatchObject({ direction: "down", beyondError: true });
+  });
+
   it("skips scales that weren't scored both times", () => {
     const series = buildSeries(
       [result(sd3, "2026-01-01", [3, null, 2]), result(sd3, "2026-02-01", [3, 3, 2])],

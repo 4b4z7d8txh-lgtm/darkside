@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import ecqStudy from "@data/norm-sources/ecq-study2.json";
 import samples from "@data/norm-sources/sd3-samples.json";
 import { normInScoringUnit, readAll, readPrimary } from "@/lib/instruments/interpret";
 import { summarise } from "@/lib/instruments/registry";
@@ -64,6 +65,27 @@ describe("SD3 pooled norms", () => {
     ]);
     expect(pooled.mean).toBe(4);
     expect(pooled.sd).toBeCloseTo(Math.sqrt(20 / 3), 10);
+  });
+});
+
+describe("ECQ averages for everyone together", () => {
+  const ecq = loadInstrument("ecq");
+  const scales = [
+    "affective-drive",
+    "cognitive-drive",
+    "cognitive-ability",
+    "affective-ability",
+    "affective-reactivity",
+  ] as const;
+
+  // The article prints women and men apart. Pooling those has to give the averages we use.
+  it.each(scales)("%s matches the published averages for women and men", (scale) => {
+    const pooled = poolSamples(ecqStudy.groups.map((group) => ({ n: group.n, ...group[scale] })));
+    const norm = ecq.norms.find((n) => n.subscaleId === scale);
+    expect(norm?.n).toBe(pooled.n);
+    expect(Math.abs((norm?.mean ?? 0) - pooled.mean)).toBeLessThan(0.011);
+    expect(Math.abs((norm?.sd ?? 0) - pooled.sd)).toBeLessThan(0.011);
+    expect(norm?.reliability.value).toBe(ecqStudy.alphaFromData[scale]);
   });
 });
 

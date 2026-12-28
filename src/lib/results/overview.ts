@@ -17,6 +17,10 @@ export interface Overview {
   unit: "percentile" | "raw";
   min: number;
   max: number;
+  /** Axis marks. */
+  ticks: number[];
+  /** Decimals to show in a value. */
+  digits: 0 | 1;
   rows: OverviewRow[];
 }
 
@@ -33,6 +37,8 @@ export function buildOverview(scales: ScaleResult[]): Overview | null {
       unit: "percentile",
       min: 0,
       max: 100,
+      ticks: [0, 25, 50, 75, 100],
+      digits: 0,
       rows: scored.map(({ subscaleId, construct, reading }) => ({
         subscaleId,
         construct,
@@ -47,6 +53,8 @@ export function buildOverview(scales: ScaleResult[]): Overview | null {
     unit: "raw",
     min: first.min,
     max: first.max,
+    ticks: first.ticks,
+    digits: first.digits,
     rows: scored.map(({ subscaleId, construct, raw }) => ({
       subscaleId,
       construct,

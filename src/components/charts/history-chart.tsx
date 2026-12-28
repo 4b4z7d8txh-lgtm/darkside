@@ -67,7 +67,6 @@ export function HistoryChart({
   const sameDay = first.dateText === last.dateText;
   // Air on both sides, so the date labels fit and the typical range fills the plot.
   const margin = Math.max(last.time - first.time, 60_000) * 0.18;
-  const ticks = Array.from({ length: series.max - series.min + 1 }, (_, i) => series.min + i);
 
   return (
     <ChartFrame height={HISTORY_CHART_HEIGHT}>
@@ -104,7 +103,7 @@ export function HistoryChart({
           />
           <YAxis
             domain={[series.min, series.max]}
-            ticks={ticks}
+            ticks={series.ticks}
             width={28}
             tick={AXIS_TICK}
             tickLine={false}

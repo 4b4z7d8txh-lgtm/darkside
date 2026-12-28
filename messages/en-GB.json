@@ -13,6 +13,7 @@
     "skip": "Skip to main content",
     "assess": "Questionnaires",
     "results": "Results",
+    "impact": "Impact on others",
     "support": "Get support",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
@@ -116,7 +117,7 @@
       },
       "impact": {
         "title": "Effect on other people",
-        "intro": "Everyday habits that other people notice. The “Impact on others” page uses this one most."
+        "intro": "Habits that other people notice. The “Impact on others” page draws on these three most."
       },
       "context": {
         "title": "Wider personality",
@@ -284,6 +285,46 @@
       "body": "It will be removed from this browser for good. There’s no copy anywhere else.",
       "confirm": "Delete the result",
       "cancel": "Keep it"
+    },
+    "toImpact": "See the impact on others"
+  },
+  "Impact": {
+    "title": "Impact on others",
+    "intro": "Four patterns that can hurt other people, next to your own scores. Use them to think about real moments with real people.",
+    "contents": "On this page",
+    "grouping": "Putting scales together into patterns is our idea and hasn’t been tested. That’s why your scores are never added up into one number here. <link>What is ours and what comes from research</link>",
+    "looksLike": "What it can look like",
+    "lands": "How it can feel to someone else",
+    "questions": "Questions to think about",
+    "scores": "Your scores",
+    "noneYet": "None of your questionnaires cover this yet.",
+    "fillGap": "{count, plural, one {This questionnaire would add to it:} other {These questionnaires would add to it:}}",
+    "noComparison": "You scored {raw} on a scale from {min} to {max}. We found no averages to compare it with.",
+    "direction": {
+      "toward": "Goes with this pattern",
+      "maybe-toward": "May go with this pattern",
+      "typical": "About as much as most people",
+      "away": "Points away from this pattern",
+      "unsure": "Too uncertain to say either way"
+    },
+    "core": {
+      "title": "What the four patterns share",
+      "body": "They all put one person’s gain first when someone else pays for it. The Dark Factor measures how strongly someone leans that way."
+    },
+    "strengths": {
+      "title": "What already helps the people around you",
+      "body": "On these scales you’re about as high as most people, or higher, even allowing for measurement error."
+    },
+    "add": {
+      "titleEmpty": "Your scores aren’t here yet",
+      "bodyEmpty": "This page fills in once you’ve taken one or more of these questionnaires. You can read about the patterns without them.",
+      "titleMore": "Questionnaires that would fill the gaps",
+      "length": "{count, plural, one {# statement} other {# statements}}, about {minutes, plural, one {# minute} other {# minutes}}"
+    },
+    "support": {
+      "title": "If this is close to home",
+      "body": "Maybe you’re worried about how you treat someone. Maybe someone treats you this way. Either way, you can talk it over with a person in confidence.",
+      "action": "See who you can talk to"
     }
   },
   "Support": {
@@ -306,6 +347,7 @@
     "hurting-others": "Some of your answers mention wanting others to suffer. Many people have thoughts like that when they’re angry or hurt. If they trouble you, or you’re worried about what you might do, you can talk it through in confidence.",
     "being-hurt": "If someone is hurting, threatening or controlling you, it isn’t your fault, and there are people who can help.",
     "conflict": "You mentioned shouting at or insulting people. If arguments are getting out of hand at home or at work, there are people you can talk to in confidence.",
+    "pressure": "You mentioned using anger, put-downs or worry to change what someone does. If that happens with someone close to you and you’d like it to stop, there are people you can talk to in confidence.",
     "action": "See who you can talk to"
   },
   "Methods": {
@@ -327,7 +369,7 @@
       "source": "Published in",
       "measures": "Measures",
       "format": "Format",
-      "formatBody": "{count} statements, {reverse, plural, =0 {none} other {#}} of them worded the other way round. Answers run from {min} ({minLabel}) to {max} ({maxLabel}).",
+      "formatBody": "{count} statements, {reverse, plural, =0 {none} other {#}} of them worded the other way round. Answers run from {min} ({minLabel}) to {max} ({maxLabel}). A score is the {method, select, sum {sum} other {average}} of the answers.",
       "wording": "Where the wording comes from",
       "retest": "Taking it twice",
       "retestBody": "Scores {interval} apart correlated at {value}.",
@@ -335,6 +377,7 @@
       "licence": "Licence",
       "licenceStatus": {
         "public-domain": "Public domain.",
+        "open-licence": "Open licence.",
         "free-with-conditions": "Free with conditions.",
         "non-commercial": "Non-commercial use only.",
         "unclear": "Unclear.",

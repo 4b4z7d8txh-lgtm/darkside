@@ -16,6 +16,7 @@ export const SUPPORT_TOPICS = [
   "hurting-others",
   "being-hurt",
   "conflict",
+  "pressure",
 ] as const;
 export type SupportTopic = (typeof SUPPORT_TOPICS)[number];
 
@@ -90,6 +91,7 @@ export const instrumentSchema = z
     licence: z.strictObject({
       status: z.enum([
         "public-domain",
+        "open-licence",
         "free-with-conditions",
         "non-commercial",
         "unclear",
@@ -229,6 +231,8 @@ export const referenceSchema = z.strictObject({
   /** How closely we read the source ourselves. See READ_LEVELS. */
   read: z.enum(READ_LEVELS),
   note: z.string().optional(),
+  /** Set when only docs/instrument-research.md cites it, so the app itself leaves it out. */
+  scope: z.literal("research-notes").optional(),
 });
 export type Reference = z.infer<typeof referenceSchema>;
 export const referencesSchema = z.record(id, referenceSchema);

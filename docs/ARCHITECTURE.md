@@ -120,6 +120,13 @@ Flags are advice about how much weight to give a result. They never change a sco
 
 The first two are the published exclusion rules used by the authors of the D scales.
 
+### Impact on others
+
+`lib/impact/patterns.ts` maps scales to four patterns of behaviour and says which end of each
+scale goes with the pattern. It works on constructs, not on questionnaires, so the SD3 and the
+SD4 can both supply "machiavellianism". The page shows each scale on its own. There is no pattern
+score and no total. [instrument-research.md](instrument-research.md) explains the choice of scales.
+
 ## 5. Browser data
 
 One versioned document per mode, validated with zod on every read:

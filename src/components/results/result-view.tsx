@@ -7,9 +7,10 @@ import { LinkButton } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Notice } from "@/components/ui/notice";
 import { LoadingBlock, PageHeader } from "@/components/ui/page";
-import { getFamilyFindings } from "@/content";
+import { getInstrumentFindings } from "@/content";
 import { useLocalDate } from "@/i18n/use-local-date";
 import type { Citations, InstrumentSummary } from "@/lib/instruments/registry";
+import { feedsImpact } from "@/lib/impact/patterns";
 import { buildOverview } from "@/lib/results/overview";
 import { readResult } from "@/lib/results/reading";
 import { useMirror } from "@/lib/store/use-mirror";
@@ -55,7 +56,7 @@ export function ResultView({
 
   const scales = readResult(result, instrument);
   const overview = buildOverview(scales);
-  const findings = getFamilyFindings(instrument.family);
+  const findings = getInstrumentFindings(instrument.id);
 
   const remove = () => {
     mirror.store.update((state) => ({
@@ -134,7 +135,12 @@ export function ResultView({
           {t("nextTitle")}
         </h2>
         <div className="flex flex-wrap gap-3">
-          <LinkButton href="/results">{t("toResults")}</LinkButton>
+          {feedsImpact(instrument) ? (
+            <LinkButton href="/impact">{t("toImpact")}</LinkButton>
+          ) : null}
+          <LinkButton variant="secondary" href="/results">
+            {t("toResults")}
+          </LinkButton>
           <LinkButton variant="secondary" href={`/assess/${instrument.id}` as Route}>
             {t("retake")}
           </LinkButton>

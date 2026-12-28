@@ -149,6 +149,8 @@ test("the methods page covers every questionnaire, its licence and its sources",
     "Short Dark Triad",
     "Short Dark Tetrad",
     "How you treat people",
+    "How you handle other people’s feelings",
+    "Empathy",
     "Big Five, short form",
   ]) {
     const article = page.getByRole("article", { name });

@@ -5,7 +5,7 @@ import type { ScaleResult } from "@/lib/results/reading";
  * in colour, and the score as a dot. Decorative for screen readers, because the text beside
  * it says the same.
  */
-export function ScoreBand({ scale }: { scale: ScaleResult }) {
+export function ScoreBand({ scale, compact }: { scale: ScaleResult; compact?: boolean }) {
   if (scale.raw === null) return null;
   const { min, max, raw, reading } = scale;
   const at = (value: number) => ((Math.min(max, Math.max(min, value)) - min) / (max - min)) * 100;
@@ -37,10 +37,12 @@ export function ScoreBand({ scale }: { scale: ScaleResult }) {
           style={{ left: `${at(raw)}%` }}
         />
       </div>
-      <div className="flex justify-between text-sm text-muted">
-        <span>{min}</span>
-        <span>{max}</span>
-      </div>
+      {compact ? null : (
+        <div className="flex justify-between text-sm text-muted">
+          <span>{min}</span>
+          <span>{max}</span>
+        </div>
+      )}
     </div>
   );
 }

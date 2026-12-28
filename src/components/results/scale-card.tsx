@@ -1,8 +1,9 @@
 "use client";
 
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Card } from "@/components/ui/card";
 import { getConstruct } from "@/content";
+import { useScoreNumber } from "@/i18n/use-score-number";
 import type { Citations, InstrumentSummary } from "@/lib/instruments/registry";
 import { inHundred, summariseLevel, type ScaleResult } from "@/lib/results/reading";
 import { Interpretation } from "./interpretation";
@@ -18,11 +19,9 @@ export function ScaleCard({
   citations: Citations;
 }) {
   const t = useTranslations("Results");
-  const format = useFormatter();
+  const number = useScoreNumber();
   const text = getConstruct(scale.construct);
-  const { reading, raw } = scale;
-  const number = (value: number) =>
-    format.number(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const { reading, raw, digits } = scale;
 
   return (
     <Card>
@@ -42,9 +41,9 @@ export function ScaleCard({
           <ScoreBand scale={scale} />
           <p className="mt-2">
             {t("rawScore", {
-              raw: number(raw),
-              min: number(scale.min),
-              max: number(scale.max),
+              raw: number(raw, digits),
+              min: number(scale.min, digits),
+              max: number(scale.max, digits),
             })}{" "}
             {reading
               ? t("percentile", {

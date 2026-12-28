@@ -58,7 +58,7 @@ describe("live gate", () => {
 
   it("finds no placeholder in anything that runs live", () => {
     const runnable = getInstruments().filter((instrument) => canRun(instrument, "live"));
-    expect(runnable.map((i) => i.id)).toEqual(["d16", "d70", "sd4", "sd3", "ipip-impact", "mini-ipip"]);
+    expect(runnable.map((i) => i.id)).toEqual(["d16", "d70", "sd4", "sd3", "ipip-impact", "meos-sf", "ecq", "mini-ipip"]);
     for (const instrument of runnable) {
       for (const item of instrument.items) expect(item.text).not.toContain(PLACEHOLDER);
     }

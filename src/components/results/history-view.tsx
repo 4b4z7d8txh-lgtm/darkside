@@ -1,7 +1,7 @@
 "use client";
 
 import type { Route } from "next";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { LinkButton } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import { Notice } from "@/components/ui/notice";
 import { LoadingBlock } from "@/components/ui/page";
 import { getConstruct } from "@/content";
 import { useLocalDate } from "@/i18n/use-local-date";
+import { useScoreNumber } from "@/i18n/use-score-number";
 import type { ChangeReading } from "@/lib/instruments/change";
 import type { Citations, InstrumentSummary } from "@/lib/instruments/registry";
 import { groupResults, type HistoryGroup, type HistorySeries } from "@/lib/results/history";
@@ -108,30 +109,26 @@ function GroupSection({ group }: { group: HistoryGroup }) {
   );
 }
 
-function useNumber() {
-  const format = useFormatter();
-  return (value: number) =>
-    format.number(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-}
-
 function TrendCard({ series }: { series: HistorySeries }) {
   const t = useTranslations("Results.history");
   const localDate = useLocalDate();
-  const number = useNumber();
+  const number = useScoreNumber();
   return (
     <Card>
       <h4 className="text-lg font-bold">{getConstruct(series.construct).title}</h4>
       <div className="mt-1 mb-4 space-y-1">
-        <ChangeText change={series.sinceLast} since="last" hasNorms={series.typical !== null} />
+        <ChangeText change={series.sinceLast} since="last" digits={series.digits} />
         {series.sinceFirst ? (
-          <ChangeText change={series.sinceFirst} since="first" hasNorms />
+          <ChangeText change={series.sinceFirst} since="first" digits={series.digits} />
         ) : null}
       </div>
       <Chart
         series={series}
         formatDate={localDate}
-        scoreText={(score) => t("tipScore", { score: number(score) })}
-        rangeText={(low, high) => t("tipRange", { low: number(low), high: number(high) })}
+        scoreText={(score) => t("tipScore", { score: number(score, series.digits) })}
+        rangeText={(low, high) =>
+          t("tipRange", { low: number(low, series.digits), high: number(high, series.digits) })
+        }
       />
     </Card>
   );
@@ -140,21 +137,21 @@ function TrendCard({ series }: { series: HistorySeries }) {
 function ChangeText({
   change,
   since,
-  hasNorms,
+  digits,
 }: {
   change: ChangeReading | null;
   since: "last" | "first";
-  hasNorms: boolean;
+  digits: number;
 }) {
   const t = useTranslations("Results.history");
-  const number = useNumber();
-  if (!hasNorms || !change) return <p>{t("changeUnknown")}</p>;
+  const number = useScoreNumber();
+  if (!change) return <p>{t("changeUnknown")}</p>;
   // Differences that would print as "0.0" are no difference to a reader.
   if (Math.abs(change.difference) < 0.05) return <p>{t("changeNone", { since })}</p>;
   const values = {
     since,
     direction: change.direction,
-    amount: number(Math.abs(change.difference)),
+    amount: number(Math.abs(change.difference), digits),
   };
   return (
     <p className={change.beyondError ? "font-semibold" : undefined}>
@@ -166,7 +163,7 @@ function ChangeText({
 function TrendTable({ series }: { series: HistorySeries[] }) {
   const t = useTranslations("Results.history");
   const localDate = useLocalDate();
-  const number = useNumber();
+  const number = useScoreNumber();
   const dates = [
     ...new Map(
       series.flatMap((entry) => entry.points.map((p) => [p.resultId, p.completedAt] as const)),
@@ -206,11 +203,11 @@ function TrendTable({ series }: { series: HistorySeries[] }) {
                     {!point
                       ? "–"
                       : point.low === null || point.high === null
-                        ? number(point.raw)
+                        ? number(point.raw, entry.digits)
                         : t("cell", {
-                            score: number(point.raw),
-                            low: number(point.low),
-                            high: number(point.high),
+                            score: number(point.raw, entry.digits),
+                            low: number(point.low, entry.digits),
+                            high: number(point.high, entry.digits),
                           })}
                   </td>
                 );

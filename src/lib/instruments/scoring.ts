@@ -65,6 +65,21 @@ export function scoreInstrument(
   return instrument.subscales.map((subscale) => scoreSubscale(instrument, subscale, answers));
 }
 
+/** Added-up answers are whole numbers. Averages are shown with one decimal. */
+export function scoreDigits(instrument: Pick<InstrumentFile, "scoring">): 0 | 1 {
+  return instrument.scoring.method === "sum" ? 0 : 1;
+}
+
+/** One axis mark per point on the answer scale, in the unit the subscale is scored in. */
+export function scoreTicks(
+  instrument: Pick<InstrumentFile, "responseScale" | "scoring">,
+  itemCount: number,
+): number[] {
+  const { min, max } = instrument.responseScale;
+  const factor = instrument.scoring.method === "sum" ? itemCount : 1;
+  return Array.from({ length: max - min + 1 }, (_, i) => (min + i) * factor);
+}
+
 /** Lowest and highest score a subscale can take, in the questionnaire's own unit. */
 export function scoreRange(
   instrument: Pick<InstrumentFile, "responseScale" | "scoring">,

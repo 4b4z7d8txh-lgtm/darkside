@@ -55,7 +55,17 @@ function load() {
 }
 
 /** Order used wherever questionnaires are listed. Anything new goes to the end. */
-const LIST_ORDER = ["d16", "d70", "d35", "sd4", "sd3", "ipip-impact", "mini-ipip"];
+const LIST_ORDER = [
+  "d16",
+  "d70",
+  "d35",
+  "sd4",
+  "sd3",
+  "ipip-impact",
+  "meos-sf",
+  "ecq",
+  "mini-ipip",
+];
 
 export function getInstruments(): InstrumentFile[] {
   const rank = (id: string) => {

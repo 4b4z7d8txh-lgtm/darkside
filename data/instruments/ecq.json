@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "id": "ecq",
+  "version": "1.0.0",
+  "mode": "live",
+  "language": "en",
+  "family": "impact",
+  "name": "Empathy",
+  "shortName": "ECQ",
+  "minutes": 4,
+  "measures": "Five parts of empathy: reading people, responding to them, being moved by them, wanting to help and wanting to see their side.",
+  "citation": "batchelder-2017",
+  "licence": {
+    "status": "open-licence",
+    "note": "Published by its authors under a Creative Commons Attribution licence (CC BY 4.0). It can be used and adapted, also commercially, as long as the authors are credited.",
+    "checkBeforeLaunch": false
+  },
+  "itemTextSource": {
+    "status": "verified",
+    "checkedOn": "2026-12-28",
+    "sources": [
+      "batchelder-2017"
+    ],
+    "summary": "All 27 items, the reverse-keyed marks and the scoring key were copied by script from the questionnaire the authors publish as a supplement to their open-access article."
+  },
+  "instructions": "How much do you agree with each statement?",
+  "instructionsSource": "own-wording",
+  "responseScale": {
+    "min": 1,
+    "max": 4,
+    "minLabel": "Strongly disagree",
+    "maxLabel": "Strongly agree",
+    "source": "batchelder-2017"
+  },
+  "itemOrder": "fixed",
+  "items": [
+    {
+      "id": "ecq-01",
+      "number": 1,
+      "text": "I am usually successful in judging if someone says one thing but means another.",
+      "reverse": false
+    },
+    {
+      "id": "ecq-02",
+      "number": 2,
+      "text": "When someone seems upset, I am usually uninterested and unaffected by their emotions.",
+      "reverse": true
+    },
+    {
+      "id": "ecq-03",
+      "number": 3,
+      "text": "I am not very good at predicting what other people will do.",
+      "reverse": true
+    },
+    {
+      "id": "ecq-04",
+      "number": 4,
+      "text": "My friends often tell me intimate things about themselves as I am very helpful.",
+      "reverse": false
+    },
+    {
+      "id": "ecq-05",
+      "number": 5,
+      "text": "I am good at responding to other people’s feelings.",
+      "reverse": false
+    },
+    {
+      "id": "ecq-06",
+      "number": 6,
+      "text": "I am not interested in protecting others, even if I know they are being lied to.",
+      "reverse": true
+    },
+    {
+      "id": "ecq-07",
+      "number": 7,
+      "text": "I am not very good at helping others deal with their feelings.",
+      "reverse": true
+    },
+    {
+      "id": "ecq-08",
+      "number": 8,
+      "text": "Others’ emotions do not motivate my mood.",
+      "reverse": true
+    },
+    {
+      "id": "ecq-09",
+      "number": 9,
+      "text": "I have a desire to help other people.",
+      "reverse": false
+    },
+    {
+      "id": "ecq-10",
+      "number": 10,
+      "text": "When talking with others, I am not very interested in what they might be thinking.",
+      "reverse": true
+    },
+    {
+      "id": "ecq-11",
+      "number": 11,
+      "text": "I feel pity for people I see being bullied.",
+      "reverse": false
+    },
+    {
+      "id": "ecq-12",
+      "number": 12,
+      "text": "I strive to see how it would feel to be in someone else’s situation before criticizing them.",
+      "reverse": false
+    },
+    {
+      "id": "ecq-13",
+      "number": 13,
+      "text": "I avoid getting emotionally involved with a friend’s problems.",
+      "reverse": true
+    },
+    {
+      "id": "ecq-14",
+      "number": 14,
+      "text": "I do well at noticing when one of my friends is uncomfortable.",
+      "reverse": false
+    },
+    {
+      "id": "ecq-15",
+      "number": 15,
+      "text": "I like to know what happens to others.",
+      "reverse": false
+    },
+    {
+      "id": "ecq-16",
+      "number": 16,
+      "text": "I am uninterested in putting myself in another’s shoes if I am upset with them.",
+      "reverse": true
+    },
+    {
+      "id": "ecq-17",
+      "number": 17,
+      "text": "When I do things, I like to take others’ feelings into account.",
+      "reverse": false
+    },
+    {
+      "id": "ecq-18",
+      "number": 18,
+      "text": "I am not always interested in sharing others’ happiness.",
+      "reverse": true
+    },
+    {
+      "id": "ecq-19",
+      "number": 19,
+      "text": "I like trying to understand what might be going through my friends’ minds.",
+      "reverse": false
+    },
+    {
+      "id": "ecq-20",
+      "number": 20,
+      "text": "I am poor at sharing emotions with others.",
+      "reverse": true
+    },
+    {
+      "id": "ecq-21",
+      "number": 21,
+      "text": "When someone is crying, I tend to become very upset myself.",
+      "reverse": false
+    },
+    {
+      "id": "ecq-22",
+      "number": 22,
+      "text": "I don’t intuitively tune into how others feel.",
+      "reverse": true
+    },
+    {
+      "id": "ecq-23",
+      "number": 23,
+      "text": "I avoid thinking how my friends will respond before I do something.",
+      "reverse": true
+    },
+    {
+      "id": "ecq-24",
+      "number": 24,
+      "text": "I am not very good at noticing if someone is hiding their emotions.",
+      "reverse": true
+    },
+    {
+      "id": "ecq-25",
+      "number": 25,
+      "text": "During a conversation, I’m not very good at figuring out what others might want to talk about.",
+      "reverse": true
+    },
+    {
+      "id": "ecq-26",
+      "number": 26,
+      "text": "I am good at sensing whether or not I am interrupting a conversation.",
+      "reverse": false
+    },
+    {
+      "id": "ecq-27",
+      "number": 27,
+      "text": "I take an interest in looking at both sides to every argument.",
+      "reverse": false
+    }
+  ],
+  "subscales": [
+    {
+      "id": "affective-drive",
+      "construct": "wanting-to-help",
+      "name": "Affective drive",
+      "itemIds": [
+        "ecq-06",
+        "ecq-09",
+        "ecq-17",
+        "ecq-23"
+      ]
+    },
+    {
+      "id": "cognitive-drive",
+      "construct": "taking-their-view",
+      "name": "Cognitive drive",
+      "itemIds": [
+        "ecq-10",
+        "ecq-12",
+        "ecq-16",
+        "ecq-19",
+        "ecq-27"
+      ]
+    },
+    {
+      "id": "cognitive-ability",
+      "construct": "reading-people",
+      "name": "Cognitive ability",
+      "itemIds": [
+        "ecq-01",
+        "ecq-03",
+        "ecq-14",
+        "ecq-24",
+        "ecq-25",
+        "ecq-26"
+      ]
+    },
+    {
+      "id": "affective-ability",
+      "construct": "responding-to-feelings",
+      "name": "Affective ability",
+      "itemIds": [
+        "ecq-04",
+        "ecq-05",
+        "ecq-07",
+        "ecq-20",
+        "ecq-22"
+      ]
+    },
+    {
+      "id": "affective-reactivity",
+      "construct": "feeling-with-others",
+      "name": "Affective reactivity",
+      "itemIds": [
+        "ecq-02",
+        "ecq-08",
+        "ecq-11",
+        "ecq-13",
+        "ecq-15",
+        "ecq-18",
+        "ecq-21"
+      ]
+    }
+  ],
+  "scoring": {
+    "method": "sum",
+    "missing": "require-all",
+    "source": "batchelder-2017"
+  },
+  "norms": [
+    {
+      "id": "ecq-affective-drive-uk",
+      "subscaleId": "affective-drive",
+      "primary": true,
+      "metric": "sum",
+      "mean": 13.39,
+      "sd": 2.07,
+      "n": 211,
+      "reliability": {
+        "value": 0.68,
+        "kind": "alpha",
+        "note": "Worked out from the authors’ published data."
+      },
+      "sample": {
+        "label": "UK adults",
+        "description": "211 adults recruited at the University of Bath, elsewhere in the UK and online. About half were students, 55% were women and the average age was 28. People with a psychiatric diagnosis were left out.",
+        "country": "United Kingdom",
+        "language": "English",
+        "representative": false
+      },
+      "source": "batchelder-2017",
+      "derivation": "Worked out for all 211 people from the data file the authors publish. The article reports men and women separately, and our figures for each match it. See data/norm-sources/ecq-study2.json."
+    },
+    {
+      "id": "ecq-cognitive-drive-uk",
+      "subscaleId": "cognitive-drive",
+      "primary": true,
+      "metric": "sum",
+      "mean": 15.95,
+      "sd": 2.42,
+      "n": 211,
+      "reliability": {
+        "value": 0.68,
+        "kind": "alpha",
+        "note": "Worked out from the authors’ published data."
+      },
+      "sample": {
+        "label": "UK adults",
+        "description": "211 adults recruited at the University of Bath, elsewhere in the UK and online. About half were students, 55% were women and the average age was 28. People with a psychiatric diagnosis were left out.",
+        "country": "United Kingdom",
+        "language": "English",
+        "representative": false
+      },
+      "source": "batchelder-2017",
+      "derivation": "Worked out for all 211 people from the data file the authors publish. The article reports men and women separately, and our figures for each match it. See data/norm-sources/ecq-study2.json."
+    },
+    {
+      "id": "ecq-cognitive-ability-uk",
+      "subscaleId": "cognitive-ability",
+      "primary": true,
+      "metric": "sum",
+      "mean": 18.26,
+      "sd": 3.37,
+      "n": 211,
+      "reliability": {
+        "value": 0.81,
+        "kind": "alpha",
+        "note": "Worked out from the authors’ published data."
+      },
+      "sample": {
+        "label": "UK adults",
+        "description": "211 adults recruited at the University of Bath, elsewhere in the UK and online. About half were students, 55% were women and the average age was 28. People with a psychiatric diagnosis were left out.",
+        "country": "United Kingdom",
+        "language": "English",
+        "representative": false
+      },
+      "source": "batchelder-2017",
+      "derivation": "Worked out for all 211 people from the data file the authors publish. The article reports men and women separately, and our figures for each match it. See data/norm-sources/ecq-study2.json."
+    },
+    {
+      "id": "ecq-affective-ability-uk",
+      "subscaleId": "affective-ability",
+      "primary": true,
+      "metric": "sum",
+      "mean": 14.53,
+      "sd": 3.27,
+      "n": 211,
+      "reliability": {
+        "value": 0.79,
+        "kind": "alpha",
+        "note": "Worked out from the authors’ published data."
+      },
+      "sample": {
+        "label": "UK adults",
+        "description": "211 adults recruited at the University of Bath, elsewhere in the UK and online. About half were students, 55% were women and the average age was 28. People with a psychiatric diagnosis were left out.",
+        "country": "United Kingdom",
+        "language": "English",
+        "representative": false
+      },
+      "source": "batchelder-2017",
+      "derivation": "Worked out for all 211 people from the data file the authors publish. The article reports men and women separately, and our figures for each match it. See data/norm-sources/ecq-study2.json."
+    },
+    {
+      "id": "ecq-affective-reactivity-uk",
+      "subscaleId": "affective-reactivity",
+      "primary": true,
+      "metric": "sum",
+      "mean": 21.52,
+      "sd": 3.6,
+      "n": 211,
+      "reliability": {
+        "value": 0.74,
+        "kind": "alpha",
+        "note": "Worked out from the authors’ published data."
+      },
+      "sample": {
+        "label": "UK adults",
+        "description": "211 adults recruited at the University of Bath, elsewhere in the UK and online. About half were students, 55% were women and the average age was 28. People with a psychiatric diagnosis were left out.",
+        "country": "United Kingdom",
+        "language": "English",
+        "representative": false
+      },
+      "source": "batchelder-2017",
+      "derivation": "Worked out for all 211 people from the data file the authors publish. The article reports men and women separately, and our figures for each match it. See data/norm-sources/ecq-study2.json."
+    }
+  ],
+  "retest": [
+    {
+      "value": 0.51,
+      "interval": "three weeks",
+      "note": "That is the lowest of the five scales. The highest was 0.70. The figures are for the Mandarin version, from 104 students.",
+      "source": "ge-2023"
+    }
+  ],
+  "attentionChecks": [
+    {
+      "id": "ecq-check-1",
+      "text": "This one only checks that the page is being read. Please choose 3.",
+      "expected": 3,
+      "afterItem": 14
+    }
+  ],
+  "quality": {
+    "minSecondsPerItem": 3,
+    "flagNoVariance": true,
+    "source": "zettler-2025"
+  },
+  "supportTriggers": [],
+  "limits": [
+    "The comparison group was recruited around one university and online, and people with a psychiatric diagnosis were left out.",
+    "On a similar questionnaire autistic people scored lower on average, with wide differences between them. A low score doesn’t mean that someone doesn’t care.",
+    "Scores of the Mandarin version moved a fair amount within three weeks, and we found no such study of the English one."
+  ],
+  "limitSources": [
+    "batchelder-2017",
+    "brett-2025",
+    "ge-2023"
+  ]
+}

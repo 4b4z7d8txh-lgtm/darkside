@@ -12,7 +12,7 @@ export const methodSections: MethodSection[] = [
     title: "How scores are worked out",
     paragraphs: [
       {
-        text: "You rate each statement from 1 to 5. Some statements are worded the other way round, so those answers are flipped first. Your score is the average of all the statements that belong to a scale.",
+        text: "You rate how far you agree with each statement. Some statements are worded the other way round, so those answers are flipped first. Your score is the average or the sum of the answers that belong to a scale, whichever the authors use.",
       },
       {
         text: "If you skip a statement, its scale gets no score. None of the papers gives a rule for missing answers, so we don’t make one up.",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { constructs, familyFindings, type ConstructText } from "@/content/en-GB/constructs";
+import { constructs, instrumentFindings, type ConstructText } from "@/content/en-GB/constructs";
 import { LEVELS } from "@/lib/instruments/interpret";
 import { getInstruments, getReferences } from "@/lib/instruments/registry";
 
@@ -33,7 +33,7 @@ describe("interpretation text", () => {
   it("names a known source for every research finding", () => {
     const findings = [
       ...all.flatMap(([, text]) => text.findings),
-      ...Object.values(familyFindings).flat(),
+      ...Object.values(instrumentFindings).flat(),
     ];
     expect(findings.length).toBeGreaterThan(15);
     for (const finding of findings) expect(references).toHaveProperty(finding.source);

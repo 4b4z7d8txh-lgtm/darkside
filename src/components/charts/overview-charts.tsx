@@ -36,13 +36,6 @@ export interface OverviewChartProps {
 }
 
 
-const PERCENT_TICKS = [0, 25, 50, 75, 100];
-
-function ticksFor({ unit, min, max }: Overview): number[] {
-  if (unit === "percentile") return PERCENT_TICKS;
-  return Array.from({ length: max - min + 1 }, (_, i) => min + i);
-}
-
 function RowTooltip({ active, payload }: { active?: boolean; payload?: unknown }) {
   const entries = Array.isArray(payload) ? (payload as { payload?: LabelledRow }[]) : [];
   const row = entries.find((entry) => entry.payload?.valueText)?.payload;
@@ -78,7 +71,7 @@ export function OverviewBars({ overview, rows, middleLabel }: OverviewChartProps
             <XAxis
               type="number"
               domain={[overview.min, overview.max]}
-              ticks={ticksFor(overview)}
+              ticks={overview.ticks}
               interval={0}
               tick={AXIS_TICK}
               tickLine={false}
@@ -203,7 +196,7 @@ export function OverviewRadar({ overview, rows }: OverviewChartProps) {
           <PolarRadiusAxis
             type="number"
             domain={[overview.min, overview.max]}
-            ticks={ticksFor(overview)}
+            ticks={overview.ticks}
             angle={90}
             tick={{ ...AXIS_TICK, fontSize: 13 }}
             axisLine={false}

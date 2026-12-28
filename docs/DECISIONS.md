@@ -158,3 +158,54 @@ reasonable default whenever something was unclear.
 - **Chosen:** under 3 seconds per statement, or one identical answer throughout, gives a note.
 - **Why:** the authors of the Dark Factor scales publish these rules. The other scales have none,
   and the same thinking applies. The notes never change a score.
+
+## Impact on others
+
+### 25. Three openly licensed questionnaires carry this module
+- **Considered:** the IRI, aggression questionnaires, emotional abuse measures, an entitlement
+  scale. All are listed with reasons in [instrument-research.md](instrument-research.md).
+- **Chosen:** the Agreeableness facets of the IPIP-NEO-120, the MEOS-SF and the Empathy Components
+  Questionnaire.
+- **Why:** their items, scoring and averages can be read in full, and their licences clearly allow
+  use in an app. Most better-known scales fail on one of those.
+
+### 26. No questionnaire about committing abuse
+- **Considered:** the Multidimensional Measure of Emotional Abuse and the Conflict Tactics Scales.
+- **Chosen:** none. The page and three MEOS-SF answers lead to support services instead.
+- **Why:** besides licences, a score for "how abusive you are" could falsely reassure someone, be
+  used against them, or put a partner at risk on a shared computer.
+
+### 27. Four patterns, never scored
+- **Considered:** a score for each pattern; ranking them; one overall number.
+- **Chosen:** each pattern shows the matching scales one by one, with a phrase such as "may go with
+  this pattern". The patterns keep a fixed order. The page says the grouping is ours and untested.
+- **Why:** no published questionnaire covers these four patterns, and an untested total would be
+  the "toxicity score" the brief rules out.
+
+### 28. The newest score counts, unless only an older one has a comparison
+- **Considered:** always the newest; asking the person.
+- **Chosen:** when two questionnaires measure the same trait, the newest result wins. A result with
+  published averages beats a newer one without.
+- **Why:** a score without a comparison can't say anything about a pattern.
+
+### 29. British students are the main comparison for the MEOS-SF
+- **Considered:** the larger Canadian group; pooling both.
+- **Chosen:** 226 UK students first, 394 Canadian students as a second group.
+- **Why:** the averages differ by more than half a standard deviation on one scale, so pooling
+  would describe nobody. The UK is this app's default region.
+
+### 30. Empathy averages worked out from the authors' open data
+- **Considered:** showing separate averages for women and men, as the article prints them.
+- **Chosen:** one average for all 211 people, computed from the published data file. A test pools
+  the printed averages and checks that they agree.
+- **Why:** the app doesn't ask for anyone's sex and doesn't need to know it.
+
+### 31. Added-up scores stay whole numbers
+- **Chosen:** scales that add up answers show whole numbers, and their axes mark the points of the
+  answer scale. Scales that average answers show one decimal.
+- **Why:** it matches how each questionnaire's authors report it.
+
+### 32. Support prompts look calm
+- **Considered:** the warning colour.
+- **Chosen:** the same green as other notes, a sentence about the answer, and one link.
+- **Why:** a warning colour next to a painful answer reads as a verdict.

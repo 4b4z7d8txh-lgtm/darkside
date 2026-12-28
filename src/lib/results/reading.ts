@@ -1,6 +1,6 @@
 import { readPrimary, type Level, type ScoreReading } from "@/lib/instruments/interpret";
 import type { InstrumentSummary } from "@/lib/instruments/registry";
-import { scoreRange } from "@/lib/instruments/scoring";
+import { scoreDigits, scoreRange, scoreTicks } from "@/lib/instruments/scoring";
 import type { Result } from "@/lib/store/schema";
 
 /** How sure we can be about the level, taking the error band into account. */
@@ -22,6 +22,10 @@ export interface ScaleResult {
   raw: number | null;
   min: number;
   max: number;
+  /** Marks for a chart axis that shows the raw score. */
+  ticks: number[];
+  /** Decimals to show in a raw score. */
+  digits: 0 | 1;
   reading: ScoreReading | null;
 }
 
@@ -41,6 +45,8 @@ export function readResult(result: Result, instrument: InstrumentSummary): Scale
         raw: score.raw,
         min: range.min,
         max: range.max,
+        ticks: scoreTicks(instrument, subscale.itemCount),
+        digits: scoreDigits(instrument),
         reading: score.raw === null ? null : readPrimary(instrument, subscale.id, score.raw),
       },
     ];

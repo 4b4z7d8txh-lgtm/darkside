@@ -3,7 +3,7 @@ import { InstrumentBlockedError } from "@/lib/instruments/gate";
 import { readAll, readPrimary } from "@/lib/instruments/interpret";
 import { summarise } from "@/lib/instruments/registry";
 import { PLACEHOLDER, type Answers, type InstrumentFile } from "@/lib/instruments/schema";
-import { scoreInstrument } from "@/lib/instruments/scoring";
+import { scoreInstrument, scoreRange } from "@/lib/instruments/scoring";
 import {
   answerAll,
   answerInOrder,
@@ -32,7 +32,8 @@ function expectWorked(instrument: InstrumentFile, worked: Worked[]) {
   const scores = scoreWorked(instrument, worked);
   for (const { scale, answers, sum, z } of worked) {
     const raw = rawScore(scores, scale);
-    expect(raw, scale).toBeCloseTo(sum / answers.length, 10);
+    const expected = instrument.scoring.method === "sum" ? sum : sum / answers.length;
+    expect(raw, scale).toBeCloseTo(expected, 10);
     expect(readPrimary(summarise(instrument), scale, raw ?? 0)?.z, scale).toBeCloseTo(z, 3);
   }
 }
@@ -195,6 +196,85 @@ describe("How you treat people (IPIP facets), worked by hand", () => {
     const reading = readPrimary(summarise(ipip), "cooperation", 10 / 4);
     expect(reading?.level).toBe("lower");
     expect(reading?.possibleLevels).toEqual(["lower", "typical"]);
+  });
+});
+
+describe("MEOS-SF, worked by hand", () => {
+  const meos = loadInstrument("meos-sf");
+
+  it("has five scales of six items and reverses none", () => {
+    expect(meos.subscales.map((s) => s.itemIds.length)).toEqual([6, 6, 6, 6, 6]);
+    expect(meos.items.filter((i) => i.reverse)).toEqual([]);
+  });
+
+  it("adds up the answers and compares them with UK students", () => {
+    expectWorked(meos, [
+      // 2+1+3+2+4+1 = 13.  z = (13 − 11.54) / 3.92 = 0.3724
+      { scale: "worsen", answers: [2, 1, 3, 2, 4, 1], sum: 13, z: 0.3724 },
+      // 4+3+2+3+5+4 = 21.  z = (21 − 17.23) / 4.09 = 0.9218
+      { scale: "inauthentic", answers: [4, 3, 2, 3, 5, 4], sum: 21, z: 0.9218 },
+      // 4+4+3+4+5+4 = 24.  z = (24 − 25.45) / 3.05 = −0.4754
+      { scale: "enhance", answers: [4, 4, 3, 4, 5, 4], sum: 24, z: -0.4754 },
+      // 2+3+3+2+3+2 = 15.  z = (15 − 23.65) / 3.63 = −2.3829
+      { scale: "divert", answers: [2, 3, 3, 2, 3, 2], sum: 15, z: -2.3829 },
+      // 5+4+4+3+5+5 = 26.  z = (26 − 20.85) / 4.74 = 1.0865
+      { scale: "conceal", answers: [5, 4, 4, 3, 5, 5], sum: 26, z: 1.0865 },
+    ]);
+  });
+
+  it("works out the band in points, not averages", () => {
+    // SEM = 3.92 × √(1 − .79) = 1.7964. Band = 13 ± 1.96 × 1.7964 = 9.479 to 16.521.
+    // The top of the band is z = 1.27, so "higher" can't be ruled out.
+    const reading = readPrimary(summarise(meos), "worsen", 13);
+    expect(reading?.low).toBeCloseTo(9.479, 2);
+    expect(reading?.high).toBeCloseTo(16.521, 2);
+    expect(reading?.percentile).toBeCloseTo(64.52, 1);
+    expect(reading?.possibleLevels).toEqual(["typical", "higher"]);
+  });
+
+  it("compares with Canadian students as a second group", () => {
+    // z = (13 − 14.20) / 4.67 = −0.2570
+    const readings = readAll(summarise(meos), "worsen", 13);
+    expect(readings.map((r) => r.norm.sample.country)).toEqual(["United Kingdom", "Canada"]);
+    expect(readings[1]?.z).toBeCloseTo(-0.257, 3);
+  });
+});
+
+describe("Empathy Components Questionnaire, worked by hand", () => {
+  const ecq = loadInstrument("ecq");
+
+  it("follows the published scoring key", () => {
+    expect(ecq.items.filter((i) => i.reverse).map((i) => i.number)).toEqual([
+      2, 3, 6, 7, 8, 10, 13, 16, 18, 20, 22, 23, 24, 25,
+    ]);
+    const ranges = summarise(ecq).subscales.map((s) => [
+      s.name,
+      scoreRange(ecq, s.itemCount).min,
+      scoreRange(ecq, s.itemCount).max,
+    ]);
+    // Ranges printed in the authors' scoring key.
+    expect(ranges).toEqual([
+      ["Affective drive", 4, 16],
+      ["Cognitive drive", 5, 20],
+      ["Cognitive ability", 6, 24],
+      ["Affective ability", 5, 20],
+      ["Affective reactivity", 7, 28],
+    ]);
+  });
+
+  it("adds up the answers after reversing them on a four-point scale", () => {
+    expectWorked(ecq, [
+      // 6R, 9, 17, 23R: 4+3+4+3 = 14.  z = (14 − 13.39) / 2.07 = 0.2947
+      { scale: "affective-drive", answers: [1, 3, 4, 2], sum: 14, z: 0.2947 },
+      // 10R, 12, 16R, 19, 27: 3+3+1+3+2 = 12.  z = (12 − 15.95) / 2.42 = −1.6322
+      { scale: "cognitive-drive", answers: [2, 3, 4, 3, 2], sum: 12, z: -1.6322 },
+      // 1, 3R, 14, 24R, 25R, 26: 3+3+4+4+3+3 = 20.  z = (20 − 18.26) / 3.37 = 0.5163
+      { scale: "cognitive-ability", answers: [3, 2, 4, 1, 2, 3], sum: 20, z: 0.5163 },
+      // 4, 5, 7R, 20R, 22R: 2+2+2+2+1 = 9.  z = (9 − 14.53) / 3.27 = −1.6911
+      { scale: "affective-ability", answers: [2, 2, 3, 3, 4], sum: 9, z: -1.6911 },
+      // 2R, 8R, 11, 13R, 15, 18R, 21: 4+3+4+3+3+4+4 = 25.  z = (25 − 21.52) / 3.60 = 0.9667
+      { scale: "affective-reactivity", answers: [1, 2, 4, 2, 3, 1, 4], sum: 25, z: 0.9667 },
+    ]);
   });
 });
 

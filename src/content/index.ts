@@ -1,9 +1,15 @@
+import type { Pattern } from "@/lib/impact/patterns";
 import {
   constructs as constructsEnGb,
-  familyFindings as familyFindingsEnGb,
+  instrumentFindings as instrumentFindingsEnGb,
   type ConstructText,
   type Finding,
 } from "./en-GB/constructs";
+import {
+  patterns as patternsEnGb,
+  scaleNotes as scaleNotesEnGb,
+  type PatternText,
+} from "./en-GB/impact";
 
 /**
  * Long-form text by language. English is the only one so far. To add another, translate the
@@ -15,7 +21,16 @@ export function getConstruct(id: string): ConstructText {
   return text;
 }
 
-/** What research says about a whole group of scales. */
-export function getFamilyFindings(family: string): Finding[] {
-  return familyFindingsEnGb[family] ?? [];
+/** What research says about a questionnaire as a whole. */
+export function getInstrumentFindings(instrumentId: string): Finding[] {
+  return instrumentFindingsEnGb[instrumentId] ?? [];
+}
+
+export function getPattern(pattern: Pattern): PatternText {
+  return patternsEnGb[pattern];
+}
+
+/** A caution about how to read one scale on the impact page, if it needs one. */
+export function getScaleNote(construct: string): string | undefined {
+  return scaleNotesEnGb[construct];
 }

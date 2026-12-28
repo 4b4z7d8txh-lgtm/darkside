@@ -1,6 +1,7 @@
 import { readChange, type ChangeReading } from "@/lib/instruments/change";
 import { normInScoringUnit } from "@/lib/instruments/interpret";
 import type { InstrumentSummary } from "@/lib/instruments/registry";
+import { scoreDigits, scoreRange, scoreTicks } from "@/lib/instruments/scoring";
 import type { Result } from "@/lib/store/schema";
 import { readResult } from "./reading";
 
@@ -17,6 +18,8 @@ export interface HistorySeries {
   construct: string;
   min: number;
   max: number;
+  ticks: number[];
+  digits: 0 | 1;
   /** The middle two thirds of the comparison group, in the questionnaire's own unit. */
   typical: { low: number; high: number } | null;
   /** Oldest first. */
@@ -65,11 +68,9 @@ export function buildSeries(results: Result[], instrument: InstrumentSummary): H
 
   return instrument.subscales.flatMap((subscale) => {
     const points: HistoryPoint[] = [];
-    let range = { min: 0, max: 0 };
     for (const result of comparable) {
       const scale = readResult(result, instrument).find((s) => s.subscaleId === subscale.id);
       if (!scale || scale.raw === null) continue;
-      range = { min: scale.min, max: scale.max };
       points.push({
         resultId: result.id,
         completedAt: result.completedAt,
@@ -91,7 +92,9 @@ export function buildSeries(results: Result[], instrument: InstrumentSummary): H
       {
         subscaleId: subscale.id,
         construct: subscale.construct,
-        ...range,
+        ...scoreRange(instrument, subscale.itemCount),
+        ticks: scoreTicks(instrument, subscale.itemCount),
+        digits: scoreDigits(instrument),
         typical: unit ? { low: unit.mean - unit.sd, high: unit.mean + unit.sd } : null,
         points,
         sinceLast: change(previous),

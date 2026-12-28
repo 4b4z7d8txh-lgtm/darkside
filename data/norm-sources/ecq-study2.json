@@ -1,0 +1,61 @@
+{
+  "source": "batchelder-2017",
+  "note": "Study 2 of Batchelder, Brosnan and Ashwin (2017). Means and SDs are from Table 8. Alphas were worked out from the data file published with the article (S3 dataset, CC BY). The article itself only gives a range of .70 to .81.",
+  "groups": [
+    {
+      "label": "men",
+      "n": 95,
+      "cognitive-ability": {
+        "mean": 17.78,
+        "sd": 3.42
+      },
+      "cognitive-drive": {
+        "mean": 15.31,
+        "sd": 2.61
+      },
+      "affective-ability": {
+        "mean": 13.64,
+        "sd": 3.4
+      },
+      "affective-drive": {
+        "mean": 12.83,
+        "sd": 2.3
+      },
+      "affective-reactivity": {
+        "mean": 20.33,
+        "sd": 3.73
+      }
+    },
+    {
+      "label": "women",
+      "n": 116,
+      "cognitive-ability": {
+        "mean": 18.66,
+        "sd": 3.29
+      },
+      "cognitive-drive": {
+        "mean": 16.47,
+        "sd": 2.12
+      },
+      "affective-ability": {
+        "mean": 15.25,
+        "sd": 2.99
+      },
+      "affective-drive": {
+        "mean": 13.84,
+        "sd": 1.73
+      },
+      "affective-reactivity": {
+        "mean": 22.5,
+        "sd": 3.19
+      }
+    }
+  ],
+  "alphaFromData": {
+    "cognitive-ability": 0.81,
+    "cognitive-drive": 0.68,
+    "affective-ability": 0.79,
+    "affective-drive": 0.68,
+    "affective-reactivity": 0.74
+  }
+}
