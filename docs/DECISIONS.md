@@ -1,0 +1,122 @@
+# Decisions
+
+Each entry gives the choice, what else was considered, and why. The brief asked for the safest
+reasonable default whenever something was unclear.
+
+## Data and privacy
+
+### 1. No accounts, and no self-assessment data on the server
+- **Considered:** accounts with a database; an optional sync service; browser only.
+- **Chosen:** browser only. An export file moves data between devices.
+- **Why:** answers about dark traits are sensitive. Data that is never collected can't leak, be
+  requested or be sold. The database exists only for the 360° mirror.
+
+### 2. Answers are thrown away once scored
+- **Considered:** keeping item answers so old results could be rescored.
+- **Chosen:** keep scale scores, quality flags, version and date.
+- **Why:** a saved "agree" next to "I would like to make some people suffer" could hurt someone
+  if another person opened the browser. The scores are enough for every feature.
+
+### 3. The person chooses how long data stays
+- **Considered:** always `localStorage`; always `sessionStorage`.
+- **Chosen:** a choice on the consent screen, "until I delete them" (default) or "until I close
+  this tab".
+- **Why:** history needs lasting storage, but a shared computer needs the opposite.
+
+### 4. Damaged saved data is set aside, not dropped
+- **Chosen:** a document that fails validation is kept under a second key and offered as a
+  download.
+- **Why:** losing someone's history silently is worse than showing an awkward message.
+
+## Questionnaires
+
+### 5. Only text from a published source counts as verified
+- **Considered:** typing well-known items from memory; using npm or PyPI packages.
+- **Chosen:** item text copied from open-access papers and supplements, with the source named in
+  each file. Anything unconfirmed becomes `ITEM_TEXT_REQUIRED`.
+- **Why:** the brief forbids reproducing items from memory, and community packages are not a
+  primary source.
+
+### 6. D35 ships blocked
+- **Considered:** leaving it out; guessing the last two items.
+- **Chosen:** include the 33 confirmed items with two placeholders. It is listed as unavailable
+  and can't run.
+- **Why:** the structure is ready the moment someone fills in the two items, and nobody can take
+  an incomplete version by accident.
+
+### 7. SD3 averages were recomputed
+- **Considered:** using the published summary row; using one single sample.
+- **Chosen:** pooled mean and standard deviation from the 13 samples in the same table.
+- **Why:** the summary row divides two of the three scales by 591 people who never answered
+  them. The recomputed narcissism value matches the published one exactly, which confirms the
+  method. The samples are in `data/norm-sources/sd3-samples.json`.
+
+### 8. The lowest published reliability sets the error band
+- **Considered:** the average of the published range.
+- **Chosen:** the lowest value for the SD3.
+- **Why:** a band that is slightly too wide is safer than one that promises too much.
+
+### 9. Levels are one standard deviation either side of the average
+- **Considered:** clinical cut-offs; quintiles; percentile bands.
+- **Chosen:** lower, typical and higher at ±1 SD, always with the error band. If the band crosses
+  a boundary, the result says so.
+- **Why:** none of these questionnaires has a validated cut-off. One standard deviation is a
+  common reading aid, and the page says that is all it is.
+
+### 10. A scale with a skipped statement isn't scored
+- **Considered:** averaging the remaining items; filling in the person's average.
+- **Chosen:** no score, with a clear message.
+- **Why:** none of the sources gives a rule for missing answers, and inventing scoring is off
+  the table. Skipping stays allowed because some statements are uncomfortable.
+
+### 11. Attention checks are open about what they are
+- **Considered:** hidden trick items.
+- **Chosen:** "please choose 2" prompts, announced before the questionnaire and never scored.
+- **Why:** trick items would sit badly in a tool about honesty, and they add doubt about what is
+  part of the published scale.
+
+### 12. Own wording where no source gave the instructions
+- **Chosen:** SD4 and IPIP instructions are ours and marked `own-wording` in the data file.
+- **Why:** we found the items but not the official instruction sentence.
+
+## Words and tone
+
+### 13. Everyday titles first, research terms second
+- **Considered:** using "narcissism" and "psychopathy" as headings.
+- **Chosen:** "Self-regard. Researchers call this narcissism."
+- **Why:** the research words are easily read as labels or diagnoses. Hiding them would be
+  dishonest, so they come second.
+
+### 14. British English
+- **Chosen:** locale `en-GB`, with UK dates and support lines as the default.
+- **Why:** the brief sets the UK as the default region.
+
+## Technology
+
+### 15. Pinned versions
+- **TypeScript 6.0** rather than 7, because `typescript-eslint` requires a version below 6.1.
+- **ESLint 9** rather than 10, because the React, import and accessibility plugins don't support
+  10 yet.
+- **Prisma 7.10** for every Prisma package, because the newest `prisma` command-line tool has no
+  matching client release.
+- **Playwright 1.63** to match the browser used while building.
+
+### 16. A strict content security policy, so pages render on request
+- **Considered:** static pages with `unsafe-inline` scripts.
+- **Chosen:** a fresh nonce per request, set in `src/proxy.ts`.
+- **Why:** scores and journal entries sit in browser storage, so a script injection would be
+  serious. The cost is that pages can't be served from a static cache.
+
+### 17. Atkinson Hyperlegible Next, served from this site
+- **Considered:** system fonts; Google Fonts.
+- **Chosen:** a typeface designed for low vision, bundled from npm under the SIL Open Font
+  Licence.
+- **Why:** reading comfort matters here, and a font request to another company would reveal the
+  visit.
+
+### 18. The score chart is plain HTML, the rest is Recharts
+- **Considered:** Recharts for every chart.
+- **Chosen:** one score with its band is drawn with positioned elements. The overview, history
+  and comparison charts use Recharts.
+- **Why:** the single-score chart appears many times per page, needs no axes and must print and
+  scale cleanly.

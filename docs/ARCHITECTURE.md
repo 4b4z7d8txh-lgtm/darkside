@@ -48,11 +48,11 @@ data/
 docs/                       this file, ethics, citations, decisions, research
 prisma/                     schema and migrations (SQLite), postgres/ (generated)
 scripts/                    norm pooling, item-text verification, purge, schema sync
-messages/en.json            interface text
+messages/en-GB.json         interface text
 src/
   app/                      routes
   components/               UI
-  content/en/               long-form text: interpretations, growth modules, impact view
+  content/en-GB/            long-form text: interpretations, growth modules, impact view
   lib/instruments/          schema, registry, scoring, norms, quality, change
   lib/store/                browser data: schema, migrations, export, import, delete
   lib/safety/               support routing, free-text checks

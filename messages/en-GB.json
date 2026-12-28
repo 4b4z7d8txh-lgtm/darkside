@@ -1,0 +1,202 @@
+{
+  "Meta": {
+    "name": "Mirror",
+    "title": "Mirror: self-reflection on dark personality traits",
+    "description": "Take published questionnaires about dark personality traits, see how sure the result is, and choose something to practise. Your answers stay in your browser. Not a diagnosis."
+  },
+  "Common": {
+    "loading": "Loading…"
+  },
+  "Nav": {
+    "brand": "Mirror",
+    "mainLabel": "Main",
+    "skip": "Skip to main content",
+    "assess": "Questionnaires",
+    "results": "Results",
+    "support": "Get support",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "Footer": {
+    "label": "About Mirror",
+    "statement": "Mirror is for reflection and education. It doesn’t diagnose anything and it doesn’t replace professional help.",
+    "terms": "Terms and limits",
+    "support": "Support"
+  },
+  "Home": {
+    "title": "Self-reflection on dark personality traits",
+    "intro": "Answer published questionnaires about manipulation, self-importance, impulsiveness and harshness. See where you sit, how sure that is, and what you could practise next.",
+    "start": "Start a questionnaire"
+  },
+  "Start": {
+    "title": "Before you start",
+    "intro": "Please read this first. It takes about a minute.",
+    "points": {
+      "notDiagnosis": {
+        "title": "This is reflection, not a diagnosis",
+        "body": "Mirror shows how your answers compare with those of other people who took the same questionnaire. It can’t tell you whether you have a personality disorder or any other condition, and it doesn’t replace a professional."
+      },
+      "limits": {
+        "title": "Results have limits",
+        "body": "They come from your own answers on one day. People often describe themselves more kindly, or more harshly, than others would. Your score can also change by chance when you take a questionnaire again."
+      },
+      "content": {
+        "title": "Some statements are uncomfortable",
+        "body": "A few mention revenge, violence, casual sex or breaking the law. You can skip any statement and stop at any time."
+      },
+      "aboutYou": {
+        "title": "This is about you, not someone else",
+        "body": "Please don’t use Mirror to label another person, or to decide about a job, a relationship, custody or treatment."
+      },
+      "data": {
+        "title": "Your answers stay in this browser",
+        "body": "Your answers are scored here and then thrown away. Your scores are saved on this device, where anyone who uses this browser could see them. You can delete them at any time."
+      },
+      "support": {
+        "title": "Help is there if you need it",
+        "body": "If you’re struggling right now, or you’re worried about someone’s safety, you can <link>talk to someone today</link>."
+      }
+    },
+    "form": {
+      "agreeTitle": "Please confirm",
+      "adult": {
+        "label": "I’m 18 or older.",
+        "error": "Mirror is for adults. Tick this box if you’re 18 or older."
+      },
+      "understood": {
+        "label": "I understand that this isn’t a diagnosis, and I’m answering about myself.",
+        "error": "Tick this box to show you’ve understood what Mirror is for."
+      },
+      "storage": {
+        "label": "I agree that my scores are saved in this browser. I can delete them whenever I like.",
+        "error": "Mirror can’t show results without saving them in your browser. Tick this box if you agree."
+      },
+      "keepTitle": "How long should this browser keep them?",
+      "keep": {
+        "device": {
+          "label": "Until I delete them",
+          "hint": "Best on your own device. You can compare results over time."
+        },
+        "tab": {
+          "label": "Until I close this tab",
+          "hint": "Best on a shared device. Everything is gone when the tab closes."
+        }
+      },
+      "submit": "Agree and continue",
+      "alreadyAgreed": "You agreed to this on {date}.",
+      "continue": "Go to the questionnaires"
+    },
+    "gate": {
+      "title": "Read this first",
+      "body": "There’s a short page about what the results can and can’t tell you, and where your answers go. You’ll come straight back here.",
+      "action": "Read and agree"
+    }
+  },
+  "Assess": {
+    "title": "Questionnaires",
+    "intro": "Each one comes from published research. Pick any of them. There’s no set order.",
+    "length": "{count, plural, one {# statement} other {# statements}}, about {minutes, plural, one {# minute} other {# minutes}}",
+    "open": "Take this questionnaire",
+    "continue": "Continue where you left off",
+    "blocked": "Not available yet. We couldn’t confirm the official wording of every statement.",
+    "unavailable": {
+      "title": "This questionnaire isn’t available yet",
+      "body": "Mirror only runs a questionnaire when the official wording of every statement has been confirmed. That isn’t the case here.",
+      "action": "Choose another questionnaire"
+    }
+  },
+  "Runner": {
+    "howTitle": "How to answer",
+    "length": "{count, plural, one {# statement} other {# statements}}, about {minutes, plural, one {# minute} other {# minutes}}.",
+    "topics": "Some statements mention {topics}.",
+    "topic": {
+      "sex": "casual sex",
+      "law": "trouble with the law",
+      "violence": "violence or revenge"
+    },
+    "skipNote": "You can skip any statement, but a scale with a skipped statement can’t be scored.",
+    "checkNote": "{count, plural, one {One prompt asks} other {# prompts ask}} you to choose a particular answer. It only checks that the page is being read, and it never changes your score.",
+    "privacyNote": "Your answers are scored in this browser and then thrown away. Only the scores are kept.",
+    "begin": "Start the questionnaire",
+    "resumeNote": "You’ve answered {answered} of {total} so far.",
+    "resume": "Continue where you left off",
+    "restart": "Start again",
+    "scoring": "Working out your scores…",
+    "progress": "Page {page} of {pages}",
+    "progressLabel": "Statements answered",
+    "heading": "Statements {from} to {to} of {total}",
+    "missingHere": "No answer yet.",
+    "skippedHere": "You skipped this one. You can still answer it.",
+    "missingTitle": "{count, plural, one {One statement has no answer} other {# statements have no answer}}",
+    "missingLink": "Go to statement {number}",
+    "missingBody": "You can answer now or leave them out. A scale with a skipped statement can’t be scored.",
+    "skip": "Continue without answering",
+    "back": "Back",
+    "next": "Next",
+    "finish": "See my results",
+    "saved": "Your answers are saved in this browser as you go. You can <link>leave and come back later</link>.",
+    "mismatch": {
+      "live": {
+        "title": "Real questionnaires are switched off in the demo",
+        "body": "You’re in demo mode, which only uses made-up questions. Leave it to take this questionnaire.",
+        "action": "Leave the demo"
+      },
+      "demo": {
+        "title": "This is a demo questionnaire",
+        "body": "Its questions are made up, so it only works in demo mode. Demo results are kept apart from your own.",
+        "action": "Switch to demo mode"
+      }
+    }
+  },
+  "Results": {
+    "title": "Your results",
+    "intro": "Everything here is saved in this browser only.",
+    "emptyTitle": "You have no results yet",
+    "emptyBody": "Take a questionnaire and your scores will appear here.",
+    "toAssess": "Choose a questionnaire",
+    "missingTitle": "This result isn’t in this browser",
+    "missingBody": "Results are only saved in the browser where you took the questionnaire. It may also have been deleted.",
+    "completedOn": "Completed on {date}",
+    "scoresTitle": "Your scores",
+    "researchTerm": "Researchers call this {term}.",
+    "notScored": "Not scored. You answered {answered} of its {total} statements, and it needs all of them.",
+    "level": {
+      "lower": "Lower than typical",
+      "typical": "In the typical range",
+      "higher": "Higher than typical",
+      "lower-typical": "Between lower and typical",
+      "typical-higher": "Between typical and higher",
+      "unclear": "Too uncertain to place"
+    },
+    "rawScore": "You scored {raw} on a scale from {min} to {max}.",
+    "percentile": "That’s higher than about {value} in 100 people in the comparison group. Allowing for measurement error, it could be anywhere from {low} to {high} in 100.",
+    "noNorms": "We found no published averages we could check for this scale, so we can’t say how it compares with other people.",
+    "comparedWith": "Compared with: {group} ({n, number} people).",
+    "retake": "Take it again",
+    "limits": {
+      "title": "Keep in mind",
+      "selfReport": "These scores come from your own answers. Other people might describe you differently.",
+      "desirability": "Most of us lean toward answers that look good, or judge ourselves too harshly.",
+      "snapshot": "This is a snapshot of one day. Taking it again can give a different score.",
+      "notDiagnosis": "A score is a position on a scale. It isn’t a diagnosis and it doesn’t sum you up."
+    },
+    "key": {
+      "score": "Your score",
+      "band": "Likely range, allowing for error",
+      "typical": "Typical range in the comparison group"
+    }
+  },
+  "Support": {
+    "title": "Get support",
+    "intro": "You don’t have to be in crisis to call. If someone is in danger right now, call 999.",
+    "samaritans": "Samaritans: 116 123",
+    "nhs": "NHS 111: call 111"
+  },
+  "Errors": {
+    "notFound": {
+      "title": "We can’t find that page",
+      "body": "The address may be mistyped, or the page may have moved.",
+      "action": "Go to the home page"
+    }
+  }
+}
