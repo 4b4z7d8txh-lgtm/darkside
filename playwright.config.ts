@@ -14,6 +14,8 @@ export default defineConfig({
     locale: "en-GB",
     timezoneId: "Europe/London",
     trace: "on-first-retry",
+    actionTimeout: 10_000,
+    navigationTimeout: 15_000,
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },

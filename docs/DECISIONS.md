@@ -209,3 +209,85 @@ reasonable default whenever something was unclear.
 - **Considered:** the warning colour.
 - **Chosen:** the same green as other notes, a sentence about the answer, and one link.
 - **Why:** a warning colour next to a painful answer reads as a verdict.
+
+## Growth program
+
+### 33. Six modules of three exercises, in any order
+- **Considered:** a fixed course over several weeks; a large library of exercises.
+- **Chosen:** eighteen short exercises in six modules. Nothing is locked and nothing expires.
+- **Why:** a review of empathy training found no part that clearly works better than another, so a
+  fixed order would claim knowledge nobody has. Eighteen is few enough to look through.
+
+### 34. No streaks, points or levels
+- **Considered:** streaks, badges, a weekly target.
+- **Chosen:** a round window with one pane per exercise. Panes fill once and stay filled. The page
+  says when the last check-in was and never counts missed weeks.
+- **Why:** the brief rules out streak shaming, and people who come back after a hard month
+  shouldn't meet a reproach.
+
+### 35. Our own steps, with the evidence next to them
+- **Considered:** copying exercises from published manuals.
+- **Chosen:** the steps are our wording of well-known techniques. Every module and exercise cites
+  research, and every module says what that research can't promise.
+- **Why:** manuals are copyrighted, and most studies tested group courses of several hours. Saying
+  "evidence-based" without that would oversell a web page.
+
+### 36. No advice to name the feeling first
+- **Considered:** starting the emotion exercises with "name what you feel".
+- **Chosen:** go straight to looking at the event again.
+- **Why:** in two experiments, naming a feeling first made it harder to see things differently
+  (Nook et al., 2021).
+
+### 37. One disputed study left out
+- **Considered:** citing Huang et al. (2017) on asking more questions.
+- **Chosen:** the listening exercise rests on Weger et al. (2014) and Kluger et al. (2024).
+- **Why:** the analysis in Huang et al. is disputed, and other work by one co-author is under
+  question.
+
+### 38. Suggestions from scores are marked as ours
+- **Considered:** no suggestions; a full plan per result.
+- **Chosen:** at most one exercise per pattern, shown when a score may go with that pattern, with
+  a note that the match hasn't been tested.
+- **Why:** eighteen exercises need a starting point, but no study links these scores to exercises.
+
+### 39. Plans and experiments are one tool
+- **Considered:** separate lists for if–then plans and behavioural experiments.
+- **Chosen:** one form: situation, action, what I expect. Later: what happened and how it compared.
+- **Why:** both start from the same sentence, and two lists would leave people wondering which one
+  to use.
+
+### 40. Our check-in questions are labelled and kept apart
+- **Considered:** a validated wellbeing scale every week.
+- **Chosen:** six questions of our own about habits, labelled "Experimental, unvalidated". They
+  never appear next to questionnaire results. "No occasion" is an answer, separate from "not at all".
+- **Why:** the questions are about practising the exercises, which no published scale covers. A
+  weekly mood score would invite people to watch numbers and could be mistaken for screening.
+
+### 41. How someone is doing isn't saved
+- **Considered:** keeping the answer to follow it over time.
+- **Chosen:** it opens a way to support and is forgotten when the page closes. The page says so.
+- **Why:** it's the most sensitive answer on the page, and the app doesn't need it.
+
+### 42. Reminders come from the person's own calendar
+- **Considered:** e-mail; browser notifications.
+- **Chosen:** a calendar file with a weekly event called "Weekly check-in", made in the browser.
+- **Why:** e-mail needs an address, and notifications can appear on a shared screen. The event
+  doesn't name the app, because other people may see the calendar.
+
+### 43. Text is kept while someone types
+- **Considered:** saving only on a button press.
+- **Chosen:** unfinished text stays in this browser until it's saved or cleared. The consent text
+  covers it. Reading exercises needs no consent; writing does.
+- **Why:** losing a page of honest writing to a closed tab would be a bad reason to stop.
+
+### 44. A no-contact warning on everything about apologies
+- **Chosen:** the module and both exercises that lead to contact start with when to leave the
+  other person alone, and say that an apology doesn't make a partner safe.
+- **Why:** an apology can be used to get back to someone who left for their own safety.
+
+### 45. Direct dependencies kept few, routes typed
+- **Considered:** a form library, a date library, a state library.
+- **Chosen:** none of them. Next.js checks links at build time (`typedRoutes`), and its option to
+  write files for coding agents is off.
+- **Why:** the platform covers what the app needs, and each package is one more thing to trust with
+  sensitive data.

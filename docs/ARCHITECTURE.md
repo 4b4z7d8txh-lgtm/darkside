@@ -54,6 +54,8 @@ src/
   components/               UI
   content/en-GB/            long-form text: interpretations, growth modules, impact view
   lib/instruments/          schema, registry, scoring, norms, quality, change
+  lib/results/ lib/impact/  reading saved scores, history, patterns of behaviour
+  lib/growth/               exercises, progress, suggestions, calendar file
   lib/store/                browser data: schema, migrations, export, import, delete
   lib/safety/               support routing, free-text checks
   lib/mirror/               360° mirror: rules, tokens, aggregation
@@ -127,6 +129,14 @@ scale goes with the pattern. It works on constructs, not on questionnaires, so t
 SD4 can both supply "machiavellianism". The page shows each scale on its own. There is no pattern
 score and no total. [instrument-research.md](instrument-research.md) explains the choice of scales.
 
+### Growth program
+
+`lib/growth/modules.ts` lists the modules and exercises. The words, sources and warnings live in
+`content/en-GB/growth.ts`. `lib/growth/actions.ts` holds pure functions that turn one saved document
+into the next, so saving, editing and deleting can be tested without a browser. Finished exercises,
+journal entries, experiments and check-ins are part of the browser document described below.
+Unfinished text is kept there too, by form, until the person saves or clears it.
+
 ## 5. Browser data
 
 One versioned document per mode, validated with zod on every read:
@@ -142,6 +152,7 @@ mirror:demo   the same shape, never mixed with live data
   devices, which is why there are no accounts.
 - Delete removes both documents and asks the server to delete any 360° mirrors. If the
   server cannot be reached, the page says so and keeps the key needed to try again.
+- Parts added after the first version have a default, so older documents still open.
 - A document that fails validation is set aside, not silently dropped, and the person is
   offered a download of it.
 
@@ -189,6 +200,8 @@ owner's browser ── close ───► averages, only if ≥ 3 responses; the
 ## 10. Adding things
 
 - **A questionnaire:** add a JSON file, run `npm test`. The schema test lists what is missing.
+- **An exercise:** add it to `lib/growth/modules.ts` and `content/en-GB/growth.ts`. The tests ask for
+  a source and check the ids.
 - **A language:** add `messages/<locale>.json` and `src/content/<locale>/`. Item text must come
   from a published, validated translation. It must never be machine-translated.
 - **A region:** add an entry to `data/support/regions.json` with a source and a check date.

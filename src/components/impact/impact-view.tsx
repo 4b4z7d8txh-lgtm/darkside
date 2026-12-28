@@ -10,7 +10,8 @@ import { LimitsNotice, LimitsSummary } from "@/components/results/limits";
 import { LinkButton } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Notice } from "@/components/ui/notice";
-import { getConstruct, getPattern } from "@/content";
+import { getConstruct, getExercise, getPattern } from "@/content";
+import { exercisePath, PATTERN_EXERCISE } from "@/lib/growth/modules";
 import {
   CORE,
   latestScores,
@@ -180,15 +181,28 @@ function PatternSection({
       )
     : [];
   const showScores = scores !== null && scores.size > 0;
+  const exercise = PATTERN_EXERCISE[pattern];
   // Beside the text while there are no scores to put there.
-  const questions = (
-    <div>
-      <h3 className="text-lg font-bold">{t("questions")}</h3>
-      <ul className="mt-2 list-disc space-y-1.5 pl-5">
-        {text.questions.map((question) => (
-          <li key={question}>{question}</li>
-        ))}
-      </ul>
+  const reflection = (
+    <div className="space-y-6">
+      <div>
+        <h3 className="text-lg font-bold">{t("questions")}</h3>
+        <ul className="mt-2 list-disc space-y-1.5 pl-5">
+          {text.questions.map((question) => (
+            <li key={question}>{question}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 className="text-lg font-bold">{t("tryThis")}</h3>
+        <Link
+          href={exercisePath(exercise) as Route}
+          className="link inline-flex min-h-11 items-center font-semibold"
+        >
+          {getExercise(exercise).title}
+        </Link>
+        <p>{getExercise(exercise).intro}</p>
+      </div>
     </div>
   );
 
@@ -213,7 +227,7 @@ function PatternSection({
             <p className="mb-3">{text.lands}</p>
             <FindingList findings={text.findings} citations={citations} />
           </div>
-          {showScores ? questions : null}
+          {showScores ? reflection : null}
         </div>
         {showScores ? (
           <Card className="self-start">
@@ -248,7 +262,7 @@ function PatternSection({
             ) : null}
           </Card>
         ) : (
-          questions
+          reflection
         )}
       </div>
     </section>

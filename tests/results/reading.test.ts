@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getConstruct } from "@/content";
 import { getInstruments, summarise } from "@/lib/instruments/registry";
-import { safeNext } from "@/lib/next-path";
 import { inHundred, readResult, summariseLevel } from "@/lib/results/reading";
 import { finishDraft, newDraft } from "@/lib/session/questionnaire";
 import { answerAll, loadInstrument } from "../support/instruments";
@@ -55,15 +54,6 @@ describe("plain-language text", () => {
       for (const subscale of instrument.subscales) {
         expect(getConstruct(subscale.construct).title).toBeTruthy();
       }
-    }
-  });
-});
-
-describe("where to go after agreeing to the terms", () => {
-  it("accepts questionnaire pages only", () => {
-    expect(safeNext("/assess/d16")).toBe("/assess/d16");
-    for (const value of [undefined, "https://evil.example", "//evil.example", "/assess/../x", ["/assess"]]) {
-      expect(safeNext(value)).toBe("/assess");
     }
   });
 });

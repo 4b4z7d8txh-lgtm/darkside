@@ -68,9 +68,9 @@ export function SiteHeader() {
 
         <Link
           href="/support"
-          className="flex min-h-11 items-center gap-2 rounded-control border border-control px-3 font-semibold transition-colors hover:border-ink hover:bg-sunken md:ml-2"
+          className="flex min-h-11 items-center gap-2 rounded-control border border-control px-3 font-semibold whitespace-nowrap transition-colors hover:border-ink hover:bg-sunken md:ml-2"
         >
-          <LifeBuoy className="size-5" aria-hidden="true" />
+          <LifeBuoy className="size-5 max-[22rem]:hidden" aria-hidden="true" />
           {t("support")}
         </Link>
 

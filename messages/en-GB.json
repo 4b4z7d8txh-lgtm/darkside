@@ -14,6 +14,7 @@
     "assess": "Questionnaires",
     "results": "Results",
     "impact": "Impact on others",
+    "growth": "Growth",
     "support": "Get support",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
@@ -23,7 +24,8 @@
     "statement": "Mirror is for reflection and education. It doesn’t diagnose anything and it doesn’t replace professional help.",
     "terms": "Terms and limits",
     "support": "Support",
-    "methods": "Methods and sources"
+    "methods": "Methods and sources",
+    "professionalHelp": "Professional help"
   },
   "Home": {
     "title": "Self-reflection on dark personality traits",
@@ -52,7 +54,7 @@
       },
       "data": {
         "title": "Your answers stay in this browser",
-        "body": "Your answers are scored here and then thrown away. Your scores are saved on this device, where anyone who uses this browser could see them. You can delete them at any time."
+        "body": "Your answers are scored here and then thrown away. Your scores and anything you write are saved on this device, where anyone who uses this browser could see them. You can delete them at any time."
       },
       "support": {
         "title": "Help is there if you need it",
@@ -70,8 +72,8 @@
         "error": "Tick this box to show you’ve understood what Mirror is for."
       },
       "storage": {
-        "label": "I agree that my scores are saved in this browser. I can delete them whenever I like.",
-        "error": "Mirror can’t show results without saving them in your browser. Tick this box if you agree."
+        "label": "I agree that my scores and anything I write are saved in this browser. I can delete them whenever I like.",
+        "error": "Mirror can’t show results or keep notes without saving them in your browser. Tick this box if you agree."
       },
       "keepTitle": "How long should this browser keep them?",
       "keep": {
@@ -86,7 +88,7 @@
       },
       "submit": "Agree and continue",
       "alreadyAgreed": "You agreed to this on {date}.",
-      "continue": "Go to the questionnaires"
+      "continue": "Continue"
     },
     "gate": {
       "title": "Read this first",
@@ -325,6 +327,227 @@
       "title": "If this is close to home",
       "body": "Maybe you’re worried about how you treat someone. Maybe someone treats you this way. Either way, you can talk it over with a person in confidence.",
       "action": "See who you can talk to"
+    },
+    "tryThis": "Something to try"
+  },
+  "Growth": {
+    "title": "Growth",
+    "intro": "Eighteen short exercises for getting on better with other people and with yourself. One a week is plenty, in any order.",
+    "week": {
+      "title": "This week",
+      "firstTime": "A check-in takes about two minutes. You look back at your week and note what you want to remember.",
+      "ago": "{days, plural, =0 {You checked in today.} =1 {You checked in yesterday.} other {You last checked in # days ago.}}",
+      "checkIn": "Check in",
+      "seeCheckIns": "See your check-ins",
+      "experiments": "{count, plural, one {An experiment is} other {# experiments are}} waiting for you to write down what happened.",
+      "seeExperiments": "{count, plural, one {Finish your experiment} other {Finish your experiments}}",
+      "unfinished": "{count, plural, one {You’ve started an exercise and not finished it yet.} other {You’ve started some exercises and not finished them yet.}}",
+      "carryOn": "Carry on with “{title}”"
+    },
+    "tried": {
+      "title": "What you’ve tried",
+      "count": "{tried} of {total} exercises",
+      "none": "Each part of the circle is a module. It fills up as you try the exercises in it.",
+      "some": "Everything you’ve tried stays here. Taking a break costs you nothing.",
+      "all": "You’ve tried every exercise. Many are worth repeating."
+    },
+    "suggested": {
+      "title": "Suggested by your scores",
+      "body": "Some of your scores may go with these patterns. Matching exercises to them is our idea and hasn’t been tested.",
+      "for": "For the pattern “{pattern}”"
+    },
+    "modules": {
+      "title": "Six modules",
+      "progress": "{tried} of {total} tried"
+    },
+    "tools": {
+      "title": "Tools",
+      "checkIn": {
+        "title": "Weekly check-in",
+        "body": "Look back at six habits and see how they change over the weeks."
+      },
+      "experiments": {
+        "title": "Experiments",
+        "body": "Say what you expect, try something new, and compare."
+      },
+      "journal": {
+        "title": "Journal",
+        "body": "Write freely or start from a question. It stays in this browser."
+      }
+    },
+    "evidence": "Does practice change anything?",
+    "help": {
+      "title": "When to get professional help",
+      "body": "Exercises have limits. Some things are better worked through with a trained person.",
+      "action": "See when to get help"
+    },
+    "module": {
+      "research": "What research has found",
+      "certainty": "How sure can we be?",
+      "exercises": "Exercises",
+      "prompts": "Questions to write about",
+      "write": "Write about this"
+    },
+    "exercise": {
+      "kind": {
+        "write": "Writing",
+        "try": "In daily life",
+        "body": "For right now"
+      },
+      "length": "{days, plural, =1 {About {minutes} minutes} other {About {minutes} minutes a day for # days}}",
+      "steps": "Steps",
+      "caution": "Keep in mind",
+      "research": "Why this may help",
+      "stays": "Your notes stay in this browser until you save or clear them, so you can stop and come back.",
+      "finish": "Mark as done",
+      "finishAndSave": "Save to my journal and mark as done",
+      "clear": "Clear my notes",
+      "doneTitle": "Done",
+      "doneSaved": "Your notes are in your journal.",
+      "doneBody": "You can do this exercise again whenever you like.",
+      "toJournal": "Open my journal",
+      "toModule": "Back to “{module}”",
+      "toExperiment": "Turn it into an experiment",
+      "gate": "To write here and keep track, read the terms first.",
+      "gateAction": "Read and agree",
+      "tried": "Tried"
+    },
+    "breathing": {
+      "title": "Breathing guide",
+      "start": "Start the guide",
+      "stop": "Stop the guide",
+      "in": "Breathe in",
+      "out": "Breathe out",
+      "ready": "In for four, out for six. It runs for three minutes.",
+      "finished": "That was three minutes."
+    },
+    "journal": {
+      "title": "Journal",
+      "intro": "Write freely or start from a question. Entries are saved in this browser, and anyone who uses it can read them.",
+      "new": "New entry",
+      "prompt": "Question to start from",
+      "noPrompt": "No question, just write",
+      "text": "Your entry",
+      "stop": "If writing makes you feel worse, stop. You can come back to it, or <link>talk to someone</link>.",
+      "save": "Save this entry",
+      "empty": "Write something first, then save.",
+      "saved": "Saved.",
+      "free": "Entry",
+      "entries": "Your entries",
+      "none": "Nothing here yet. Entries you save will show up here, newest first.",
+      "edited": "Edited on {date}",
+      "edit": "Edit",
+      "editLabel": "Edit “{title}”",
+      "saveEdit": "Save changes",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "deleteTitle": "Delete this entry?",
+      "deleteBody": "It will be gone from this browser for good.",
+      "deleteConfirm": "Delete the entry",
+      "deleteCancel": "Keep it",
+      "research": "Does writing help?",
+      "deleteLabel": "Delete “{title}”"
+    },
+    "experiments": {
+      "title": "Experiments",
+      "intro": "Pick one thing to do differently. Write down what you expect, try it, and compare it with what happened.",
+      "new": "Plan an experiment",
+      "situation": "If … (who, where and when)",
+      "situationHint": "For example: If Alex is late on Friday",
+      "action": "then I’ll …",
+      "actionHint": "For example: ask how the journey was before I say anything else",
+      "expectation": "What I expect to happen",
+      "expectationHint": "For example: We’ll argue anyway",
+      "safety": "Choose something small and safe, for you and for the other person.",
+      "save": "Save this plan",
+      "missing": {
+        "situation": "Say when you’ll try it.",
+        "action": "Say what you’ll do.",
+        "expectation": "Write down what you expect. You’ll compare it later.",
+        "happened": "Write down what happened.",
+        "compared": "Choose one."
+      },
+      "open": "Waiting for a result",
+      "finish": "Write down what happened",
+      "happened": "What happened",
+      "compared": "Compared with what I expected, it went",
+      "comparedValue": {
+        "better": "Better",
+        "same": "About the same",
+        "worse": "Worse"
+      },
+      "takeaway": "What I take from it",
+      "saveOutcome": "Save the result",
+      "cancel": "Cancel",
+      "finished": "Finished",
+      "plannedOn": "Planned on {date}",
+      "finishedOn": "Finished on {date}",
+      "expected": "What I expected",
+      "delete": "Delete",
+      "deleteTitle": "Delete this experiment?",
+      "deleteBody": "The plan and anything you wrote about it will be gone from this browser for good.",
+      "deleteConfirm": "Delete the experiment",
+      "deleteCancel": "Keep it",
+      "research": "Why experiments?",
+      "ifLabel": "If",
+      "thenLabel": "Then I’ll",
+      "optional": "Optional",
+      "saved": "Saved. You’ll find it under “Waiting for a result”."
+    },
+    "checkIn": {
+      "title": "Weekly check-in",
+      "intro": "Look back at the past seven days. It takes about two minutes.",
+      "experimental": "Experimental, unvalidated",
+      "experimentalBody": "We wrote these questions ourselves. Nobody has tested how well they measure anything. They’re kept apart from your questionnaire results.",
+      "habits": "How often did this happen in the past week?",
+      "answer": {
+        "none": "Not at all",
+        "some": "Once or twice",
+        "often": "Several times",
+        "noOccasion": "No occasion"
+      },
+      "note": "Something to remember from this week",
+      "noteHint": "Optional",
+      "feeling": "How are you doing right now?",
+      "feelingHint": "This answer isn’t saved.",
+      "feelingOption": {
+        "fine": "All right",
+        "hard": "It’s been a hard week",
+        "talk": "I’d like to talk to someone"
+      },
+      "hardReply": "Sorry to hear that. You don’t have to do an exercise this week. If it goes on for more than two weeks, a GP can help.",
+      "talkReply": "There are people you can talk to today, in confidence.",
+      "talkAction": "See who you can talk to",
+      "hardAction": "See when to get professional help",
+      "missing": "Choose an answer for each line. “No occasion” is fine.",
+      "save": "Save this check-in",
+      "saved": "See you next week, or whenever it suits you.",
+      "next": "Pick an exercise",
+      "reminder": {
+        "title": "A reminder in your own calendar",
+        "body": "Mirror can’t send you reminders, because it doesn’t know who you are. You can add a weekly one to your calendar instead. It’s called “{name}” and says nothing else.",
+        "name": "Weekly check-in",
+        "action": "Download the reminder"
+      },
+      "history": "Your check-ins",
+      "historyNone": "Your check-ins will show up here, week by week.",
+      "habit": "Habit",
+      "delete": "Delete the check-in from {date}",
+      "deleteTitle": "Delete this check-in?",
+      "deleteBody": "Your answers and your note from {date} will be gone from this browser for good.",
+      "deleteConfirm": "Delete the check-in",
+      "deleteCancel": "Keep it",
+      "notes": "See notes or delete a check-in",
+      "research": "Why check in?",
+      "savedTitle": "Check-in saved",
+      "again": "Check in again",
+      "noNote": "No note",
+      "deleteShort": "Delete",
+      "toExperiments": "{count, plural, one {Finish your experiment} other {Finish your experiments}}"
+    },
+    "safety": {
+      "title": "Before you contact someone",
+      "action": "See who you can talk to"
     }
   },
   "Support": {
@@ -394,6 +617,57 @@
       "sd": "Spread (SD)",
       "n": "People",
       "reliability": "Reliability"
+    }
+  },
+  "ProfessionalHelp": {
+    "title": "When to get professional help",
+    "intro": "Mirror is for reflection. It can’t replace a doctor or a therapist, and some things are better worked through with a trained person.",
+    "urgent": {
+      "title": "If it can’t wait",
+      "body": "Get help today if you’re thinking about hurting yourself or someone else, or if anyone is in danger.",
+      "action": "See who you can talk to"
+    },
+    "reasons": {
+      "title": "Good reasons to talk to someone",
+      "intro": "One of these is enough. You don’t need a diagnosis, and it doesn’t have to get worse first.",
+      "list": {
+        "low": "You’ve felt low, anxious or angry most days for more than two weeks.",
+        "hurting": "You keep hurting people you care about, even though you want to stop.",
+        "afraid": "Someone is afraid of you, or you’re afraid of what you might do.",
+        "hurt": "Someone hurts, threatens or controls you.",
+        "pattern": "The same trouble keeps coming back in relationships, at work or with money.",
+        "coping": "You drink or take drugs to get through the day.",
+        "past": "Something from your past still gets in the way.",
+        "worse": "The exercises here make you feel worse."
+      }
+    },
+    "where": {
+      "title": "Where to start in the UK",
+      "gp": "Your GP",
+      "gpBody": "Tell them what’s going on in your own words. They can listen, check for physical causes and refer you to someone.",
+      "talking": "NHS talking therapies",
+      "talkingBody": "In England, adults can <link>refer themselves for free</link>, without seeing a GP first. In Scotland, Wales and Northern Ireland, ask your GP.",
+      "elsewhere": "Elsewhere",
+      "elsewhereBody": "A family doctor is a good first step in most countries."
+    },
+    "say": {
+      "title": "What you could say",
+      "body": "You don’t need the right words. Something like this is plenty:",
+      "example": "“I’d like to talk about how I treat people. I lose my temper with my partner and say things I regret. It’s been going on for about a year, and I want to change it.”",
+      "results": "You can mention your results here, but nobody needs them. A professional will want to form their own picture."
+    },
+    "can": {
+      "title": "What a professional can do that Mirror can’t",
+      "list": {
+        "know": "Get to know you over time, and point out things you can’t see yourself.",
+        "cause": "Find out what’s behind it, and whether a diagnosis fits.",
+        "safe": "Help keep you and other people safe.",
+        "adapt": "Change the approach when something doesn’t work for you."
+      }
+    },
+    "change": {
+      "title": "Does therapy change how people are?",
+      "finding": "Across 207 studies, personality traits changed by a small to medium amount during treatment such as therapy, over about 24 weeks on average."
     }
   }
 }

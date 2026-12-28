@@ -1,3 +1,4 @@
+import type { ExerciseId, ModuleId } from "@/lib/growth/modules";
 import type { Pattern } from "@/lib/impact/patterns";
 import {
   constructs as constructsEnGb,
@@ -5,6 +6,12 @@ import {
   type ConstructText,
   type Finding,
 } from "./en-GB/constructs";
+import {
+  exercises as exercisesEnGb,
+  modules as modulesEnGb,
+  type ExerciseText,
+  type ModuleText,
+} from "./en-GB/growth";
 import {
   patterns as patternsEnGb,
   scaleNotes as scaleNotesEnGb,
@@ -33,4 +40,19 @@ export function getPattern(pattern: Pattern): PatternText {
 /** A caution about how to read one scale on the impact page, if it needs one. */
 export function getScaleNote(construct: string): string | undefined {
   return scaleNotesEnGb[construct];
+}
+
+export function getModule(id: ModuleId): ModuleText {
+  return modulesEnGb[id];
+}
+
+export function getExercise(id: ExerciseId): ExerciseText {
+  return exercisesEnGb[id];
+}
+
+/** Whether a journal question with this id exists. */
+export function isPrompt(id: string): boolean {
+  return Object.values(modulesEnGb).some(({ prompts }) =>
+    prompts.some((prompt) => prompt.id === id),
+  );
 }

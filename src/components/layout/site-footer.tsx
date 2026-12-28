@@ -7,13 +7,14 @@ const LINKS = [
   { href: "/methods", label: "methods" },
   { href: "/start", label: "terms" },
   { href: "/support", label: "support" },
+  { href: "/professional-help", label: "professionalHelp" },
 ] as const satisfies { href: Route; label: string }[];
 
 export function SiteFooter() {
   const t = useTranslations("Footer");
   return (
     <footer className="mt-16 border-t border-line bg-surface print:hidden">
-      <Container className="grid gap-6 py-8 md:grid-cols-[1fr_auto] md:items-start">
+      <Container className="space-y-4 py-8">
         <p className="prose-measure text-muted">{t("statement")}</p>
         <nav aria-label={t("label")}>
           <ul className="flex flex-wrap gap-x-6 gap-y-1">

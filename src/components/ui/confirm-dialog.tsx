@@ -9,7 +9,9 @@ import { Button, type ButtonVariant } from "./button";
  */
 export function ConfirmDialog({
   trigger,
+  triggerLabel,
   triggerVariant = "secondary",
+  triggerClassName,
   title,
   body,
   confirm,
@@ -17,7 +19,10 @@ export function ConfirmDialog({
   onConfirm,
 }: {
   trigger: ReactNode;
+  /** A fuller name for screen readers when several of these share a page. */
+  triggerLabel?: string;
   triggerVariant?: ButtonVariant;
+  triggerClassName?: string;
   title: string;
   body: ReactNode;
   confirm: string;
@@ -28,7 +33,12 @@ export function ConfirmDialog({
   const id = useId();
   return (
     <>
-      <Button variant={triggerVariant} onClick={() => dialog.current?.showModal()}>
+      <Button
+        variant={triggerVariant}
+        className={triggerClassName}
+        aria-label={triggerLabel}
+        onClick={() => dialog.current?.showModal()}
+      >
         {trigger}
       </Button>
       <dialog

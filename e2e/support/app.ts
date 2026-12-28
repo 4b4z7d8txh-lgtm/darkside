@@ -1,13 +1,18 @@
 import { readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
 
-/** Read the terms and agree to them through the real page. */
-export async function agree(page: Page, next = "/assess") {
-  await page.goto(`/start?next=${encodeURIComponent(next)}`);
+/** Tick every box on the terms page and carry on. */
+export async function acceptTerms(page: Page) {
   const boxes = page.getByRole("checkbox");
   await expect(boxes).toHaveCount(3);
   for (const box of await boxes.all()) await box.check();
   await page.getByRole("button", { name: "Agree and continue" }).click();
+}
+
+/** Read the terms and agree to them through the real page. */
+export async function agree(page: Page, next = "/assess") {
+  await page.goto(`/start?next=${encodeURIComponent(next)}`);
+  await acceptTerms(page);
   await page.waitForURL(`**${next}`);
 }
 
