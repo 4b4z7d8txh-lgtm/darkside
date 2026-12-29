@@ -515,3 +515,14 @@ reasonable default whenever something was unclear.
 - **Why:** `npm audit` reported four serious warnings, all because of these two. Only Prisma's command
   line tool uses them, never the running app. With a clean audit the next warning stands out. Prisma 8
   is a big step and better taken on its own. The overrides can go then.
+
+## Hosting
+
+### 78. A password for test versions, built into the app
+- **Considered:** the host's own protection; a login page with a cookie; the browser's own password
+  window.
+- **Chosen:** the browser's own window (HTTP Basic), switched on with `SITE_PASSWORD`. On Vercel the
+  site stays shut until that is set or `SITE_PUBLIC` is `yes`.
+- **Why:** Vercel's free plan leaves the main address open. A cookie would break the promise "no
+  cookies" on the privacy page. Shut by default, because the licences aren't settled and forgetting a
+  setting is easy. Nothing limits the number of guesses, so short passwords are refused.

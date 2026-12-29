@@ -263,6 +263,8 @@ belongs to one of them, so run `npm run build` after switching.
 - A failed request logs the kind of error and nothing from the request.
 - No analytics, no third-party scripts, no fonts or images from other hosts.
 - Secrets only come from environment variables. `.env` is git-ignored.
+- `src/proxy.ts` asks for `SITE_PASSWORD` before every page, prefetched data included. The API of the
+  360° mirror is left out, because it needs the `Authorization` header for its own keys.
 
 ## 9. Testing
 

@@ -1,10 +1,21 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { lockedOut } from "@/lib/site-lock";
 
 /**
- * Content security policy with a fresh nonce for every page. Journal entries and results sit
+ * Asks for the password when this copy has one, then adds the
+ * content security policy with a fresh nonce for every page. Journal entries and results sit
  * in the browser's storage, so nothing but this site's own code may run here.
  */
 export function proxy(request: NextRequest) {
+  const locked = lockedOut(request.headers.get("authorization"), process.env);
+  if (locked) return locked;
+
+  // Links loaded in advance bring data, not a page, so they need no policy.
+  const { headers: asked } = request;
+  if (asked.has("next-router-prefetch") || asked.get("purpose") === "prefetch") {
+    return NextResponse.next();
+  }
+
   const isDev = process.env.NODE_ENV === "development";
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
 
@@ -32,13 +43,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    {
-      source: "/((?!api|_next/static|_next/image|icon.svg|robots.txt).*)",
-      missing: [
-        { type: "header", key: "next-router-prefetch" },
-        { type: "header", key: "purpose", value: "prefetch" },
-      ],
-    },
-  ],
+  // The 360° mirror's API has its own keys. Everything else, prefetches included, goes through here.
+  matcher: ["/((?!api/|_next/static|_next/image|icon.svg|robots.txt).*)"],
 };

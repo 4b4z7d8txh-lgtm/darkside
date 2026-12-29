@@ -97,7 +97,7 @@ If you use Claude Code for points 1 and 2, allow `ipip.ori.org`, `darkfactor.org
 
 | Point | Result | How we checked |
 | --- | --- | --- |
-| All tests pass, lint and typecheck are clean | Passed | 485 unit tests, and 203 browser tests in a desktop and a phone window |
+| All tests pass, lint and typecheck are clean | Passed | 498 unit tests, and 203 browser tests in a desktop and a phone window |
 | Builds and runs from the README alone | Passed | A fresh copy of the repository and nothing but the commands in the README, with SQLite and with PostgreSQL 16 |
 | No placeholder text in live mode | Passed | Tests, and a search through every page and script of the built app |
 | Citation, licence note and tested scoring for every questionnaire | Passed | Hand-calculated examples for each one. A test fails if a citation or licence note is missing. |

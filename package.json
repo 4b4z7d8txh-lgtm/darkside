@@ -4,7 +4,7 @@
   "private": true,
   "description": "An evidence-based self-reflection tool on dark traits, impact on others and personal growth. Not a clinical or diagnostic tool.",
   "engines": {
-    "node": ">=22.12"
+    "node": "^22.12 || ^24"
   },
   "scripts": {
     "dev": "next dev",

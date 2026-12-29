@@ -18,7 +18,7 @@ professional help. **Before you let other people use it, read
 
 ## Run it
 
-You need [Node.js](https://nodejs.org) 22.12 or newer.
+You need [Node.js](https://nodejs.org) 24, or 22 from 22.12 on.
 
 ```bash
 npm ci
@@ -54,6 +54,8 @@ They go in `.env`, which git ignores.
 | --- | --- | --- |
 | `DATABASE_URL` | Database for the 360° mirror: `file:./data.db` or `postgresql://…` | The 360° mirror is switched off. Everything else works. |
 | `OPERATOR_NAME`, `OPERATOR_EMAIL` | Who is responsible for people's data. Shown on the privacy page. | The page says that nobody has been named yet. |
+| `SITE_PASSWORD` | Everyone needs it to open the site. At least 12 characters. | The site is open. On Vercel it stays shut. |
+| `SITE_PUBLIC` | `yes` opens the site to everyone on Vercel when there's no password. | On Vercel the site stays shut. |
 
 Phone numbers for support are in `data/support/regions.json`. Its `default` is the country a new
 visitor sees first, and it's set to the United Kingdom.
@@ -114,6 +116,19 @@ PostgreSQL, run `npm run build` again.
 
 Mirror sends no error reports anywhere. Problems on the server appear in its log. Problems in
 someone's browser reach you only if they tell you.
+
+### A private test version on Vercel
+
+1. On [vercel.com/new](https://vercel.com/new), import this repository. Leave the build settings as
+   they are.
+2. Add `SITE_PASSWORD` (at least 12 characters), `OPERATOR_NAME` and `OPERATOR_EMAIL` as environment
+   variables. Leave `DATABASE_URL` out. Only the 360° mirror needs it.
+3. Deploy. The browser asks for a user name and a password. The user name can be anything.
+
+Without `SITE_PASSWORD` the site stays shut on Vercel, so a forgotten setting can't open it to
+everyone. To open it for good, remove `SITE_PASSWORD`, set `SITE_PUBLIC` to `yes` and deploy again.
+Pages are served from London (`vercel.json`). The password doesn't cover the program files of the
+pages, the icon and the API of the 360° mirror, which has its own keys.
 
 ### Before other people use it
 
