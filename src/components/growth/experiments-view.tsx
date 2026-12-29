@@ -224,7 +224,7 @@ function OpenExperiment({ experiment, onGone }: { experiment: Experiment; onGone
           />
           <fieldset aria-describedby={tried && !compared ? `${formName}-error` : undefined}>
             <legend className="mb-1.5 font-semibold">{t("compared")}</legend>
-            <div className="grid gap-2 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
               {COMPARISONS.map((value) => (
                 <Choice
                   key={value}
@@ -286,7 +286,7 @@ function FinishedExperiment({
   return (
     <Card>
       <p className="mb-3 text-muted">{t("finishedOn", { date: localDate(outcome.at) })}</p>
-      <div className="grid gap-x-10 gap-y-3 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-10 gap-y-3 md:grid-cols-2">
         <dl className="space-y-3">
           <Plan experiment={experiment} />
         </dl>

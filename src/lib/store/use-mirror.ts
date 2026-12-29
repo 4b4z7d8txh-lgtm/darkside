@@ -82,3 +82,9 @@ export function useMirror(): MirrorHandle {
 export function getStore(mode: Mode): BrowserStore {
   return stores[mode];
 }
+
+/** Remove everything this app has saved in the browser, real and demo. */
+export function deleteEverything(): void {
+  for (const store of Object.values(stores)) store.clear();
+  setMode("live");
+}

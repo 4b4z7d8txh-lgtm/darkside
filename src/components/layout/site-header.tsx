@@ -49,7 +49,7 @@ export function SiteHeader() {
 
   return (
     <header className="border-b border-line bg-surface print:hidden">
-      <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2.5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-2.5 sm:px-6 lg:px-8">
         <Link
           href="/"
           className="mr-auto flex min-h-11 items-center gap-2 rounded-control pr-2 text-xl font-bold tracking-tight"

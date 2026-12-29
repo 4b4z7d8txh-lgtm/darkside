@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { FindingList } from "@/components/results/findings";
+import { FirstSteps } from "@/components/support/first-steps";
+import { RegionSelect } from "@/components/support/region-select";
 import { LinkButton } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Notice } from "@/components/ui/notice";
@@ -9,8 +11,6 @@ import { getCitations } from "@/lib/instruments/registry";
 
 const REASONS = ["low", "hurting", "afraid", "hurt", "pattern", "coping", "past", "worse"] as const;
 const CAN = ["know", "cause", "safe", "adapt"] as const;
-const TALKING_THERAPIES =
-  "https://www.nhs.uk/nhs-services/mental-health-services/find-nhs-talking-therapies-for-anxiety-and-depression/";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("ProfessionalHelp");
@@ -46,28 +46,10 @@ export default async function ProfessionalHelpPage() {
           <h2 id="where" className="mb-4 text-2xl font-bold">
             {t("where.title")}
           </h2>
-          <dl className="space-y-4">
-            <div>
-              <dt className="text-lg font-bold">{t("where.gp")}</dt>
-              <dd>{t("where.gpBody")}</dd>
-            </div>
-            <div>
-              <dt className="text-lg font-bold">{t("where.talking")}</dt>
-              <dd>
-                {t.rich("where.talkingBody", {
-                  link: (chunks) => (
-                    <a href={TALKING_THERAPIES} className="link">
-                      {chunks}
-                    </a>
-                  ),
-                })}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-lg font-bold">{t("where.elsewhere")}</dt>
-              <dd>{t("where.elsewhereBody")}</dd>
-            </div>
-          </dl>
+          <div className="mb-6">
+            <RegionSelect />
+          </div>
+          <FirstSteps />
         </section>
 
         <section aria-labelledby="say">

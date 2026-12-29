@@ -30,7 +30,7 @@ export function CheckInHistory({ checkIns }: { checkIns: readonly CheckIn[] }) {
   }, [weeks.length]);
 
   return (
-    <section aria-labelledby="history">
+    <div>
       <h2 id="history" ref={heading} tabIndex={-1} className="text-2xl font-bold">
         {t("history")}
       </h2>
@@ -136,6 +136,6 @@ export function CheckInHistory({ checkIns }: { checkIns: readonly CheckIn[] }) {
           </Disclosure>
         </>
       )}
-    </section>
+    </div>
   );
 }

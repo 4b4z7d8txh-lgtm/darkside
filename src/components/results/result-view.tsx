@@ -3,6 +3,7 @@
 import type { Route } from "next";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
+import { SupportPrompt } from "@/components/support/support-prompt";
 import { LinkButton } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Notice } from "@/components/ui/notice";
@@ -20,7 +21,6 @@ import { LimitsNotice, LimitsSummary } from "./limits";
 import { OverviewPanel } from "./overview";
 import { QualityNotes } from "./quality-notes";
 import { ScaleCard } from "./scale-card";
-import { SupportPrompt } from "./support-prompt";
 
 export function ResultView({
   resultId,

@@ -5,6 +5,7 @@ import type { Route } from "next";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
+import { DataLink } from "@/components/privacy/data-link";
 import { FindingList } from "@/components/results/findings";
 import { LinkButton } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -56,7 +57,7 @@ export function GrowthHome({
 
   return (
     <>
-      <div className="grid gap-5 lg:grid-cols-[3fr_2fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[3fr_2fr]">
         <ThisWeek />
         <Card className="flex flex-col items-center gap-x-6 gap-y-4 sm:flex-row lg:flex-col">
           <SkillsWheel progress={progress} />
@@ -76,7 +77,7 @@ export function GrowthHome({
             {t("suggested.title")}
           </h2>
           <p className="prose-measure mt-1 mb-4 text-muted">{t("suggested.body")}</p>
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {suggestions.map(({ pattern, exercise }) => (
               <li key={pattern}>
                 <Card className={cn(LINKED_CARD, "group flex items-center gap-4")}>
@@ -103,7 +104,7 @@ export function GrowthHome({
         <h2 id="modules" className="mb-4 text-2xl font-bold">
           {t("modules.title")}
         </h2>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {progress.map((item) => {
             const text = getModule(item.module);
             return (
@@ -130,7 +131,7 @@ export function GrowthHome({
         <h2 id="tools" className="mb-4 text-2xl font-bold">
           {t("tools.title")}
         </h2>
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {TOOLS.map(({ id, href, icon: Icon }) => (
             <li key={id}>
               <Card className={LINKED_CARD}>
@@ -162,6 +163,7 @@ export function GrowthHome({
           {t("help.action")}
         </LinkButton>
       </Notice>
+      <DataLink />
     </>
   );
 }

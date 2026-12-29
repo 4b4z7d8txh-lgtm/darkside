@@ -291,3 +291,52 @@ reasonable default whenever something was unclear.
   write files for coding agents is off.
 - **Why:** the platform covers what the app needs, and each package is one more thing to trust with
   sensitive data.
+
+## Privacy and safety
+
+### 46. Helplines in one data file, by country
+- **Considered:** numbers in the texts; detecting the country from the IP address or the language.
+- **Chosen:** `data/support/regions.json` with seven countries and "Another country". The UK is
+  the default, and people can change it on the support page.
+- **Why:** numbers change, so they need one place, a source and a check date. Guessing a country
+  can be wrong exactly when it matters.
+
+### 47. Numbers in the note itself
+- **Considered:** a link to the support page only.
+- **Chosen:** notes show names and numbers. With several topics at once, only the best fit for each.
+- **Why:** one tap less for someone in a bad moment, without burying them in a list.
+
+### 48. A small phrase check, in the browser
+- **Considered:** no check; a language model; a server check.
+- **Chosen:** a list of patterns with tests for sentences it must and mustn't react to. The note
+  says why it appeared and can be hidden.
+- **Why:** the brief asks for resources when text suggests distress or abuse. Private writing must
+  not leave the browser, and people should understand what happened.
+
+### 49. A quick way out
+- **Considered:** Escape as the shortcut; no shortcut.
+- **Chosen:** a button on support pages that opens the BBC weather forecast, and Shift three times.
+  The page says that the browser history stays.
+- **Why:** GOV.UK tested this pattern. Escape gets in the way of screen readers. Pretending to
+  clear the history would be dangerous.
+
+### 50. One file to export, one click to delete
+- **Considered:** merging an imported file with what is there; several formats.
+- **Chosen:** one JSON file with everything. Import replaces, after a question. Delete removes real
+  and demo data, settings and the agreement, after a question.
+- **Why:** merging can double or lose entries in ways nobody can check. Taking back the agreement
+  and deleting everything are the same act here.
+
+### 51. No password on the saved data
+- **Considered:** encrypting the journal with a passphrase.
+- **Chosen:** no encryption. The terms, the journal and the privacy page say that anyone who uses
+  the browser can read it. "Until I close this tab" is offered.
+- **Why:** a forgotten passphrase would destroy the journal, and a password box suggests more
+  protection than a web page can give against someone who controls the device.
+
+### 52. Accessibility checks on every page
+- **Chosen:** browser tests run the axe rules for WCAG 2.2 A and AA on every page and on open
+  dialogs, menus and error states. They check colours in both themes, a 320 pixel wide screen,
+  wider text spacing, and a full questionnaire with the keyboard only.
+- **Why:** these checks catch regressions, but only people can say whether the app is pleasant to
+  use with a screen reader. That is in ETHICS.md as a step before launch.

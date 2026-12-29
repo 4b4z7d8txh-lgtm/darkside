@@ -59,7 +59,7 @@ export function ExerciseView({
   };
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
       <div className="space-y-8">
         {text.safety ? <SafetyNotice text={text.safety} /> : null}
         {text.caution ? (

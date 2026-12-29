@@ -1,4 +1,5 @@
 import { useId, type ReactNode, type Ref } from "react";
+import { WritingSupport } from "@/components/support/writing-support";
 import { FieldError, TextArea } from "@/components/ui/field";
 import { MAX_TEXT } from "@/lib/store/schema";
 
@@ -49,6 +50,7 @@ export function WritingField({
         style={{ minHeight: `calc(${rows}lh + 1.375rem)` }}
       />
       {error ? <FieldError id={`${id}-error`}>{error}</FieldError> : null}
+      <WritingSupport text={value} />
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { LinkButton } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import type { SupportTopic } from "@/lib/instruments/schema";
+import { ContactLines } from "./contacts";
 
 /** An offer of support, shown when an answer suggests it could be welcome. Never a judgement. */
 export function SupportPrompt({ topics }: { topics: readonly SupportTopic[] }) {
@@ -12,7 +13,10 @@ export function SupportPrompt({ topics }: { topics: readonly SupportTopic[] }) {
       {topics.map((topic) => (
         <p key={topic}>{t(topic)}</p>
       ))}
-      <LinkButton href="/support" variant="secondary" className="mt-4">
+      <div className="my-4">
+        <ContactLines topics={topics} />
+      </div>
+      <LinkButton href="/support" variant="secondary">
         {t("action")}
       </LinkButton>
     </Notice>

@@ -6,7 +6,8 @@ import { ConsentForm } from "@/components/consent/consent-form";
 import { Container, PageHeader } from "@/components/ui/page";
 import { safeNext } from "@/lib/next-path";
 
-const POINTS = ["notDiagnosis", "limits", "content", "aboutYou", "data"] as const;
+const POINTS = ["notDiagnosis", "limits", "content", "aboutYou"] as const;
+const LINKED = { data: "/privacy", support: "/support" } as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Start");
@@ -25,18 +26,20 @@ function Terms() {
             <dd className="mt-1">{t(`points.${point}.body`)}</dd>
           </div>
         ))}
-        <div className="py-5">
-          <dt className="text-lg font-bold">{t("points.support.title")}</dt>
-          <dd className="mt-1">
-            {t.rich("points.support.body", {
-              link: (chunks) => (
-                <Link href="/support" className="link">
-                  {chunks}
-                </Link>
-              ),
-            })}
-          </dd>
-        </div>
+        {(["data", "support"] as const).map((point) => (
+          <div key={point} className="py-5">
+            <dt className="text-lg font-bold">{t(`points.${point}.title`)}</dt>
+            <dd className="mt-1">
+              {t.rich(`points.${point}.body`, {
+                link: (chunks) => (
+                  <Link href={LINKED[point]} className="link">
+                    {chunks}
+                  </Link>
+                ),
+              })}
+            </dd>
+          </div>
+        ))}
       </dl>
     </>
   );

@@ -148,11 +148,21 @@ export function hasConsent(state: StoreState): boolean {
   return state.consent?.version === CONSENT_VERSION;
 }
 
-/** True when there is anything a person would miss if it were deleted. */
-export function hasPersonalData(state: StoreState): boolean {
-  const { done, entries, experiments, checkIns, unsaved } = state.growth;
-  return (
-    [state.results, done, entries, experiments, checkIns].some((list) => list.length > 0) ||
-    [state.drafts, unsaved].some((record) => Object.keys(record).length > 0)
-  );
+export type SavedKind =
+  "results" | "drafts" | "done" | "entries" | "experiments" | "checkIns" | "unsaved";
+
+/** What a person would miss if it were deleted. Kinds with nothing in them are left out. */
+export function countSaved({ results, drafts, growth }: StoreState): [SavedKind, number][] {
+  const counts: [SavedKind, number][] = [
+    ["results", results.length],
+    ["drafts", Object.keys(drafts).length],
+    ["done", new Set(growth.done.map((done) => done.exercise)).size],
+    ["entries", growth.entries.length],
+    ["experiments", growth.experiments.length],
+    ["checkIns", growth.checkIns.length],
+    ["unsaved", Object.keys(growth.unsaved).length],
+  ];
+  return counts.filter(([, count]) => count > 0);
 }
+
+export const hasPersonalData = (state: StoreState): boolean => countSaved(state).length > 0;

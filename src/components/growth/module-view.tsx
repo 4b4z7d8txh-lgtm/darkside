@@ -32,7 +32,7 @@ export function ModuleView({ module, citations }: { module: ModuleId; citations:
         <h2 id="exercises" className="mb-4 text-2xl font-bold">
           {t("module.exercises")}
         </h2>
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {exercises.map((exercise) => {
             const { title, intro } = getExercise(exercise.id);
             return (
@@ -70,7 +70,7 @@ export function ModuleView({ module, citations }: { module: ModuleId; citations:
         </ul>
       </section>
 
-      <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-12">
+      <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-12">
         <section aria-labelledby="research">
           <h2 id="research" className="mb-3 text-2xl font-bold">
             {t("module.research")}

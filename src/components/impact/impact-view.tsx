@@ -91,7 +91,7 @@ export function ImpactView({
 
       <section
         aria-labelledby="shared"
-        className="mt-6 grid gap-6 border-t border-line pt-8 lg:grid-cols-[3fr_2fr] lg:gap-10"
+        className="mt-6 grid grid-cols-1 gap-6 border-t border-line pt-8 lg:grid-cols-[3fr_2fr] lg:gap-10"
       >
         <div>
           <h2 id="shared" className="text-2xl font-bold">
@@ -123,7 +123,7 @@ export function ImpactView({
             {t("strengths.title")}
           </h2>
           <p className="prose-measure mt-2">{t("strengths.body")}</p>
-          <ul className="mt-4 grid gap-x-10 gap-y-4 sm:grid-cols-2">
+          <ul className="mt-4 grid grid-cols-1 gap-x-10 gap-y-4 sm:grid-cols-2">
             {helpful.map(({ scale, result }) => (
               <li key={scale.construct} className="border-l-4 border-brand pl-4">
                 <Link href={`/results/${result.id}` as Route} className="link font-semibold">
@@ -212,7 +212,7 @@ function PatternSection({
         {text.title}
       </h2>
       <p className="prose-measure mt-2 text-lg">{text.summary}</p>
-      <div className="mt-6 grid gap-8 lg:grid-cols-[3fr_2fr] lg:gap-10">
+      <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[3fr_2fr] lg:gap-10">
         <div className="space-y-6">
           <div>
             <h3 className="text-lg font-bold">{t("looksLike")}</h3>
@@ -283,7 +283,7 @@ function Suggestions({
         {empty ? t("titleEmpty") : t("titleMore")}
       </h2>
       {empty ? <p className="prose-measure mt-2">{t("bodyEmpty")}</p> : null}
-      <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {instruments.map((instrument) => (
           <li key={instrument.id}>
             <Card className="group relative flex h-full items-center gap-4 transition-[transform,border-color] duration-150 hover:-translate-y-0.5 hover:border-brand">

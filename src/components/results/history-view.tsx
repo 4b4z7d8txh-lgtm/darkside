@@ -4,6 +4,7 @@ import type { Route } from "next";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { DataLink } from "@/components/privacy/data-link";
 import { LinkButton } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Disclosure } from "@/components/ui/disclosure";
@@ -66,6 +67,7 @@ export function HistoryView({
       <div className="mt-12">
         <LimitsNotice />
       </div>
+      <DataLink />
     </>
   );
 }
@@ -95,7 +97,7 @@ function GroupSection({ group }: { group: HistoryGroup }) {
         <>
           <h3 className="mt-8 mb-3 text-xl font-bold">{t("history.trendTitle")}</h3>
           <BandKey showTypical={group.series.some((series) => series.typical)} />
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             {group.series.map((series) => (
               <TrendCard key={series.subscaleId} series={series} />
             ))}

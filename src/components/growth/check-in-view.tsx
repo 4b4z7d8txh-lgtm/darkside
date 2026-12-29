@@ -4,6 +4,7 @@ import { CalendarPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { FindingList } from "@/components/results/findings";
+import { ContactLines } from "@/components/support/contacts";
 import { Button, LinkButton } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Disclosure } from "@/components/ui/disclosure";
@@ -120,7 +121,7 @@ function CheckInForm({ onSaved }: { onSaved: () => void }) {
       <fieldset>
         <legend className="text-2xl font-bold">{t("feeling")}</legend>
         <p className="mt-1 mb-3 text-muted">{t("feelingHint")}</p>
-        <div className="grid gap-2 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           {FEELINGS.map((value) => (
             <Choice
               key={value}
@@ -136,11 +137,15 @@ function CheckInForm({ onSaved }: { onSaved: () => void }) {
         <div role="status">
           {feeling === "hard" || feeling === "talk" ? (
             <div className="mt-3 rounded-card border border-brand bg-brand-soft p-5">
-              <p>{t(`${feeling}Reply`)}</p>
+              <p className="mb-4">{t(`${feeling}Reply`)}</p>
+              {feeling === "talk" ? (
+                <div className="mb-4">
+                  <ContactLines topics={["distress"]} />
+                </div>
+              ) : null}
               <LinkButton
                 href={feeling === "talk" ? "/support" : "/professional-help"}
                 variant="secondary"
-                className="mt-4"
               >
                 {t(`${feeling}Action`)}
               </LinkButton>

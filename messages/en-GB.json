@@ -25,7 +25,8 @@
     "terms": "Terms and limits",
     "support": "Support",
     "methods": "Methods and sources",
-    "professionalHelp": "Professional help"
+    "professionalHelp": "Professional help",
+    "privacy": "Privacy and your data"
   },
   "Home": {
     "title": "Self-reflection on dark personality traits",
@@ -54,7 +55,7 @@
       },
       "data": {
         "title": "Your answers stay in this browser",
-        "body": "Your answers are scored here and then thrown away. Your scores and anything you write are saved on this device, where anyone who uses this browser could see them. You can delete them at any time."
+        "body": "Your answers are scored here and then thrown away. Your scores and anything you write are saved on this device, where anyone who uses this browser could see them. You can delete them at any time. <link>More about privacy</link>"
       },
       "support": {
         "title": "Help is there if you need it",
@@ -207,6 +208,7 @@
       "desirability": "Most of us lean toward answers that look good, or judge ourselves too harshly.",
       "snapshot": "This is a snapshot of one day. Taking it again can give a different score.",
       "notDiagnosis": "A score is a position on a scale. It isn’t a diagnosis and it doesn’t sum you up.",
+      "notProof": "A low score proves nothing either. If someone tells you that you hurt them, listen to them rather than to this page.",
       "summary": "These scores come from your own answers on one day. Most of us see ourselves a bit too kindly or too harshly, so read them as a rough guide. <link>More about the limits</link>"
     },
     "key": {
@@ -552,9 +554,37 @@
   },
   "Support": {
     "title": "Get support",
-    "intro": "You don’t have to be in crisis to call. If someone is in danger right now, call 999.",
-    "samaritans": "Samaritans: 116 123",
-    "nhs": "NHS 111: call 111"
+    "intro": "You don’t have to be in crisis to call, and you don’t need the right words.",
+    "country": "Country",
+    "emergency": "If someone is in danger now",
+    "call": "Call {number}",
+    "text": "Text {number}",
+    "textKeyword": "Text {keyword} to {number}",
+    "open": "Open {site}",
+    "need": {
+      "crisis": {
+        "title": "If you’re struggling",
+        "body": "For anything from a bad day to thoughts of ending your life."
+      },
+      "being-hurt": {
+        "title": "If someone hurts, threatens or controls you",
+        "body": "It isn’t your fault. These lines can help you work out what to do, at your own pace."
+      },
+      "own-behaviour": {
+        "title": "If you’re worried about how you treat someone",
+        "body": "For people who shout, threaten, hit or control, and want that to stop. You can talk about it without being judged."
+      }
+    },
+    "later": {
+      "title": "If it can wait",
+      "body": "A doctor or therapist can help with things that have gone on for a while.",
+      "action": "See where to start"
+    },
+    "checked": "We checked these contacts on {date}.",
+    "exit": {
+      "action": "Leave this page",
+      "hint": "“Leave this page” opens the BBC weather forecast straight away. Pressing Shift three times does the same. Your browser history still shows that you were here."
+    }
   },
   "Errors": {
     "notFound": {
@@ -571,7 +601,14 @@
     "being-hurt": "If someone is hurting, threatening or controlling you, it isn’t your fault, and there are people who can help.",
     "conflict": "You mentioned shouting at or insulting people. If arguments are getting out of hand at home or at work, there are people you can talk to in confidence.",
     "pressure": "You mentioned using anger, put-downs or worry to change what someone does. If that happens with someone close to you and you’d like it to stop, there are people you can talk to in confidence.",
-    "action": "See who you can talk to"
+    "action": "See who you can talk to",
+    "writing": {
+      "self-harm": "If you’re thinking about ending your life or hurting yourself, please talk to someone now. You don’t have to find the right words first.",
+      "being-hurt": "If someone is hurting, threatening or controlling you, it isn’t your fault, and there are people who can help.",
+      "hurting-others": "If you’re worried about hurting someone, or it has already happened, you can talk about it in confidence with people who help others stop.",
+      "hide": "Hide this note",
+      "why": "This note reacts to certain words. The check runs in your browser, and nobody else sees it."
+    }
   },
   "Methods": {
     "title": "Methods and sources",
@@ -642,13 +679,9 @@
       }
     },
     "where": {
-      "title": "Where to start in the UK",
-      "gp": "Your GP",
-      "gpBody": "Tell them what’s going on in your own words. They can listen, check for physical causes and refer you to someone.",
-      "talking": "NHS talking therapies",
-      "talkingBody": "In England, adults can <link>refer themselves for free</link>, without seeing a GP first. In Scotland, Wales and Northern Ireland, ask your GP.",
-      "elsewhere": "Elsewhere",
-      "elsewhereBody": "A family doctor is a good first step in most countries."
+      "title": "Where to start",
+      "doctor": "Your doctor",
+      "doctorBody": "A family doctor is a good first step in most countries. They can listen, check for physical causes and refer you to someone."
     },
     "say": {
       "title": "What you could say",
@@ -669,5 +702,113 @@
       "title": "Does therapy change how people are?",
       "finding": "Across 207 studies, personality traits changed by a small to medium amount during treatment such as therapy, over about 24 weeks on average."
     }
+  },
+  "Privacy": {
+    "title": "Privacy and your data",
+    "intro": "No accounts, no cookies, no trackers. What you answer and write stays in this browser.",
+    "yours": {
+      "title": "Saved in this browser",
+      "nothing": "Nothing you’ve answered or written is saved here.",
+      "holds": "You have {items}.",
+      "count": {
+        "none": "nothing you’ve answered or written",
+        "results": "{count, plural, one {# result} other {# results}}",
+        "drafts": "{count, plural, one {# unfinished questionnaire} other {# unfinished questionnaires}}",
+        "done": "{count, plural, one {# exercise tried} other {# exercises tried}}",
+        "entries": "{count, plural, one {# journal entry} other {# journal entries}}",
+        "experiments": "{count, plural, one {# experiment} other {# experiments}}",
+        "checkIns": "{count, plural, one {# check-in} other {# check-ins}}",
+        "unsaved": "some unfinished text"
+      },
+      "download": "Download my data",
+      "downloaded": "Your data is in the file {name}. Anyone who opens it can read it, so keep it somewhere safe.",
+      "load": "Load a saved file",
+      "loaded": "Your file is loaded.",
+      "replace": "This file is from {date} and holds {items}. Loading it replaces what’s saved here now.",
+      "replaceConfirm": "Replace my data",
+      "replaceCancel": "Keep what’s here",
+      "problem": {
+        "too-big": "That file is too big. Choose a file you downloaded from Mirror.",
+        "not-mirror": "That isn’t a file from Mirror. Choose one called something like mirror-2026-01-31.json.",
+        "newer": "That file comes from a newer version of Mirror. Reload this page and try again.",
+        "other-mode": "That file doesn’t match. Demo data only loads in the demo, and your own data only outside it.",
+        "damaged": "Part of that file is missing or changed, so it can’t be loaded. Nothing here was changed."
+      },
+      "delete": "Delete everything",
+      "deleteTitle": "Delete everything in this browser?",
+      "deleteBody": "Your results, journal, check-ins and settings will be gone for good. It also takes back your agreement to save them. Download your data first if you want to keep it.",
+      "deleteConfirm": "Delete everything",
+      "deleteCancel": "Keep my data",
+      "deleted": "Everything is deleted from this browser.",
+      "keep": {
+        "title": "How long this browser keeps it",
+        "device": {
+          "label": "Until I delete it",
+          "hint": "Best on your own device. You can compare results over time."
+        },
+        "tab": {
+          "label": "Until I close this tab",
+          "hint": "Best on a shared device. Everything is gone when the tab closes."
+        }
+      },
+      "agreed": "You agreed to saving on {date}. Deleting everything takes that back."
+    },
+    "saved": {
+      "title": "What is saved, and for how long",
+      "answers": {
+        "what": "Your answers to a questionnaire",
+        "long": "Until you finish it. After that only the scores are kept."
+      },
+      "scores": {
+        "what": "Scores",
+        "long": "Until you delete them. The date and notes such as “3 statements skipped” are saved with them."
+      },
+      "writing": {
+        "what": "Everything you write",
+        "long": "Until you delete it. Unfinished text is kept too, so you don’t lose it."
+      },
+      "settings": {
+        "what": "Your agreement and your country",
+        "long": "Until you delete everything. If you choose a country before you agree, only until you close the tab."
+      },
+      "words": {
+        "what": "Words that call for support",
+        "long": "Never saved. When you write about ending your life or about violence, a note with phone numbers can appear. That check runs in your browser."
+      }
+    },
+    "others": {
+      "title": "Who else could read it",
+      "body": "Anyone who uses this browser could open Mirror and read what’s saved, because there’s no password. On a shared device, choose “Until I close this tab” or use a private window."
+    },
+    "server": {
+      "title": "What the server sees",
+      "sees": "Your browser asks our server for each page. As with any website, the server sees your internet address and which page you open, for example which questionnaire. It never gets your answers, scores or writing. Mirror keeps no record of visits, but the company that hosts it may keep access logs for a short time.",
+      "never": "There are no adverts and no visitor statistics, and nothing is sold or passed on. Fonts and scripts come from this site, so no other company learns that you were here."
+    },
+    "rights": {
+      "title": "Your rights",
+      "basis": "Mirror only saves something after you’ve agreed to it, and you can change your mind at any time.",
+      "list": "UK and EU law gives you the right to see your data, correct it, move it elsewhere and have it deleted. You can do all of that here yourself, without asking anyone.",
+      "complain": "If something about your data worries you, please tell whoever runs this site first. You can also complain to the data protection authority where you live. In the UK that’s the <link>Information Commissioner’s Office</link>."
+    },
+    "operator": {
+      "title": "Who runs this site",
+      "name": "{name} runs this copy of Mirror.",
+      "unknown": "Whoever runs this copy of Mirror hasn’t added their name and contact details yet."
+    },
+    "notice": {
+      "notSaving": {
+        "title": "Your browser isn’t saving anything",
+        "body": "Its storage may be full or switched off, as in some private windows. You can carry on, but what you do now is gone when you close this page.",
+        "action": "Download my data"
+      },
+      "damaged": {
+        "title": "Some of your saved data can’t be read",
+        "body": "It’s set aside, so nothing has been thrown away. You can download it and then delete it here.",
+        "download": "Download it",
+        "delete": "Delete it"
+      }
+    },
+    "link": "Download or delete your data"
   }
 }

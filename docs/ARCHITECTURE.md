@@ -148,10 +148,14 @@ mirror:demo   the same shape, never mixed with live data
 
 - Storage is `localStorage` by default. A person can choose "forget when I close this
   tab", which uses `sessionStorage`.
-- Export is one JSON file. Import accepts that file. This is how data moves between
-  devices, which is why there are no accounts.
-- Delete removes both documents and asks the server to delete any 360° mirrors. If the
-  server cannot be reached, the page says so and keeps the key needed to try again.
+- Export is one JSON file. Import accepts that file and replaces what is there. This is how
+  data moves between devices, which is why there are no accounts (`lib/store/transfer.ts`).
+- Delete removes both documents, the agreement included, and asks the server to delete any 360°
+  mirrors. If the server cannot be reached, the page says so and keeps the key needed to try again.
+- Nothing is written before someone agrees to it. The one exception is the country for helplines,
+  which then lasts until the tab closes.
+- When the browser refuses to save, or can't read an older document, every page says so
+  (`components/privacy/data-notices.tsx`).
 - Parts added after the first version have a default, so older documents still open.
 - A document that fails validation is set aside, not silently dropped, and the person is
   offered a download of it.
@@ -175,10 +179,16 @@ owner's browser ── close ───► averages, only if ≥ 3 responses; the
 ## 7. Safety
 
 - Consent and a plain-language disclaimer come before any questionnaire.
-- Support is one tap away on every page. The region is configurable, with the UK as default.
+- Support is one tap away on every page, and its page works without scripts.
+- Helplines live in `data/support/regions.json`: contacts by country, each with its needs, hours,
+  sources and the day it was checked. `default` sets the country a new visitor sees. A broken file
+  stops the build.
 - Three triggers bring support forward: weekly check-in answers, a small on-device phrase
   check on journal text, and strong agreement with items about enjoying others' suffering.
-- Triggers show resources. They never block, score, store text elsewhere or notify anyone.
+- Triggers show phone numbers. They never block, score, store text elsewhere or notify anyone.
+- The phrase check is a list of patterns in `content/en-GB/support-phrases.ts`, next to the text
+  box it belongs to. A new language needs its own list. Without one, nothing is checked.
+- Support pages have a button that leaves at once. Shift three times does the same.
 
 ## 8. Security
 
@@ -204,4 +214,4 @@ owner's browser ── close ───► averages, only if ≥ 3 responses; the
   a source and check the ids.
 - **A language:** add `messages/<locale>.json` and `src/content/<locale>/`. Item text must come
   from a published, validated translation. It must never be machine-translated.
-- **A region:** add an entry to `data/support/regions.json` with a source and a check date.
+- **A region:** add an entry to `data/support/regions.json` with sources and a check date.

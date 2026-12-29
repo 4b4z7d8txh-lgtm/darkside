@@ -27,6 +27,7 @@ export function LimitsNotice() {
         <li>{t("desirability")}</li>
         <li>{t("snapshot")}</li>
         <li>{t("notDiagnosis")}</li>
+        <li>{t("notProof")}</li>
       </ul>
     </Notice>
   );

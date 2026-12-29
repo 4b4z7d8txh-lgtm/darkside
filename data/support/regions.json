@@ -1,0 +1,399 @@
+{
+  "default": "gb",
+  "exitUrl": "https://www.bbc.co.uk/weather",
+  "regions": [
+    {
+      "id": "gb",
+      "name": "United Kingdom",
+      "emergency": {
+        "number": "999",
+        "note": "If you can’t speak, call 999 and then press 55.",
+        "sources": ["https://www.gov.wales/live-fear-free/domestic-abuse-wales"]
+      },
+      "contacts": [
+        {
+          "id": "samaritans",
+          "name": "Samaritans",
+          "needs": ["crisis"],
+          "who": "Anyone who’s finding things hard, for any reason.",
+          "phone": "116 123",
+          "hours": "Free, 24 hours a day",
+          "website": "https://www.samaritans.org/how-we-can-help/contact-samaritan/",
+          "sources": ["https://www.samaritans.org/how-we-can-help/contact-samaritan/"],
+          "checked": "2026-12-29"
+        },
+        {
+          "id": "nhs-111",
+          "name": "NHS 111",
+          "area": "England, Scotland and Wales",
+          "needs": ["crisis"],
+          "who": "Urgent help with your mental health. Choose the mental health option.",
+          "phone": "111",
+          "hours": "Free, 24 hours a day",
+          "website": "https://www.nhs.uk/every-mind-matters/urgent-support/",
+          "sources": [
+            "https://www.nhs.uk/every-mind-matters/urgent-support/",
+            "https://www.england.nhs.uk/north-west/our-work/urgent-helplines/",
+            "https://www.nhs24.scot/support-for-your-mental-health/",
+            "https://www.gov.wales/nhs-111-press-2"
+          ],
+          "checked": "2026-12-29"
+        },
+        {
+          "id": "lifeline-ni",
+          "name": "Lifeline",
+          "area": "Northern Ireland",
+          "needs": ["crisis"],
+          "who": "Anyone in distress or despair.",
+          "phone": "0808 808 8000",
+          "hours": "Free, 24 hours a day",
+          "website": "https://www.nidirect.gov.uk/contacts/lifeline",
+          "sources": ["https://www.nidirect.gov.uk/contacts/lifeline"],
+          "checked": "2026-12-29"
+        },
+        {
+          "id": "national-domestic-abuse-helpline",
+          "name": "National Domestic Abuse Helpline",
+          "area": "England",
+          "needs": ["being-hurt"],
+          "who": "Women who are being abused, and anyone worried about them.",
+          "phone": "0808 2000 247",
+          "hours": "Free, 24 hours a day",
+          "website": "https://www.nationaldahelpline.org.uk/",
+          "sources": [
+            "https://refuge.org.uk/i-need-help-now/how-we-can-help-you/national-domestic-abuse-helpline/"
+          ],
+          "checked": "2026-12-29"
+        },
+        {
+          "id": "scotland-domestic-abuse",
+          "name": "Scotland’s Domestic Abuse and Forced Marriage Helpline",
+          "area": "Scotland",
+          "needs": ["being-hurt"],
+          "who": "Anyone affected by domestic abuse or forced marriage.",
+          "phone": "0800 027 1234",
+          "hours": "Free, 24 hours a day",
+          "website": "https://sdafmh.org.uk/",
+          "sources": ["https://www.citizensadvice.org.uk/scotland/family/gender-violence/domestic-violence-and-abuse/"],
+          "checked": "2026-12-29"
+        },
+        {
+          "id": "live-fear-free",
+          "name": "Live Fear Free",
+          "area": "Wales",
+          "needs": ["being-hurt"],
+          "who": "Anyone affected by domestic abuse or sexual violence.",
+          "phone": "0808 80 10 800",
+          "text": { "number": "07860 077333" },
+          "hours": "Free, 24 hours a day",
+          "website": "https://www.gov.wales/live-fear-free",
+          "sources": ["https://www.gov.wales/live-fear-free/domestic-abuse-wales"],
+          "checked": "2026-12-29"
+        },
+        {
+          "id": "domestic-sexual-abuse-ni",
+          "name": "Domestic and Sexual Abuse Helpline",
+          "area": "Northern Ireland",
+          "needs": ["being-hurt"],
+          "who": "Women and men affected by domestic or sexual abuse.",
+          "phone": "0808 802 1414",
+          "hours": "Free, 24 hours a day",
+          "website": "https://dsahelpline.org/",
+          "sources": ["https://www.nidirect.gov.uk/articles/24-hour-domestic-and-sexual-violence-helpline"],
+          "checked": "2026-12-29"
+        },
+        {
+          "id": "mens-advice-line",
+          "name": "Men’s Advice Line",
+          "needs": ["being-hurt"],
+          "who": "Men who are being abused by a partner or an ex.",
+          "phone": "0808 801 0327",
+          "hours": "Monday to Friday, 10am to 5pm",
+          "website": "https://mensadviceline.org.uk/",
+          "sources": ["https://mensadviceline.org.uk/male-victims/practical-advice-for-male-victims/"],
+          "checked": "2026-12-29"
+        },
+        {
+          "id": "respect-phoneline",
+          "name": "Respect Phoneline",
+          "needs": ["own-behaviour"],
+          "who": "Anyone worried that they hurt, scare or control a partner.",
+          "phone": "0808 802 4040",
+          "hours": "Free, Monday to Friday, 10am to 5pm. Closed on bank holidays.",
+          "website": "https://respectphoneline.org.uk/",
+          "sources": ["https://respectphoneline.org.uk/contact-us/"],
+          "checked": "2026-12-29"
+        }
+      ],
+      "firstSteps": [
+        {
+          "title": "Your GP",
+          "body": "Tell them what’s going on in your own words. They can listen, check for physical causes and refer you to someone."
+        },
+        {
+          "title": "NHS talking therapies",
+          "body": "In England, adults can refer themselves for free, without seeing a GP first. In Scotland, Wales and Northern Ireland, ask your GP.",
+          "link": {
+            "label": "Find NHS talking therapies",
+            "url": "https://www.nhs.uk/nhs-services/mental-health-services/find-nhs-talking-therapies-for-anxiety-and-depression/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie",
+      "name": "Ireland",
+      "emergency": {
+        "number": "112",
+        "note": "You can also call 999.",
+        "sources": ["https://www2.hse.ie/mental-health/services-support/get-urgent-help/"]
+      },
+      "contacts": [
+        {
+          "id": "samaritans",
+          "name": "Samaritans",
+          "needs": ["crisis"],
+          "who": "Anyone who’s finding things hard, for any reason.",
+          "phone": "116 123",
+          "hours": "Free, 24 hours a day",
+          "website": "https://www.samaritans.org/ireland/",
+          "sources": ["https://www2.hse.ie/mental-health/services-support/supports-services/"],
+          "checked": "2026-12-28"
+        },
+        {
+          "id": "text-about-it",
+          "name": "Text About It",
+          "needs": ["crisis"],
+          "who": "Anyone who’d rather write than talk.",
+          "text": { "number": "50808", "keyword": "HELLO" },
+          "hours": "Free, 24 hours a day",
+          "website": "https://www.textaboutit.ie/",
+          "sources": ["https://www.textaboutit.ie/"],
+          "checked": "2026-12-29"
+        },
+        {
+          "id": "womens-aid",
+          "name": "Women’s Aid",
+          "needs": ["being-hurt"],
+          "who": "Women who are being abused.",
+          "phone": "1800 341 900",
+          "hours": "Free, 24 hours a day",
+          "website": "https://www.womensaid.ie/",
+          "sources": ["https://www2.hse.ie/mental-health/life-situations-events/domestic-violence-and-abuse/"],
+          "checked": "2026-12-29"
+        },
+        {
+          "id": "mens-aid",
+          "name": "Men’s Aid",
+          "needs": ["being-hurt"],
+          "who": "Men who are being abused.",
+          "phone": "01 554 3811",
+          "hours": "Monday to Friday, 9am to 5pm",
+          "website": "https://www.mensaid.ie/",
+          "sources": ["https://www.mensaid.ie/contact-us/"],
+          "checked": "2026-12-29"
+        },
+        {
+          "id": "move",
+          "name": "MOVE Ireland",
+          "needs": ["own-behaviour"],
+          "who": "Men who have been abusive to a partner and want to change. The programme is free.",
+          "phone": "065 684 8689",
+          "hours": "Monday to Friday, 9am to 5pm",
+          "website": "https://moveireland.ie/information-for-men/",
+          "sources": ["https://www2.hse.ie/services/domestic-sexual-gender-based-violence/"],
+          "checked": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "us",
+      "name": "United States",
+      "emergency": {
+        "number": "911",
+        "sources": ["https://www.cdc.gov/mental-health/caring/"]
+      },
+      "contacts": [
+        {
+          "id": "988-us",
+          "name": "988 Suicide & Crisis Lifeline",
+          "needs": ["crisis"],
+          "who": "Anyone in distress, thinking about suicide or worried about someone.",
+          "phone": "988",
+          "text": { "number": "988" },
+          "hours": "Free, 24 hours a day",
+          "website": "https://988lifeline.org/",
+          "sources": ["https://www.cdc.gov/mental-health/caring/"],
+          "checked": "2026-12-29"
+        },
+        {
+          "id": "national-domestic-violence-hotline",
+          "name": "National Domestic Violence Hotline",
+          "needs": ["being-hurt", "own-behaviour"],
+          "who": "Anyone who’s being abused, and anyone worried that they’re being abusive.",
+          "phone": "800-799-7233",
+          "text": { "number": "88788", "keyword": "START" },
+          "hours": "Free, 24 hours a day",
+          "website": "https://www.thehotline.org/get-help/",
+          "sources": [
+            "https://www.thehotline.org/get-help/",
+            "https://www.womenshealth.gov/node/887"
+          ],
+          "checked": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "ca",
+      "name": "Canada",
+      "emergency": {
+        "number": "911",
+        "sources": [
+          "https://www.canada.ca/en/women-gender-equality/gender-based-violence/get-help-now.html"
+        ]
+      },
+      "contacts": [
+        {
+          "id": "988-ca",
+          "name": "9-8-8 Suicide Crisis Helpline",
+          "needs": ["crisis"],
+          "who": "Anyone thinking about suicide or worried about someone. English and French.",
+          "phone": "988",
+          "text": { "number": "988" },
+          "hours": "24 hours a day",
+          "website": "https://988.ca/",
+          "sources": ["https://988.ca/get-help/what-to-expect"],
+          "checked": "2026-12-29"
+        },
+        {
+          "id": "gender-based-violence-lines",
+          "name": "Crisis lines by province and territory",
+          "needs": ["being-hurt"],
+          "who": "Anyone who’s being abused. The government page lists the line where you live.",
+          "website": "https://www.canada.ca/en/women-gender-equality/gender-based-violence/get-help-now.html",
+          "sources": [
+            "https://www.canada.ca/en/women-gender-equality/gender-based-violence/get-help-now.html"
+          ],
+          "checked": "2026-12-29"
+        },
+        {
+          "id": "family-violence-services",
+          "name": "Family violence services by province and territory",
+          "needs": ["own-behaviour"],
+          "who": "People who want to stop being abusive. Most provinces and territories run programmes.",
+          "website": "https://www.justice.gc.ca/eng/cj-jp/fv-vf/help-aide.html",
+          "sources": ["https://www.justice.gc.ca/eng/cj-jp/fv-vf/help-aide.html"],
+          "checked": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "au",
+      "name": "Australia",
+      "emergency": {
+        "number": "000",
+        "sources": ["https://www.lifeline.org.au/131114"]
+      },
+      "contacts": [
+        {
+          "id": "lifeline-au",
+          "name": "Lifeline",
+          "needs": ["crisis"],
+          "who": "Anyone in crisis or finding it hard to cope.",
+          "phone": "13 11 14",
+          "text": { "number": "0477 13 11 14" },
+          "hours": "24 hours a day",
+          "website": "https://www.lifeline.org.au/",
+          "sources": ["https://www.lifeline.org.au/131114", "https://www.lifeline.org.au/text"],
+          "checked": "2026-12-29"
+        },
+        {
+          "id": "1800respect",
+          "name": "1800RESPECT",
+          "needs": ["being-hurt"],
+          "who": "Anyone affected by domestic, family or sexual violence.",
+          "phone": "1800 737 732",
+          "text": { "number": "0458 737 732" },
+          "hours": "24 hours a day",
+          "website": "https://1800respect.org.au/",
+          "sources": ["https://www.health.gov.au/contacts/1800respect"],
+          "checked": "2026-12-29"
+        },
+        {
+          "id": "mens-referral-service",
+          "name": "Men’s Referral Service",
+          "needs": ["own-behaviour"],
+          "who": "Men who want to stop using violence or control at home.",
+          "phone": "1300 766 491",
+          "hours": "24 hours a day",
+          "website": "https://ntv.org.au/get-help/",
+          "sources": ["https://ntv.org.au/get-help/"],
+          "checked": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "nz",
+      "name": "New Zealand",
+      "emergency": {
+        "number": "111",
+        "sources": ["https://www.areyouok.org.nz/get-support/family-violence-services/"]
+      },
+      "contacts": [
+        {
+          "id": "1737",
+          "name": "1737, need to talk?",
+          "needs": ["crisis"],
+          "who": "Anyone who’s stressed, down or overwhelmed. You’ll reach a trained counsellor.",
+          "phone": "1737",
+          "text": { "number": "1737" },
+          "hours": "Free, 24 hours a day",
+          "website": "https://www.1737.org.nz/",
+          "sources": ["https://www.1737.org.nz/how-1737-works"],
+          "checked": "2026-12-29"
+        },
+        {
+          "id": "womens-refuge",
+          "name": "Women’s Refuge",
+          "needs": ["being-hurt"],
+          "who": "Women and children who are being abused.",
+          "phone": "0800 733 843",
+          "hours": "24 hours a day",
+          "website": "https://womensrefuge.org.nz/",
+          "sources": ["https://www.justice.govt.nz/family/family-violence/services-for-family-violence/"],
+          "checked": "2026-12-29"
+        },
+        {
+          "id": "are-you-ok",
+          "name": "Are You OK",
+          "needs": ["being-hurt", "own-behaviour"],
+          "who": "Anyone affected by family violence, and anyone who wants to change how they act.",
+          "phone": "0800 456 450",
+          "hours": "Free, 24 hours a day",
+          "website": "https://www.areyouok.org.nz/get-support/",
+          "sources": ["https://www.areyouok.org.nz/get-support/family-violence-services/"],
+          "checked": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "name": "Another country",
+      "emergency": {
+        "note": "Call your local emergency number. In the European Union that’s 112.",
+        "sources": ["https://digital-strategy.ec.europa.eu/en/policies/112"]
+      },
+      "contacts": [
+        {
+          "id": "find-a-helpline",
+          "name": "Find A Helpline",
+          "needs": ["crisis", "being-hurt", "own-behaviour"],
+          "who": "Free helplines in more than 130 countries. Search by country and topic.",
+          "website": "https://findahelpline.com/",
+          "sources": ["https://findahelpline.com/about", "https://www.iasp.info/crisis-centres/"],
+          "checked": "2026-12-29"
+        }
+      ]
+    }
+  ]
+}

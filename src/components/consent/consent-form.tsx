@@ -93,7 +93,7 @@ export function ConsentForm({ next }: { next: Route }) {
 
       <fieldset>
         <legend className="mb-3 text-xl font-bold">{t("keepTitle")}</legend>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {(["device", "tab"] as const).map((option) => (
             <Choice
               key={option}

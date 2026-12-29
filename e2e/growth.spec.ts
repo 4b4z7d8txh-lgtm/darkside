@@ -73,7 +73,7 @@ test("journal entries can be written from a question, edited and deleted", async
   await page.getByLabel("Question to start from").selectOption({ label: question });
   await expect(field).toHaveValue("A walk round the block.");
   await page.getByRole("button", { name: "Save this entry" }).click();
-  await expect(page.getByRole("status")).toHaveText("Saved.");
+  await expect(page.getByRole("status").filter({ hasText: "Saved." })).toBeVisible();
 
   const entry = page.getByRole("listitem").filter({ hasText: question });
   await expect(entry).toContainText("A walk round the block.");
@@ -236,7 +236,7 @@ test("professional help is one step away from the footer", async ({ page }) => {
   await page.getByRole("contentinfo").getByRole("link", { name: "Professional help" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("When to get professional help");
   await expect(page.getByText("It can’t replace a doctor or a therapist")).toBeVisible();
-  await expect(page.getByRole("link", { name: "refer themselves for free" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Find NHS talking therapies" })).toHaveAttribute(
     "href",
     /^https:\/\/www\.nhs\.uk\//,
   );

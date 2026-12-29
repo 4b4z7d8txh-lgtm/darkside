@@ -6,6 +6,7 @@ import { connection } from "next/server";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { DataNotices } from "@/components/privacy/data-notices";
 import "./globals.css";
 
 /* Atkinson Hyperlegible Next, drawn by the Braille Institute for easy reading. Served from
@@ -52,6 +53,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           </a>
           <SiteHeader />
           <main id="main" tabIndex={-1} className="flex-1 py-8 sm:py-12">
+            <DataNotices />
             {children}
           </main>
           <SiteFooter />

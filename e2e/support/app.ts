@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
+import type { StoreState } from "@/lib/store/schema";
 
 /** Tick every box on the terms page and carry on. */
 export async function acceptTerms(page: Page) {
@@ -55,7 +56,11 @@ interface SavedResult {
 }
 
 /** Start a visit with the terms accepted and some results already saved in the browser. */
-export async function startWithResults(page: Page, saved: SavedResult[]) {
+export async function startWithResults(
+  page: Page,
+  saved: SavedResult[],
+  extra: Partial<Pick<StoreState, "growth" | "drafts">> = {},
+) {
   const results = saved.map(({ id, instrumentId, day, scores, version }) => {
     const file = JSON.parse(
       readFileSync(`${process.cwd()}/data/instruments/${instrumentId}.json`, "utf8"),
@@ -90,6 +95,7 @@ export async function startWithResults(page: Page, saved: SavedResult[]) {
     settings: { region: null },
     drafts: {},
     results,
+    ...extra,
   });
   await page.addInitScript((value) => {
     if (!window.localStorage.getItem("mirror:live")) {

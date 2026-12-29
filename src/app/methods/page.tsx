@@ -49,7 +49,7 @@ export default async function MethodsPage() {
         <h2 id="contents" className="mb-2 text-lg font-bold">
           {t("contents")}
         </h2>
-        <ul className="grid gap-x-8 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
           {[
             ...methodSections.map(({ id, title }) => ({ id, title })),
             { id: "questionnaires", title: t("questionnaires") },

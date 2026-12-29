@@ -111,7 +111,7 @@ function LengthPicker({
   const t = useTranslations("Assess");
   const byLength = [...forms].sort((a, b) => a.itemCount - b.itemCount);
   return (
-    <ul className="grid gap-4 md:grid-cols-3">
+    <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
       {byLength.map((form) => (
         <li key={form.id}>
           <Card className={cn("flex h-full flex-col", !isBlocked(form) && LINKED)}>
