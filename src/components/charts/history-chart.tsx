@@ -41,12 +41,14 @@ function PointTooltip({ active, payload }: { active?: boolean; payload?: unknown
 /** One scale over time, with its likely range and the comparison group's typical range. */
 export function HistoryChart({
   series,
-  formatDate,
+  dayName,
+  shortDate,
   scoreText,
   rangeText,
 }: {
   series: HistorySeries;
-  formatDate: (iso: string, style?: "long" | "medium") => string;
+  dayName: (iso: string) => string;
+  shortDate: (iso: string) => string;
   scoreText: (score: number) => string;
   rangeText: (low: number, high: number) => string;
 }) {
@@ -57,14 +59,14 @@ export function HistoryChart({
       point.low === null || point.high === null
         ? [0, 0]
         : [point.raw - point.low, point.high - point.raw],
-    dateText: formatDate(point.completedAt),
-    tickText: formatDate(point.completedAt, "medium"),
+    dateText: dayName(point.completedAt),
+    tickText: shortDate(point.completedAt),
     scoreText: scoreText(point.raw),
     rangeText: point.low === null || point.high === null ? null : rangeText(point.low, point.high),
   }));
   const first = points[0]!;
   const last = points.at(-1)!;
-  const sameDay = first.dateText === last.dateText;
+  const sameDay = first.tickText === last.tickText;
   // Air on both sides, so the date labels fit and the typical range fills the plot.
   const margin = Math.max(last.time - first.time, 60_000) * 0.18;
 

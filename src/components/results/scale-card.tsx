@@ -4,10 +4,19 @@ import { useTranslations } from "next-intl";
 import { Card } from "@/components/ui/card";
 import { getConstruct } from "@/content";
 import { useScoreNumber } from "@/i18n/use-score-number";
+import type { ScoreReading } from "@/lib/instruments/interpret";
 import type { Citations, InstrumentSummary } from "@/lib/instruments/registry";
 import { inHundred, summariseLevel, type ScaleResult } from "@/lib/results/reading";
 import { Interpretation } from "./interpretation";
 import { ScoreBand } from "./score-band";
+
+/** The position in the group and its likely range. At the very ends the range has no width left. */
+function position(reading: ScoreReading) {
+  const low = inHundred(reading.percentileLow);
+  const high = inHundred(reading.percentileHigh);
+  const value = inHundred(reading.percentile);
+  return { value, low, high, band: low === high ? "narrow" : "wide" };
+}
 
 export function ScaleCard({
   scale,
@@ -45,13 +54,7 @@ export function ScaleCard({
               min: number(scale.min, digits),
               max: number(scale.max, digits),
             })}{" "}
-            {reading
-              ? t("percentile", {
-                  value: inHundred(reading.percentile),
-                  low: inHundred(reading.percentileLow),
-                  high: inHundred(reading.percentileHigh),
-                })
-              : t("noNorms")}
+            {reading ? t("percentile", position(reading)) : t("noNorms")}
           </p>
           {reading ? (
             <p className="mt-2 text-muted">

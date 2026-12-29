@@ -92,6 +92,26 @@ test("history only calls a difference a change when it beats measurement error",
   await expect(d70.getByText(/Down by/)).toHaveCount(0);
 });
 
+test("results from the same day are told apart by their time", async ({ page }) => {
+  await startWithResults(page, [
+    { ...D16_OLD, day: "2026-06-02T08:05:00.000Z" },
+    { ...D16_OLD, id: uuid(7), day: "2026-06-02T17:40:00.000Z" },
+    D16_NEW,
+  ]);
+  await page.goto("/results");
+  await expect(page.getByRole("link", { name: /^Result from/ })).toHaveText([
+    "Result from 2 September 2026",
+    "Result from 2 June 2026 at 18:40",
+    "Result from 2 June 2026 at 09:05",
+  ]);
+  await page.getByText("Show these scores as a table").click();
+  await expect(page.getByRole("rowheader")).toHaveText([
+    "2 June 2026 at 09:05",
+    "2 June 2026 at 18:40",
+    "2 September 2026",
+  ]);
+});
+
 test("results from an older version aren't mixed with newer ones", async ({ page }) => {
   await startWithResults(page, [{ ...D16_OLD, version: "0.9.0" }, D16_NEW]);
   await page.goto("/results");

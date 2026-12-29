@@ -350,7 +350,13 @@
     "flagNoVariance": true,
     "source": "zettler-2025"
   },
-  "supportTriggers": [],
+  "supportTriggers": [
+    {
+      "itemId": "sd3-21",
+      "atLeast": 5,
+      "topic": "hurting-others"
+    }
+  ],
   "limits": [
     "In a pooled analysis of eleven studies the three-scale structure did not fit well, and the Machiavellianism and psychopathy scales overlapped heavily. Read those two together."
   ],

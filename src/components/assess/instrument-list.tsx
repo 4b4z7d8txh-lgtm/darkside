@@ -7,6 +7,7 @@ import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { LoadingBlock } from "@/components/ui/page";
 import { cn } from "@/lib/cn";
+import { closedBecauseOf } from "@/lib/instruments/gate";
 import type { InstrumentSummary } from "@/lib/instruments/registry";
 import type { Family } from "@/lib/instruments/schema";
 import { useMirror } from "@/lib/store/use-mirror";
@@ -91,12 +92,12 @@ function Action({ started }: { started: boolean }) {
   );
 }
 
-function Blocked() {
+function Blocked({ instrument }: { instrument: InstrumentSummary }) {
   const t = useTranslations("Assess");
   return (
     <p className="mt-3 flex items-start gap-2 text-muted">
       <Lock className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
-      {t("blocked")}
+      {t("blocked", { why: closedBecauseOf(instrument.blockReasons) })}
     </p>
   );
 }
@@ -126,7 +127,7 @@ function LengthPicker({
               {t("length", { count: form.itemCount, minutes: form.minutes })}
             </p>
             {isBlocked(form) ? (
-              <Blocked />
+              <Blocked instrument={form} />
             ) : (
               <>
                 <p className="mt-3">{form.norms.length > 0 ? t("withNorms") : t("withoutNorms")}</p>
@@ -158,7 +159,7 @@ function InstrumentCard({
         {t("length", { count: instrument.itemCount, minutes: instrument.minutes })}
       </p>
       <p className="mt-3">{instrument.measures}</p>
-      {blocked ? <Blocked /> : <Action started={started} />}
+      {blocked ? <Blocked instrument={instrument} /> : <Action started={started} />}
     </Card>
   );
 }

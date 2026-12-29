@@ -357,6 +357,11 @@
   },
   "supportTriggers": [
     {
+      "itemId": "d-02",
+      "atLeast": 5,
+      "topic": "hurting-others"
+    },
+    {
       "itemId": "d-12",
       "atLeast": 4,
       "topic": "hurting-others"

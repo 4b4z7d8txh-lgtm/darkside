@@ -94,6 +94,7 @@ rejects an instrument when any of these is true:
 - the file is marked `mode: "demo"`
 - `itemTextSource.status` is not `verified`
 - the citation or licence note is missing
+- `licence.status` is `no-permission`, which lets an owner close a questionnaire
 
 The gate runs on the server when the questionnaire page is requested and again in the
 scoring function in the browser. A blocked instrument is listed with the reason it is
@@ -241,7 +242,7 @@ belongs to one of them, so run `npm run build` after switching.
   sources and the day it was checked. `default` sets the country a new visitor sees. A broken file
   stops the build.
 - Three triggers bring support forward: weekly check-in answers, a small on-device phrase
-  check on journal text, and strong agreement with items about enjoying others' suffering.
+  check on everything people write, and strong agreement with items about enjoying others' suffering.
 - Triggers show phone numbers. They never block, score, store text elsewhere or notify anyone.
 - The phrase check is a list of patterns in `content/en-GB/support-phrases.ts`, next to the text
   box it belongs to. A new language needs its own list. Without one, nothing is checked.

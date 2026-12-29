@@ -28,8 +28,8 @@ npm run build
 npm run start
 ```
 
-Then open <http://localhost:3000>. To work on the code, run `npm run dev` instead of the last two
-commands.
+Then open <http://localhost:3000> in Chrome or Edge 111, Safari 16.4, Firefox 128, or anything
+newer. To work on the code, run `npm run dev` instead of the last two commands.
 
 ### Look around with made-up data
 
@@ -150,6 +150,13 @@ npm run verify:items -- sd4 paper.txt
 
 This lists every statement that isn't in the paper word for word, and prints the scoring key so you
 can compare it.
+
+### Close a questionnaire
+
+If a licence isn't settled yet, close that questionnaire and launch with the others. In its file,
+set `licence.status` to `no-permission` and say why in `licence.note`, because visitors can read
+that. Then build the app again. Results that people already have stay readable. Some tests expect
+the questionnaire to be open, so change those.
 
 ### Unlock the medium Dark Factor form
 

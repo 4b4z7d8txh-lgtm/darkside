@@ -173,18 +173,28 @@ function AngleTick({ numbered, index = 0, x = 0, y = 0, textAnchor, payload }: A
   );
 }
 
+/** With an odd number of spokes none points straight down, so the chart needs less room below. */
+function radarSize(width: number, spokes: number) {
+  const square = Math.min(400, width * 0.95);
+  const radius = square * 0.36;
+  const lowest = Math.max(
+    ...Array.from({ length: spokes }, (_, i) => -Math.cos((2 * Math.PI * i) / spokes)),
+  );
+  return { middle: square / 2, radius, height: Math.round(square - (1 - lowest) * radius) };
+}
+
 export function OverviewRadar({ overview, rows }: OverviewChartProps) {
   const hasRange = rows.every((row) => row.low !== null);
   return (
-    <ChartFrame height={(width) => Math.min(400, Math.round(width * 0.95))}>
+    <ChartFrame height={(width) => radarSize(width, rows.length).height}>
       {(width, height) => (
         <RadarChart
           accessibilityLayer={false}
           data={rows}
           width={width}
           height={height}
-          outerRadius="74%"
-          margin={{ top: 8, right: 8, bottom: 8, left: 8 }}
+          cy={radarSize(width, rows.length).middle}
+          outerRadius={radarSize(width, rows.length).radius}
         >
           <PolarGrid {...GRID} />
           <PolarAngleAxis
@@ -198,7 +208,8 @@ export function OverviewRadar({ overview, rows }: OverviewChartProps) {
             domain={[overview.min, overview.max]}
             ticks={overview.ticks}
             angle={90}
-            tick={{ ...AXIS_TICK, fontSize: 13 }}
+            // Beside the spoke, so the dot of the first score doesn't cover a number.
+            tick={{ ...AXIS_TICK, fontSize: 13, dx: 9 }}
             axisLine={false}
           />
           {hasRange ? (

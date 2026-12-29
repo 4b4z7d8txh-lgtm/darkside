@@ -48,7 +48,7 @@ export const readStore = (page: Page, mode: "live" | "demo" = "live") =>
 interface SavedResult {
   id: string;
   instrumentId: string;
-  /** Day of the result, such as "2026-06-02". */
+  /** Day of the result, such as "2026-06-02". It counts as noon unless a time follows. */
   day: string;
   /** One raw score per scale, in the order of the data file. */
   scores: (number | null)[];
@@ -69,7 +69,7 @@ export async function startWithResults(
       id,
       instrumentId,
       instrumentVersion: version ?? file.version,
-      completedAt: `${day}T12:00:00.000Z`,
+      completedAt: day.includes("T") ? day : `${day}T12:00:00.000Z`,
       scores: file.subscales.map(({ id: subscaleId, itemIds }, i) => {
         const raw = scores[i] ?? null;
         return {

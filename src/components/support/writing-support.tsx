@@ -32,7 +32,7 @@ export function WritingSupport({ text }: { text: string }) {
           <p className="text-lg font-bold">{t("title")}</p>
           {topics.map((topic) => (
             <p key={topic} className="mt-2">
-              {t(`writing.${topic as "self-harm" | "being-hurt" | "hurting-others"}`)}
+              {t(`writing.${topic as "distress" | "self-harm" | "being-hurt" | "hurting-others"}`)}
             </p>
           ))}
           <div className="my-4">

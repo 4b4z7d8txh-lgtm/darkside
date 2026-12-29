@@ -459,7 +459,13 @@
     "flagNoVariance": true,
     "source": "zettler-2025"
   },
-  "supportTriggers": [],
+  "supportTriggers": [
+    {
+      "itemId": "sd4-26",
+      "atLeast": 5,
+      "topic": "hurting-others"
+    }
+  ],
   "limits": [
     "The comparison group is made up of students, who tend to score higher than older adults on several of these traits.",
     "The sadism items mix taste for violent entertainment with wanting to hurt someone. Those are different things."

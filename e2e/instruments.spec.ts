@@ -61,7 +61,8 @@ test("rushed, identical answers are pointed out but not punished", async ({ page
   await page.getByRole("button", { name: "Start the questionnaire" }).click();
   await answerEverything(page, () => 3);
   await expect(page.getByRole("heading", { name: "Read this result with extra care" })).toBeVisible();
-  await expect(page.getByText(/You took about [\d.]+ seconds? per statement/)).toBeVisible();
+  const pace = /^You took (less than a|about one|about [\d.]+) seconds? per statement\./;
+  await expect(page.getByText(pace)).toBeVisible();
   await expect(page.getByText("You gave the same answer to every statement.")).toBeVisible();
   await expect(page.getByText("None of this changes your scores.")).toBeVisible();
   await expect(page.getByText("You scored 3.0 on a scale from 1.0 to 5.0.")).toHaveCount(5);

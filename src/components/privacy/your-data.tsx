@@ -214,6 +214,7 @@ export function YourData() {
               />
             ))}
           </div>
+          {persistence === "device" ? <p className="mt-4">{t("keep.clears")}</p> : null}
           <p className="mt-4 text-muted">
             {t("agreed", { date: localDate(state.consent.acceptedAt) })}
           </p>

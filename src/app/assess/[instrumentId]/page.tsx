@@ -5,6 +5,7 @@ import { Questionnaire } from "@/components/runner/questionnaire";
 import { LinkButton } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { Container, PageHeader } from "@/components/ui/page";
+import { closedBecauseOf, liveBlockReasons } from "@/lib/instruments/gate";
 import { getInstrument, getRunnableInstrument } from "@/lib/instruments/registry";
 
 type Props = PageProps<"/assess/[instrumentId]">;
@@ -29,12 +30,13 @@ export default async function InstrumentPage({ params }: Props) {
   }
 
   const t = await getTranslations("Assess.unavailable");
+  const why = closedBecauseOf(liveBlockReasons(instrument));
   return (
     <Container width="text">
       <PageHeader title={instrument.name} intro={instrument.measures} />
       <Notice title={t("title")}>
-        <p>{t("body")}</p>
-        <p>{instrument.itemTextSource.summary}</p>
+        <p>{t("body", { why })}</p>
+        <p>{why === "permission" ? instrument.licence.note : instrument.itemTextSource.summary}</p>
       </Notice>
       <LinkButton href="/assess" className="mt-6">
         {t("action")}

@@ -11,7 +11,7 @@ import { Disclosure } from "@/components/ui/disclosure";
 import { Notice } from "@/components/ui/notice";
 import { LoadingBlock } from "@/components/ui/page";
 import { getConstruct } from "@/content";
-import { useLocalDate } from "@/i18n/use-local-date";
+import { useDayNames, useLocalDate } from "@/i18n/use-local-date";
 import { useScoreNumber } from "@/i18n/use-score-number";
 import type { ChangeReading } from "@/lib/instruments/change";
 import type { Citations, InstrumentSummary } from "@/lib/instruments/registry";
@@ -74,7 +74,7 @@ export function HistoryView({
 
 function GroupSection({ group }: { group: HistoryGroup }) {
   const t = useTranslations("Results");
-  const localDate = useLocalDate();
+  const dayName = useDayNames(group.results.map((result) => result.completedAt));
   const heading = `history-${group.instrumentId}`;
   const name = group.instrument?.name ?? group.instrumentId;
   return (
@@ -89,7 +89,7 @@ function GroupSection({ group }: { group: HistoryGroup }) {
               href={`/results/${result.id}` as Route}
               className="link flex min-h-12 items-center font-medium"
             >
-              {t("history.open", { date: localDate(result.completedAt) })}
+              {t("history.open", { date: dayName(result.completedAt) })}
             </Link>
           </li>
         ))}
@@ -100,11 +100,15 @@ function GroupSection({ group }: { group: HistoryGroup }) {
           <BandKey showTypical={group.series.some((series) => series.typical)} />
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             {group.series.map((series) => (
-              <TrendCard key={series.subscaleId} series={series} />
+              <TrendCard key={series.subscaleId} series={series} dayName={dayName} />
             ))}
           </div>
           <Disclosure summary={t("history.table")} className="mt-3">
-            <TrendTable label={t("history.tableLabel", { name })} series={group.series} />
+            <TrendTable
+              label={t("history.tableLabel", { name })}
+              series={group.series}
+              dayName={dayName}
+            />
           </Disclosure>
         </>
       ) : null}
@@ -112,7 +116,9 @@ function GroupSection({ group }: { group: HistoryGroup }) {
   );
 }
 
-function TrendCard({ series }: { series: HistorySeries }) {
+type DayName = (iso: string) => string;
+
+function TrendCard({ series, dayName }: { series: HistorySeries; dayName: DayName }) {
   const t = useTranslations("Results.history");
   const localDate = useLocalDate();
   const number = useScoreNumber();
@@ -127,7 +133,8 @@ function TrendCard({ series }: { series: HistorySeries }) {
       </div>
       <Chart
         series={series}
-        formatDate={localDate}
+        dayName={dayName}
+        shortDate={(iso) => localDate(iso, "medium")}
         scoreText={(score) => t("tipScore", { score: number(score, series.digits) })}
         rangeText={(low, high) =>
           t("tipRange", { low: number(low, series.digits), high: number(high, series.digits) })
@@ -163,9 +170,16 @@ function ChangeText({
   );
 }
 
-function TrendTable({ label, series }: { label: string; series: HistorySeries[] }) {
+function TrendTable({
+  label,
+  series,
+  dayName,
+}: {
+  label: string;
+  series: HistorySeries[];
+  dayName: DayName;
+}) {
   const t = useTranslations("Results.history");
-  const localDate = useLocalDate();
   const number = useScoreNumber();
   const dates = [
     ...new Map(
@@ -197,7 +211,7 @@ function TrendTable({ label, series }: { label: string; series: HistorySeries[] 
           {dates.map(([resultId, completedAt]) => (
             <tr key={resultId} className="border-b border-line last:border-b-0">
               <th scope="row" className="py-2.5 pr-6 font-medium">
-                {localDate(completedAt)}
+                {dayName(completedAt)}
               </th>
               {series.map((entry) => {
                 const point = entry.points.find((p) => p.resultId === resultId);

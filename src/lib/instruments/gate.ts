@@ -6,6 +6,7 @@ export const BLOCK_REASONS = [
   "demo-only",
   "no-citation",
   "no-licence-note",
+  "no-permission",
 ] as const;
 export type BlockReason = (typeof BLOCK_REASONS)[number];
 
@@ -29,8 +30,13 @@ export function liveBlockReasons(instrument: InstrumentFile): BlockReason[] {
   else if (instrument.itemTextSource.status !== "verified") reasons.push("text-not-verified");
   if (!instrument.citation) reasons.push("no-citation");
   if (!instrument.licence.note.trim()) reasons.push("no-licence-note");
+  if (instrument.licence.status === "no-permission") reasons.push("no-permission");
   return reasons;
 }
+
+/** What to tell people about a closed questionnaire: is it the wording or the permission? */
+export const closedBecauseOf = (reasons: BlockReason[]): "permission" | "wording" =>
+  reasons.includes("no-permission") ? "permission" : "wording";
 
 export function isLiveReady(instrument: InstrumentFile): boolean {
   return liveBlockReasons(instrument).length === 0;

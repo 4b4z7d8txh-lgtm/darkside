@@ -91,12 +91,14 @@ export const instrumentSchema = z
     measures: z.string().min(1),
     citation: referenceId.nullable(),
     licence: z.strictObject({
+      /** "no-permission" closes the questionnaire, whatever the reason. The note says why. */
       status: z.enum([
         "public-domain",
         "open-licence",
         "free-with-conditions",
         "non-commercial",
         "unclear",
+        "no-permission",
         "demo",
       ]),
       note: z.string().min(1),

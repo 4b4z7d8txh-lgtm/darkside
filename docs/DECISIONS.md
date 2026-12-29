@@ -308,8 +308,9 @@ reasonable default whenever something was unclear.
 
 ### 48. A small phrase check, in the browser
 - **Considered:** no check; a language model; a server check.
-- **Chosen:** a list of patterns with tests for sentences it must and mustn't react to. The note
-  says why it appeared and can be hidden.
+- **Chosen:** a list of patterns for despair, self-harm, being hurt and hurting others, with tests for
+  sentences it must and mustn't react to. The note says why it appeared and can be hidden. When in
+  doubt, it appears.
 - **Why:** the brief asks for resources when text suggests distress or abuse. Private writing must
   not leave the browser, and people should understand what happened.
 
@@ -480,3 +481,37 @@ reasonable default whenever something was unclear.
   on the same computer.
 - **Why:** it tests the real path, limits included. A tool that fakes answers must not work on a
   round that somebody relies on.
+
+## Final check
+
+### 74. Which answers bring up the support note
+- **Considered:** high scores; only the harshest statements.
+- **Chosen:** single statements about wanting to hurt or torment others, shouting, insulting, or
+  putting people under pressure. "Payback needs to be quick and nasty" and "Some people deserve to
+  suffer" only count when someone strongly agrees.
+- **Why:** a note for a high score would say that the score itself is dangerous. A statement can be a
+  reason to offer help whatever the total is. The last two are common views, so they need a clearer
+  answer.
+
+### 75. One word closes a questionnaire
+- **Considered:** deleting its file; a setting in `.env`.
+- **Chosen:** `licence.status: "no-permission"` in the data file closes it through the same gate as
+  missing wording. The page says that permission isn't settled and shows the licence note.
+- **Why:** two licences are still open. This way an owner can launch without waiting for them.
+  Deleting the file would make old results unreadable.
+
+### 76. Saying that Safari clears data
+- **Considered:** saying nothing; accounts; an app on the Home Screen, which Safari's rule leaves out;
+  a saved copy on a server.
+- **Chosen:** a plain warning where people choose how long data is kept, next to their results and the
+  growth program, and on an open 360° round. It points to the download.
+- **Why:** Safari deletes what a site has saved after seven days of use without a visit to it. "Until I
+  delete it" would be a false promise. A Home Screen app would avoid that, but downloads may behave
+  differently there, and we had no iPhone to test it.
+
+### 77. Patched versions of two packages behind Prisma
+- **Considered:** living with the warnings; moving to Prisma 8.
+- **Chosen:** `overrides` in `package.json` set newer versions of `effect` and `mysql2`.
+- **Why:** `npm audit` reported four serious warnings, all because of these two. Only Prisma's command
+  line tool uses them, never the running app. With a clean audit the next warning stands out. Prisma 8
+  is a big step and better taken on its own. The overrides can go then.

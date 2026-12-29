@@ -117,14 +117,15 @@ page says so.
 
 ### A check on what people write
 
-The app looks for words about suicide and violence in the journal. That can feel like being
-watched, and it can miss things.
+The app looks for words about despair, suicide and violence in what people write. That can feel
+like being watched, and it can miss things.
 
 - The check runs in the browser. Its answer is never saved, sent or counted.
 - The note says why it appeared and can be hidden.
 - It never blocks, never scores and never alerts anyone.
+- When in doubt it reacts. A note too many costs a moment, a note too few can cost more.
 
-What is left: it's a short list of English phrases. It will miss a lot, so nobody should rely on it.
+What is left: it's a list of English phrases. It will miss a lot, so nobody should rely on it.
 
 ### Bias
 

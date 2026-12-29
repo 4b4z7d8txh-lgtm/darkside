@@ -13,6 +13,8 @@ export function BandKey({
   others?: string;
 }) {
   const t = useTranslations("Results.key");
+  // A lone dot on a line needs no key.
+  if (!showTypical && !showRange && !others) return null;
   return (
     <ul className="mb-5 flex flex-wrap gap-x-6 gap-y-2 text-muted">
       <li className="flex items-center gap-2">

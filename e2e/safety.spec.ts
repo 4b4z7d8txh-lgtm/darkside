@@ -74,7 +74,12 @@ test("worrying words bring up phone numbers without blocking anything", async ({
   await page.waitForTimeout(1500);
   await expect(note).toHaveCount(0);
 
+  await box.fill("I shouted again. I hate myself for it.");
+  await expect(note).toContainText("You don’t have to deal with that alone");
+  await expect(note.getByRole("link", { name: "116 123" })).toBeVisible();
+
   await box.fill("Some days I don’t want to be here any more.");
+  await expect(note).toContainText("If you’re thinking about ending your life");
   await expect(note).toBeVisible();
   await expect(note.getByRole("link", { name: "116 123" })).toHaveAttribute("href", "tel:116123");
   await expect(note).toContainText("nobody else sees it");

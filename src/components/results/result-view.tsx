@@ -155,15 +155,17 @@ export function ResultView({
           <LinkButton variant="secondary" href={`/assess/${instrument.id}` as Route}>
             {t("retake")}
           </LinkButton>
-          <ConfirmDialog
-            trigger={t("delete.action")}
-            triggerVariant="quiet"
-            title={t("delete.title")}
-            body={t("delete.body")}
-            confirm={t("delete.confirm")}
-            cancel={t("delete.cancel")}
-            onConfirm={remove}
-          />
+          <div className="-ml-3 basis-full">
+            <ConfirmDialog
+              trigger={t("delete.action")}
+              triggerVariant="quiet"
+              title={t("delete.title")}
+              body={t("delete.body")}
+              confirm={t("delete.confirm")}
+              cancel={t("delete.cancel")}
+              onConfirm={remove}
+            />
+          </div>
         </div>
       </section>
     </>

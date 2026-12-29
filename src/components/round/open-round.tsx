@@ -137,9 +137,10 @@ export function OpenRound({
           {t("room", { left: MAX_ANSWERS - round.answered })}
         </p>
       </div>
-      <p className="mt-3 mb-4 text-muted">
-        {t("until", { date: localDate(`${round.lastDay}T12:00:00Z`) })}
-      </p>
+      <div className="mt-3 mb-4 space-y-2 text-muted">
+        <p>{t("until", { date: localDate(`${round.lastDay}T12:00:00Z`) })}</p>
+        {tabOnly ? null : <p>{t("clears")}</p>}
+      </div>
       <Button variant="secondary" disabled={busy} onClick={() => void refresh()}>
         <RefreshCw aria-hidden="true" className={busy ? "motion-safe:animate-spin" : undefined} />
         {busy ? t("checking") : t("check")}

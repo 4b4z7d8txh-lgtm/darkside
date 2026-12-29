@@ -87,10 +87,14 @@ test("loading a file asks before it replaces anything", async ({ page }) => {
 });
 
 test("data can move to “until I close this tab”", async ({ page, context }) => {
+  const warning = page.getByText("after about a week without a visit");
   await agree(page, "/growth");
+  await expect(warning).toBeVisible();
   await page.goto("/privacy");
   await expect(page.getByRole("radio", { name: "Until I delete it" })).toBeChecked();
+  await expect(warning).toBeVisible();
   await page.getByRole("radio", { name: "Until I close this tab" }).check();
+  await expect(warning).toHaveCount(0);
   const { device, tab } = await traces(page);
   expect(Object.keys(device)).toEqual([]);
   expect(Object.keys(tab)).toEqual(["mirror:live"]);

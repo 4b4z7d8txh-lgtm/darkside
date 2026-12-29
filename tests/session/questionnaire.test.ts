@@ -64,13 +64,25 @@ describe("drafts", () => {
 
 describe("support topics", () => {
   const d16 = loadInstrument("d16");
-  const trigger = d16.supportTriggers[0];
+  const trigger = d16.supportTriggers.find((entry) => entry.itemId === "d-12");
 
   it("appear when someone strongly agrees with a statement about harming others", () => {
     if (!trigger) throw new Error("D16 should have a support trigger.");
     expect(supportTopicsFor(d16, { [trigger.itemId]: trigger.atLeast })).toEqual([trigger.topic]);
     expect(supportTopicsFor(d16, { [trigger.itemId]: trigger.atLeast - 1 })).toEqual([]);
     expect(supportTopicsFor(d16, { [trigger.itemId]: null })).toEqual([]);
+  });
+
+  it("appear for a wish to get back at others only when someone strongly agrees", () => {
+    for (const [id, itemId] of [
+      ["d16", "d-02"],
+      ["sd3", "sd3-21"],
+      ["sd4", "sd4-26"],
+    ] as const) {
+      const instrument = loadInstrument(id);
+      expect(supportTopicsFor(instrument, { [itemId]: 5 }), id).toEqual(["hurting-others"]);
+      expect(supportTopicsFor(instrument, { [itemId]: 4 }), id).toEqual([]);
+    }
   });
 
   it("never change a score", () => {

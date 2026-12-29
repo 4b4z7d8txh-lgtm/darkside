@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   assertLiveReady,
   canRun,
+  closedBecauseOf,
   InstrumentBlockedError,
   liveBlockReasons,
 } from "@/lib/instruments/gate";
@@ -33,6 +34,18 @@ describe("live gate", () => {
     sd3.citation = null;
     sd3.licence.note = "  ";
     expect(liveBlockReasons(sd3)).toEqual(["text-not-verified", "no-citation", "no-licence-note"]);
+  });
+
+  it("closes a questionnaire that may not be used, and says so before anything else", () => {
+    const sd3 = structuredClone(loadInstrument("sd3"));
+    sd3.licence.status = "no-permission";
+    expect(liveBlockReasons(sd3)).toEqual(["no-permission"]);
+    expect(canRun(sd3, "live")).toBe(false);
+    expect(() => scoreInstrument(sd3, answerAll(sd3, 3), "live")).toThrow(InstrumentBlockedError);
+
+    sd3.items[0]!.text = PLACEHOLDER;
+    expect(closedBecauseOf(liveBlockReasons(sd3))).toBe("permission");
+    expect(closedBecauseOf(liveBlockReasons(loadInstrument("d35")))).toBe("wording");
   });
 
   it("never lets a demo questionnaire run live, or a live one run in the demo", () => {

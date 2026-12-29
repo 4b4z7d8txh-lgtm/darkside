@@ -12,10 +12,12 @@ export function topicsInText(text: string): SupportTopic[] {
     .replaceAll(/\s+/g, " ")
     .trim();
   if (plain === "") return [];
-  return phraseRules
+  const topics = phraseRules
     .filter(({ ignore, find }) => {
       const rest = ignore.reduce((current, pattern) => current.replaceAll(pattern, " "), plain);
       return find.some((pattern) => pattern.test(rest));
     })
     .map((rule) => rule.topic);
+  // Both lead to the same numbers, and the clearer words matter more.
+  return topics.includes("self-harm") ? topics.filter((topic) => topic !== "distress") : topics;
 }

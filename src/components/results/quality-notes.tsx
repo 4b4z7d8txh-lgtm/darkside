@@ -15,13 +15,16 @@ export function QualityNotes({
   const t = useTranslations("Results.quality");
   const format = useFormatter();
   if (quality.flags.length === 0) return null;
+  const seconds = quality.secondsPerItem ?? 0;
+  const shown = format.number(seconds, { maximumFractionDigits: 1 });
   return (
     <Notice tone="plain" title={t("title")}>
       <ul className="list-disc space-y-1.5 pl-5">
         {quality.flags.map((flag) => (
           <li key={flag}>
             {t(flag, {
-              seconds: format.number(quality.secondsPerItem ?? 0, { maximumFractionDigits: 1 }),
+              pace: seconds < 1 ? "under" : shown === "1" ? "one" : "other",
+              seconds: shown,
               limit: minSecondsPerItem,
               missed: quality.attentionMissed,
               total: quality.attentionTotal,
