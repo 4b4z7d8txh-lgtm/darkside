@@ -39,7 +39,7 @@ export function SiteHeader() {
       href={href}
       aria-current={isCurrent(pathname, href) ? "page" : undefined}
       className={cn(
-        "flex min-h-11 items-center rounded-control px-3 font-medium transition-colors hover:bg-brand-soft aria-[current=page]:text-brand aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8",
+        "flex min-h-11 items-center rounded-control font-medium transition-colors hover:bg-brand-soft aria-[current=page]:text-brand aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8",
         className,
       )}
     >
@@ -61,7 +61,7 @@ export function SiteHeader() {
         <nav aria-label={t("mainLabel")} className="hidden md:block">
           <ul className="flex items-center gap-1">
             {NAV_ITEMS.map((item) => (
-              <li key={item.href}>{link(item.href, t(item.label), "")}</li>
+              <li key={item.href}>{link(item.href, t(item.label), "px-2 lg:px-3")}</li>
             ))}
           </ul>
         </nav>
@@ -99,7 +99,7 @@ export function SiteHeader() {
       >
         <ul className="space-y-1">
           {NAV_ITEMS.map((item) => (
-            <li key={item.href}>{link(item.href, t(item.label), "text-lg")}</li>
+            <li key={item.href}>{link(item.href, t(item.label), "px-3 text-lg")}</li>
           ))}
         </ul>
       </nav>

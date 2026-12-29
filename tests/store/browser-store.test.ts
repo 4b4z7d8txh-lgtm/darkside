@@ -44,6 +44,22 @@ describe("browser store", () => {
     expect(open("live").getSnapshot().state.settings.region).toBeNull();
   });
 
+  it("never lets the demo leave its tab, whatever happens in between", () => {
+    const store = open("demo");
+    store.update(withRegion("us"));
+    store.setPersistence("device");
+    store.clear();
+    store.update(withRegion("ie"));
+    open("demo").update(withRegion("nz"));
+    expect(device.length).toBe(0);
+    expect(tab.getItem(storeKey("demo"))).toContain('"nz"');
+    // Something left on the device by accident isn't picked up either.
+    tab.clear();
+    device.setItem(storeKey("demo"), JSON.stringify(withRegion("au")(emptyState())));
+    expect(open("demo").getSnapshot().state.settings.region).toBeNull();
+    expect(open("demo").getSnapshot().persistence).toBe("tab");
+  });
+
   it("moves everything when the person chooses to keep data for this tab only", () => {
     const store = open();
     store.update(withRegion("ie"));

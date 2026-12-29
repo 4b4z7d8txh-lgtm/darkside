@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import type { Mode } from "@/lib/instruments/schema";
 import { BrowserStore, storeKey, type StoreSnapshot } from "./browser-store";
+import type { StoreState } from "./schema";
 
 const MODE_KEY = "mirror:mode";
 
@@ -36,7 +37,7 @@ function readMode(): Mode {
   return currentMode;
 }
 
-export function setMode(mode: Mode): void {
+function setMode(mode: Mode): void {
   currentMode = mode;
   try {
     if (mode === "demo") window.sessionStorage.setItem(MODE_KEY, "demo");
@@ -83,8 +84,24 @@ export function getStore(mode: Mode): BrowserStore {
   return stores[mode];
 }
 
-/** Remove everything this app has saved in the browser, real and demo. */
-export function deleteEverything(): void {
-  for (const store of Object.values(stores)) store.clear();
+/** Switch this tab to the demo. Its data goes away when the tab closes. */
+export function startDemo(sample: StoreState): void {
+  stores.demo.clear();
+  stores.demo.update(() => sample);
+  setMode("demo");
+}
+
+/** Back to the real app. Nothing from the demo stays behind. */
+export function leaveDemo(): void {
+  stores.demo.clear();
   setMode("live");
+}
+
+/**
+ * Remove everything this app has saved in the browser. Inside the demo only the sample data
+ * goes, so trying the button can't cost anyone their own.
+ */
+export function deleteEverything(mode: Mode): void {
+  stores.demo.clear();
+  if (mode === "live") stores.live.clear();
 }

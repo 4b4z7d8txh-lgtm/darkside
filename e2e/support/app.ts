@@ -104,6 +104,34 @@ export async function startWithResults(
   }, state);
 }
 
+/** Make every page of the visit fail until `repair` is called, by breaking something it uses. */
+export async function breakPages(page: Page, what: "one page" | "everything") {
+  await page.addInitScript((everything) => {
+    const check = () => {
+      if (!document.documentElement.dataset.repaired) throw new Error("Broken for this test");
+    };
+    if (everything) {
+      // The frame around every page reads the address with this.
+      const original = URLSearchParams.prototype.toString;
+      URLSearchParams.prototype.toString = function () {
+        check();
+        return original.call(this);
+      };
+    } else {
+      // Only pages that show a date need this.
+      Intl.DateTimeFormat = new Proxy(Intl.DateTimeFormat, {
+        construct(target, args) {
+          check();
+          return Reflect.construct(target, args) as object;
+        },
+      });
+    }
+  }, what === "everything");
+  return {
+    repair: () => page.evaluate(() => (document.documentElement.dataset.repaired = "yes")),
+  };
+}
+
 export const uuid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 
 /** An internet address of its own, so the request limits of one test don't touch another. */

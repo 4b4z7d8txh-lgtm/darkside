@@ -1,0 +1,5 @@
+# These pages only make sense to the person they belong to.
+User-Agent: *
+Disallow: /api/
+Disallow: /rate
+Disallow: /results

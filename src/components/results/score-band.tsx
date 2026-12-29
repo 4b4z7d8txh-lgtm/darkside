@@ -1,3 +1,4 @@
+import { cn } from "@/lib/cn";
 import type { ScaleResult } from "@/lib/results/reading";
 
 /**
@@ -5,7 +6,16 @@ import type { ScaleResult } from "@/lib/results/reading";
  * in colour, and the score as a dot. Decorative for screen readers, because the text beside
  * it says the same.
  */
-export function ScoreBand({ scale, compact }: { scale: ScaleResult; compact?: boolean }) {
+export function ScoreBand({
+  scale,
+  compact,
+  reveal,
+}: {
+  scale: ScaleResult;
+  compact?: boolean;
+  /** Let the likely range open up around the score once, when the page appears. */
+  reveal?: boolean;
+}) {
   if (scale.raw === null) return null;
   const { min, max, raw, reading } = scale;
   const at = (value: number) => ((Math.min(max, Math.max(min, value)) - min) / (max - min)) * 100;
@@ -27,8 +37,14 @@ export function ScoreBand({ scale, compact }: { scale: ScaleResult; compact?: bo
               style={span(reading.mean - reading.sd, reading.mean + reading.sd)}
             />
             <div
-              className="absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-chart-you/45"
-              style={span(reading.low, reading.high)}
+              className={cn(
+                "absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-chart-you/45",
+                reveal && "motion-safe:animate-spread",
+              )}
+              style={{
+                ...span(reading.low, reading.high),
+                transformOrigin: `${((raw - reading.low) / (reading.high - reading.low)) * 100}% 50%`,
+              }}
             />
           </>
         ) : null}

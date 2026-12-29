@@ -411,3 +411,72 @@ reasonable default whenever something was unclear.
 - **Chosen:** counters in memory with hashed addresses, forgotten after an hour at most.
 - **Why:** it stops simple floods without writing addresses down or sending visitors to another
   company. It doesn't stop a large attack, which is a job for the host.
+
+## Demo, first impression and states
+
+### 64. The demo is a separate visit in one tab
+- **Considered:** a switch in the header; sample data next to a person's own; a second address.
+- **Chosen:** the demo has its own store that only lasts until the tab closes, even after someone
+  reloads the page or deletes the sample data. A bar at the top of every page says "Demo: made-up
+  data" and leads out. Deleting in the demo never touches a person's own data.
+- **Why:** nobody should mistake made-up scores for their own, or lose their own by trying things
+  out.
+
+### 65. Sample data counts back from today
+- **Considered:** fixed dates.
+- **Chosen:** results from the last three months, the latest one a few days old. Everything written
+  in them starts with "Demo:". The questionnaires are obviously fake: "Demo: I have raced a shopping
+  trolley and won."
+- **Why:** with fixed dates, the check-in and the history would look abandoned after a few weeks.
+
+### 66. The first page shows the real thing
+- **Considered:** drawings; photographs of people; quotes from users.
+- **Chosen:** parts of the app itself, drawn by the same code as the real pages. One is a result,
+  marked "Example result". Numbers such as "8 questionnaires" are counted from the data files.
+- **Why:** people see what they'll get. We have no users yet, so quotes would be made up. Photographs
+  would suggest what a person with these traits looks like.
+
+### 67. A loading bar instead of loading pages
+- **Considered:** a `loading.tsx` with grey boxes for the whole app.
+- **Chosen:** a thin bar at the top when the next page takes longer than 0.3 seconds. Parts that read
+  the browser's storage show a short text until they're ready.
+- **Why:** Next.js swaps a loading page for the real one with a script. The support page has to work
+  without scripts.
+
+### 68. Error pages carry phone numbers and send nothing
+- **Considered:** an error tracking service; a form to report the problem.
+- **Chosen:** "Try again" and a way home. When the whole app fails, the page also shows the emergency
+  number and helplines. It never mentions the person's data and sends nothing.
+- **Why:** someone may have been on the way to the support page. Error reports from a browser can
+  contain pages, addresses and text. The price is that nobody hears about such errors by itself.
+
+### 69. Words for people without JavaScript
+- **Considered:** leaving those pages empty; building the questionnaires on the server.
+- **Chosen:** pages that need scripts say so and link to support, methods and privacy, which work
+  without them.
+- **Why:** scoring on the server would mean sending answers there.
+
+### 70. Search engines stay out of personal pages
+- **Considered:** nothing; blocking the whole site.
+- **Chosen:** `robots.txt` leaves out results, the page for observers and the API.
+- **Why:** those pages mean nothing without someone's browser or key. The rest may be found.
+
+### 71. The list of sources is made by a script
+- **Considered:** writing `CITATIONS.md` by hand.
+- **Chosen:** `npm run docs:citations` builds it from the data files, and a test fails when the two
+  differ. Each source says how much of it we read.
+- **Why:** a hand-written list goes out of date with the first change. "Only seen in search results"
+  is a warning that readers need.
+
+### 72. A script compares wording with the paper
+- **Considered:** asking the owner to compare 271 statements by eye.
+- **Chosen:** `npm run verify:items` takes the text of a paper and lists every statement that isn't
+  in it word for word. It prints the scoring key next to the statements for a check by hand.
+- **Why:** wording is the most important thing to verify, and eyes skip small differences.
+
+### 73. Made-up observers use the front door
+- **Considered:** writing sample answers straight into the database.
+- **Chosen:** `npm run db:seed` sends answers over the same requests as a browser, and only to an app
+  on the same computer.
+- **Why:** it tests the real path, limits included. A tool that fakes answers must not work on a
+  round that somebody relies on.

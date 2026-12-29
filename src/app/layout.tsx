@@ -4,6 +4,9 @@ import { getLocale, getTranslations } from "next-intl/server";
 import localFont from "next/font/local";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
+import { DemoBanner } from "@/components/demo/demo-banner";
+import { NoScript } from "@/components/layout/no-script";
+import { PageProgress } from "@/components/layout/page-progress";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { DataNotices } from "@/components/privacy/data-notices";
@@ -51,8 +54,11 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           >
             {t("skip")}
           </a>
+          <PageProgress />
           <SiteHeader />
+          <DemoBanner />
           <main id="main" tabIndex={-1} className="flex-1 py-8 sm:py-12">
+            <NoScript />
             <DataNotices />
             {children}
           </main>

@@ -31,7 +31,7 @@ export function ConsentForm({ next }: { next: Route }) {
   const [submitted, setSubmitted] = useState(false);
 
   if (!mirror.ready) return <LoadingBlock label={common("loading")} />;
-  const { snapshot, store } = mirror;
+  const { mode, snapshot, store } = mirror;
 
   if (hasConsent(snapshot.state) && snapshot.state.consent) {
     return (
@@ -91,23 +91,25 @@ export function ConsentForm({ next }: { next: Route }) {
         </div>
       </fieldset>
 
-      <fieldset>
-        <legend className="mb-3 text-xl font-bold">{t("keepTitle")}</legend>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {(["device", "tab"] as const).map((option) => (
-            <Choice
-              key={option}
-              type="radio"
-              name="persistence"
-              value={option}
-              label={t(`keep.${option}.label`)}
-              hint={t(`keep.${option}.hint`)}
-              checked={persistence === option}
-              onChange={() => setPersistence(option)}
-            />
-          ))}
-        </div>
-      </fieldset>
+      {mode === "live" ? (
+        <fieldset>
+          <legend className="mb-3 text-xl font-bold">{t("keepTitle")}</legend>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {(["device", "tab"] as const).map((option) => (
+              <Choice
+                key={option}
+                type="radio"
+                name="persistence"
+                value={option}
+                label={t(`keep.${option}.label`)}
+                hint={t(`keep.${option}.hint`)}
+                checked={persistence === option}
+                onChange={() => setPersistence(option)}
+              />
+            ))}
+          </div>
+        </fieldset>
+      ) : null}
 
       <Button type="submit" className="w-full sm:w-auto">
         {t("submit")}

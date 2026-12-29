@@ -36,18 +36,21 @@ function parseDocument(text: string): StoreState | null {
 
 /**
  * All personal data for one mode, held in this browser. The document lives in exactly one
- * place: localStorage ("device") or sessionStorage ("tab").
+ * place: localStorage ("device") or sessionStorage ("tab"). The demo never leaves its tab.
  */
 export class BrowserStore {
   private snapshot: StoreSnapshot | null = null;
   private listeners = new Set<() => void>();
   private readonly key: string;
+  /** Where the document goes unless the person chooses otherwise. */
+  private readonly usual: Persistence;
 
   constructor(
     readonly mode: Mode,
     private readonly areas: () => Areas,
   ) {
     this.key = storeKey(mode);
+    this.usual = mode === "demo" ? "tab" : "device";
   }
 
   private area(persistence: Persistence): Storage | undefined {
@@ -59,7 +62,7 @@ export class BrowserStore {
   }
 
   private read(): StoreSnapshot {
-    for (const persistence of ["tab", "device"] as const) {
+    for (const persistence of new Set(["tab", this.usual] as const)) {
       const area = this.area(persistence);
       const text = readItem(area, this.key);
       if (text === null) continue;
@@ -76,9 +79,9 @@ export class BrowserStore {
     }
     return {
       state: emptyState(),
-      persistence: "device",
+      persistence: this.usual,
       saveFailed: false,
-      damaged: readItem(this.area("device"), damagedKey(this.mode)),
+      damaged: readItem(this.area(this.usual), damagedKey(this.mode)),
     };
   }
 
@@ -118,7 +121,7 @@ export class BrowserStore {
   /** Move everything to the other storage area and leave nothing behind. */
   setPersistence = (persistence: Persistence): void => {
     const current = this.getSnapshot();
-    if (current.persistence === persistence) return;
+    if (current.persistence === persistence || this.mode === "demo") return;
     const saved = this.write(current.state, persistence);
     if (saved) {
       try {
@@ -145,7 +148,12 @@ export class BrowserStore {
         // Storage is blocked, so nothing was saved there.
       }
     }
-    this.publish({ state: emptyState(), persistence: "device", saveFailed: false, damaged: null });
+    this.publish({
+      state: emptyState(),
+      persistence: this.usual,
+      saveFailed: false,
+      damaged: null,
+    });
   };
 
   dismissDamaged = (): void => {

@@ -83,11 +83,32 @@
   --color-chart-you: var(--chart-you);
   --color-chart-others: var(--chart-others);
   --color-chart-group: var(--chart-group);
+  --color-chart-grid: var(--chart-grid);
 
   --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 1rem;
   --radius-control: 0.625rem;
+
+  --animate-spread: spread 900ms cubic-bezier(0.2, 0, 0, 1) 500ms both;
+  --animate-approach: approach 10s cubic-bezier(0.1, 0.6, 0.2, 1) both;
+
+  /* A likely range opens up around its score. */
+  @keyframes spread {
+    from {
+      scale: 0 1;
+    }
+  }
+
+  /* Gets slower and never arrives, because nobody knows when the page will. */
+  @keyframes approach {
+    from {
+      scale: 0 1;
+    }
+    to {
+      scale: 0.95 1;
+    }
+  }
 }
 
 @layer base {

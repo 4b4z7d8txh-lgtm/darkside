@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { ownAddress, startWithResults, uuid } from "./support/app";
+import { breakPages, ownAddress, startWithResults, uuid } from "./support/app";
 import { startRichVisit } from "./support/rich-visit";
 
 const RULES = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
@@ -27,6 +27,7 @@ const PATHS = [
   "/privacy",
   "/support",
   "/professional-help",
+  "/demo",
   "/no-such-page",
 ];
 
@@ -134,6 +135,27 @@ test.describe("no accessibility problems", () => {
     await expect(page.getByRole("dialog")).toBeVisible();
     await audit(page);
   });
+
+  test("in the demo", async ({ page }) => {
+    await open(page, "/demo");
+    await page.getByRole("button", { name: "Start the demo" }).click();
+    await expect(page.getByRole("region", { name: "Demo", exact: true })).toBeVisible();
+    await audit(page);
+    for (const path of ["/results", "/growth/experiments", "/privacy"]) {
+      await open(page, path);
+      await audit(page);
+    }
+  });
+
+  for (const what of ["one page", "everything"] as const) {
+    test(`when ${what} fails`, async ({ page }) => {
+      await startRichVisit(page);
+      await breakPages(page, what);
+      await page.goto("/results");
+      await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
+      await audit(page);
+    });
+  }
 
   test("on the terms page with every error showing", async ({ page }) => {
     await open(page, "/start");

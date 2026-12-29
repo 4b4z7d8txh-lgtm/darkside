@@ -31,8 +31,69 @@
   },
   "Home": {
     "title": "Self-reflection on dark personality traits",
-    "intro": "Answer published questionnaires about manipulation, self-importance, impulsiveness and harshness. See where you sit, how sure that is, and what you could practise next.",
-    "start": "Start a questionnaire"
+    "intro": "Answer published questionnaires about manipulation, self-importance and harshness. See where you stand, how sure that is, and what you could practise next.",
+    "start": "Start a questionnaire",
+    "demo": "Try the demo",
+    "facts": "{count} questionnaires. The shortest has {items} statements and takes about {minutes} minutes. Free, without an account.",
+    "example": {
+      "label": "Example result",
+      "score": "{raw} on a scale from {min} to {max}. That’s higher than about {value} in 100 people, but it could be anywhere from {low} to {high}, because no questionnaire is exact."
+    },
+    "do": {
+      "title": "What you can do here",
+      "assess": {
+        "title": "Answer a questionnaire",
+        "body": "Choose from {count} questionnaires with {min} to {max} statements. You see how sure each score is, and how it compares with other people where such numbers were published.",
+        "action": "See the questionnaires"
+      },
+      "impact": {
+        "title": "Look at it from the other side",
+        "body": "Read how manipulation, entitlement, callousness and spite can feel to someone else, with questions to ask yourself.",
+        "action": "Read about the impact on others"
+      },
+      "growth": {
+        "title": "Practise one small thing",
+        "body": "{count} short exercises on listening, calming down, saying sorry and more. Each one names its research and says how much it can promise.",
+        "action": "Choose an exercise"
+      },
+      "round": {
+        "title": "Ask people who know you",
+        "body": "Three to five people rate how you treat others. You see their average next to your own answers, never who said what.",
+        "action": "Open the 360° mirror"
+      }
+    },
+    "wont": {
+      "title": "What Mirror won’t do",
+      "diagnose": {
+        "title": "Diagnose you",
+        "body": "A score is a position on a scale. It can’t tell you whether you have a personality disorder, and it doesn’t replace a professional."
+      },
+      "label": {
+        "title": "Put a label on you",
+        "body": "You won’t read “you are a narcissist” here, and there’s no overall number for how toxic someone is."
+      },
+      "send": {
+        "title": "Collect your data",
+        "body": "Your scores and notes stay in your browser. There’s no account and no tracker, and you can delete everything at any time."
+      },
+      "invent": {
+        "title": "Make up questions",
+        "body": "The statements come from published research. A questionnaire stays closed until its wording is confirmed."
+      }
+    },
+    "sources": {
+      "title": "Where the questionnaires come from",
+      "name": "Questionnaire",
+      "length": "Statements",
+      "statements": "{count} statements",
+      "published": "Published in",
+      "action": "Read about methods and sources"
+    },
+    "support": {
+      "title": "You don’t need a questionnaire to talk to someone",
+      "body": "If you’re struggling, or you’re worried about how someone treats you or how you treat them, there are people you can call today.",
+      "action": "See who you can talk to"
+    }
   },
   "Start": {
     "title": "Before you start",
@@ -173,8 +234,8 @@
       },
       "demo": {
         "title": "This is a demo questionnaire",
-        "body": "Its questions are made up, so it only works in demo mode. Demo results are kept apart from your own.",
-        "action": "Switch to demo mode"
+        "body": "Its statements are made up, so it only works in the demo. Demo results are kept apart from your own.",
+        "action": "Start the demo"
       }
     }
   },
@@ -275,6 +336,7 @@
       "open": "Result from {date}",
       "trendTitle": "How your scores have moved",
       "table": "Show these scores as a table",
+      "tableLabel": "{name}: scores by date",
       "colDate": "Date",
       "cell": "{score} ({low} to {high})",
       "tipScore": "Score: {score}",
@@ -592,6 +654,17 @@
       "title": "We can’t find that page",
       "body": "The address may be mistyped, or the page may have moved.",
       "action": "Go to the home page"
+    },
+    "failed": {
+      "title": "This page didn’t load properly",
+      "body": "Something went wrong on our side. Whatever you saved in this browser is still there.",
+      "retry": "Try again",
+      "home": "Go to the home page",
+      "code": "Error code: {code}"
+    },
+    "noScript": {
+      "title": "Your browser isn’t running JavaScript",
+      "body": "Questionnaires, results and exercises need it. You can still read the other pages, and the <link>numbers you can call</link> are there too."
     }
   },
   "SupportPrompt": {
@@ -761,7 +834,13 @@
       "tryAgain": "Try again",
       "deleteLocal": "Delete only this browser’s data",
       "replaceRound": "Your open 360° round stays.",
-      "deleteRound": "Your open 360° round and the answers in it will be deleted on our server too."
+      "deleteRound": "Your open 360° round and the answers in it will be deleted on our server too.",
+      "demo": {
+        "delete": "Delete the sample data",
+        "title": "Delete the sample data?",
+        "body": "The demo is then empty, as on a first visit. Your own data isn’t touched.",
+        "done": "The sample data is deleted."
+      }
     },
     "saved": {
       "title": "What is saved, and for how long",
@@ -1033,6 +1112,34 @@
       "working": "Deleting your answers…",
       "invalid": "That isn’t a whole code. It has 16 letters and digits.",
       "unknown": "We found no answers for this code. Check it for typing mistakes. If it’s right, the round is over and your answers are already deleted."
+    }
+  },
+  "Demo": {
+    "title": "Demo",
+    "description": "Try Mirror with made-up questions and sample data.",
+    "banner": {
+      "label": "Demo",
+      "text": "Demo: made-up data",
+      "leave": "Leave the demo"
+    },
+    "start": {
+      "title": "Try Mirror with made-up questions",
+      "nonsense": "The statements are nonsense on purpose, such as “I would trade my left sock for a tactical biscuit.” The results look real, but they mean nothing.",
+      "sample": "You get the data of someone who doesn’t exist: four months of results, a journal, weekly check-ins and answers from other people.",
+      "own": "Your own data stays as it is. The demo ends when you leave it or close this tab.",
+      "action": "Start the demo"
+    },
+    "running": {
+      "title": "The demo is running",
+      "intro": "Have a look around. Whatever you change here only changes the sample data.",
+      "result": "One result in detail",
+      "history": "Four months of results",
+      "impact": "Impact on others",
+      "round": "What four people said",
+      "growth": "Exercises, journal and check-ins",
+      "assess": "A questionnaire to try",
+      "again": "Start over with new sample data",
+      "restarted": "The sample data is new again."
     }
   }
 }

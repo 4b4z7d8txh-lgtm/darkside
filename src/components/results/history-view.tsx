@@ -76,10 +76,11 @@ function GroupSection({ group }: { group: HistoryGroup }) {
   const t = useTranslations("Results");
   const localDate = useLocalDate();
   const heading = `history-${group.instrumentId}`;
+  const name = group.instrument?.name ?? group.instrumentId;
   return (
     <section aria-labelledby={heading}>
       <h2 id={heading} className="text-2xl font-bold">
-        {group.instrument?.name ?? group.instrumentId}
+        {name}
       </h2>
       <ul className="mt-3 divide-y divide-line border-y border-line">
         {group.results.map((result) => (
@@ -103,7 +104,7 @@ function GroupSection({ group }: { group: HistoryGroup }) {
             ))}
           </div>
           <Disclosure summary={t("history.table")} className="mt-3">
-            <TrendTable series={group.series} />
+            <TrendTable label={t("history.tableLabel", { name })} series={group.series} />
           </Disclosure>
         </>
       ) : null}
@@ -162,7 +163,7 @@ function ChangeText({
   );
 }
 
-function TrendTable({ series }: { series: HistorySeries[] }) {
+function TrendTable({ label, series }: { label: string; series: HistorySeries[] }) {
   const t = useTranslations("Results.history");
   const localDate = useLocalDate();
   const number = useScoreNumber();
@@ -176,7 +177,7 @@ function TrendTable({ series }: { series: HistorySeries[] }) {
     <div
       className="overflow-x-auto"
       role="region"
-      aria-label={t("table")}
+      aria-label={label}
       tabIndex={0}
     >
       <table className="w-full min-w-max text-left">

@@ -46,14 +46,16 @@ data/
   instruments/*.json        item text, keying, scoring, norms, licence note (live)
   instruments/demo/*.json   obviously fake questionnaires (demo mode only)
   support/regions.json      helplines per region, each with source and check date
+  references.json           every publication cited, with links and how much of it we read
+  norm-sources/             published tables that averages were worked out from
 docs/                       this file, ethics, citations, decisions, research
 prisma/                     schema and migrations for SQLite, and in postgres/ for PostgreSQL
-scripts/                    clean-up of old rounds
+scripts/                    wording check, list of sources, made-up 360° answers, clean-up
 messages/en-GB.json         interface text
 src/
   app/                      routes
   components/               UI
-  content/en-GB/            long-form text: interpretations, growth modules, impact view
+  content/en-GB/            long text: interpretations, growth modules, impact view, sample data
   lib/instruments/          schema, registry, scoring, norms, quality, change
   lib/results/ lib/impact/  reading saved scores, history, patterns of behaviour
   lib/growth/               exercises, progress, suggestions, calendar file
@@ -162,6 +164,27 @@ mirror:demo   the same shape, never mixed with live data
 - A document that fails validation is set aside, not silently dropped, and the person is
   offered a download of it.
 
+### Demo mode
+
+`/demo` fills `mirror:demo` with sample data (`content/en-GB/demo.ts`), dated back from today, and
+switches the tab to it. From then on every page shows demo questionnaires and sample data, under a bar
+that leads out. The demo always stays in `sessionStorage`, whatever someone chose for their own data.
+The live gate applies in both directions: a demo questionnaire can't run in a real visit, and a real
+one can't run in the demo.
+
+### When something doesn't work
+
+| What | What people see |
+| --- | --- |
+| A page breaks | `app/error.tsx`: try again, or go to the home page. The header with "Get support" stays. |
+| Everything breaks | `app/global-error.tsx`: the same, plus emergency number and helplines, without the header. |
+| No page at that address | `app/not-found.tsx` |
+| No JavaScript | `components/layout/no-script.tsx` on pages that need it |
+| The next page is slow | `components/layout/page-progress.tsx`: a bar after 0.3 seconds |
+
+There is no `loading.tsx` for the whole app. Next.js swaps such a page for the real one with a script,
+and the support page has to work without.
+
 ## 6. 360° mirror
 
 ```
@@ -254,6 +277,9 @@ belongs to one of them, so run `npm run build` after switching.
 - **A questionnaire:** add a JSON file, run `npm test`. The schema test lists what is missing.
 - **An exercise:** add it to `lib/growth/modules.ts` and `content/en-GB/growth.ts`. The tests ask for
   a source and check the ids.
+- **Checked wording:** `npm run verify:items -- <id> paper.txt` compares a questionnaire with the
+  text of its paper.
+- **A source:** add it to `data/references.json` and run `npm run docs:citations`.
 - **A language:** add `messages/<locale>.json` and `src/content/<locale>/`. Item text must come
   from a published, validated translation. It must never be machine-translated.
 - **A region:** add an entry to `data/support/regions.json` with sources and a check date.

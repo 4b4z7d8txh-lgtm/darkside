@@ -17,6 +17,9 @@
     "e2e": "playwright test",
     "db:migrate": "prisma migrate deploy",
     "db:purge": "tsx scripts/purge.ts",
+    "db:seed": "tsx scripts/seed-round.ts",
+    "docs:citations": "tsx scripts/citations.ts",
+    "verify:items": "tsx scripts/verify-items.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

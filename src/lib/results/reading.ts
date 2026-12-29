@@ -29,8 +29,11 @@ export interface ScaleResult {
   reading: ScoreReading | null;
 }
 
-/** Join a saved result with the questionnaire it came from. */
-export function readResult(result: Result, instrument: InstrumentSummary): ScaleResult[] {
+/** Join saved scores with the questionnaire they came from. */
+export function readResult(
+  result: Pick<Result, "scores">,
+  instrument: InstrumentSummary,
+): ScaleResult[] {
   return instrument.subscales.flatMap((subscale) => {
     const score = result.scores.find((entry) => entry.subscaleId === subscale.id);
     if (!score) return [];

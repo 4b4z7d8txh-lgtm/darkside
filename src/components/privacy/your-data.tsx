@@ -21,7 +21,7 @@ import {
   type FileProblem,
   type SavedFile,
 } from "@/lib/store/transfer";
-import { deleteEverything, getStore, useMirror } from "@/lib/store/use-mirror";
+import { deleteEverything, useMirror } from "@/lib/store/use-mirror";
 
 type Message =
   | { kind: "downloaded"; name: string }
@@ -58,8 +58,9 @@ export function YourData() {
   if (!mirror.ready) return <LoadingBlock label={common("loading")} />;
   const { mode, snapshot, store } = mirror;
   const { state, persistence, damaged } = snapshot;
+  const demo = mode === "demo";
   const saved = countSaved(state).length > 0;
-  const rounds = openRound(getStore("live").getSnapshot().state) !== null;
+  const rounds = openRound(state) !== null;
   const anyTrace = saved || Boolean(state.consent || state.settings.region || damaged);
 
   const load = (file: SavedFile) => {
@@ -69,14 +70,14 @@ export function YourData() {
   };
 
   const removeHere = () => {
-    deleteEverything();
+    deleteEverything(mode);
     setMessage({ kind: "deleted" });
   };
 
   /** The server first. Without the key kept here, nobody could delete a round there. */
   const removeEverything = async () => {
     setWaiting(null);
-    const rounds = onServer(getStore("live").getSnapshot().state);
+    const rounds = onServer(store.getSnapshot().state);
     if (rounds.length > 0) {
       setMessage({ kind: "deleting" });
       const replies = await Promise.all(rounds.map((round) => eraseRound(round.ownerKey)));
@@ -140,12 +141,16 @@ export function YourData() {
             trigger={
               <>
                 <Trash2 aria-hidden="true" />
-                {t("delete")}
+                {demo ? t("demo.delete") : t("delete")}
               </>
             }
-            title={t("deleteTitle")}
-            body={rounds ? `${t("deleteBody")} ${t("deleteRound")}` : t("deleteBody")}
-            confirm={t("deleteConfirm")}
+            title={demo ? t("demo.title") : t("deleteTitle")}
+            body={
+              demo
+                ? t("demo.body")
+                : [t("deleteBody"), rounds ? t("deleteRound") : ""].join(" ").trim()
+            }
+            confirm={demo ? t("demo.delete") : t("deleteConfirm")}
             cancel={t("deleteCancel")}
             onConfirm={() => void removeEverything()}
           />
@@ -158,7 +163,7 @@ export function YourData() {
           {message?.kind === "downloaded" ? <p>{t("downloaded", { name: message.name })}</p> : null}
           {message?.kind === "loaded" ? <p>{t("loaded")}</p> : null}
           {message?.kind === "deleting" ? <p>{t("deleting")}</p> : null}
-          {message?.kind === "deleted" ? <p>{t("deleted")}</p> : null}
+          {message?.kind === "deleted" ? <p>{demo ? t("demo.done") : t("deleted")}</p> : null}
           {message?.kind === "server-left" ? (
             <>
               <p>{t("serverLeft", { date: localDate(`${message.lastDay}T12:00:00Z`) })}</p>
@@ -192,7 +197,7 @@ export function YourData() {
         </div>
       ) : null}
 
-      {state.consent ? (
+      {state.consent && !demo ? (
         <fieldset className="mt-8 border-t border-line pt-6">
           <legend className="float-left mb-3 w-full text-xl font-bold">{t("keep.title")}</legend>
           <div className="clear-both grid grid-cols-1 gap-3 sm:grid-cols-2">
