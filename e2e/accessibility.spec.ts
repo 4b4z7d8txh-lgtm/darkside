@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { uuid } from "./support/app";
+import { ownAddress, startWithResults, uuid } from "./support/app";
 import { startRichVisit } from "./support/rich-visit";
 
 const RULES = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
@@ -14,6 +14,8 @@ const PATHS = [
   `/results/${uuid(5)}`,
   `/results/${uuid(7)}`,
   "/impact",
+  "/360",
+  "/rate",
   "/growth",
   "/growth/repair",
   "/growth/repair/full-apology",
@@ -82,6 +84,38 @@ test.describe("no accessibility problems", () => {
     await page.getByRole("button", { name: "Start the questionnaire" }).click();
     await expect(page.getByRole("radio").first()).toBeVisible();
     await page.getByRole("button", { name: "Next" }).click();
+    await audit(page);
+  });
+
+  test("in an open round and on the page for observers", async ({ page, context }) => {
+    test.slow();
+    await context.setExtraHTTPHeaders(ownAddress());
+    await startWithResults(page, [
+      { id: uuid(1), instrumentId: "ipip-impact", day: "2026-06-02", scores: [4, 4, 3, 3, 4] },
+    ]);
+    await open(page, "/360");
+    await page.getByRole("button", { name: "Create the link" }).click();
+    await audit(page);
+    await page.getByRole("checkbox").check();
+    await page.getByRole("button", { name: "Create the link" }).click();
+    const message = await page.getByLabel("Message to send").inputValue();
+    await audit(page);
+
+    await page.goto(/\S+\/rate#\S+$/.exec(message)![0]);
+    await page.getByRole("button", { name: "Start answering" }).click();
+    await expect(page.getByText("Tick this box if that’s true.")).toBeVisible();
+    await audit(page);
+    await page.getByRole("checkbox").check();
+    await page.getByRole("button", { name: "Start answering" }).click();
+    await expect(page.getByRole("radio").first()).toBeVisible();
+    await audit(page);
+    for (let i = 0; i < 4; i++) {
+      for (const group of await page.getByRole("group").all()) {
+        await group.getByRole("radio").nth(i).check();
+      }
+      await page.getByRole("button", { name: i < 3 ? "Next" : "Send my answers" }).click();
+    }
+    await expect(page.getByRole("heading", { name: /^Thank you/ })).toBeVisible();
     await audit(page);
   });
 

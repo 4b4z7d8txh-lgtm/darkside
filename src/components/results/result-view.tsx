@@ -3,6 +3,7 @@
 import type { Route } from "next";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
+import { RoundLink } from "@/components/round/round-link";
 import { SupportPrompt } from "@/components/support/support-prompt";
 import { LinkButton } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
@@ -14,6 +15,7 @@ import type { Citations, InstrumentSummary } from "@/lib/instruments/registry";
 import { feedsImpact } from "@/lib/impact/patterns";
 import { buildOverview } from "@/lib/results/overview";
 import { readResult } from "@/lib/results/reading";
+import { OBSERVED } from "@/lib/round/rules";
 import { useMirror } from "@/lib/store/use-mirror";
 import { BandKey } from "./band-key";
 import { FindingList } from "./findings";
@@ -26,10 +28,13 @@ export function ResultView({
   resultId,
   instruments,
   citations,
+  rounds,
 }: {
   resultId: string;
   instruments: InstrumentSummary[];
   citations: Citations;
+  /** Whether people can start a 360° round on this site. */
+  rounds: boolean;
 }) {
   const t = useTranslations("Results");
   const common = useTranslations("Common");
@@ -129,6 +134,12 @@ export function ResultView({
       <div className="mt-10">
         <LimitsNotice />
       </div>
+
+      {instrument.id === OBSERVED[instrument.mode] && (rounds || instrument.mode === "demo") ? (
+        <div className="mt-10">
+          <RoundLink />
+        </div>
+      ) : null}
 
       <section aria-labelledby="next" className="mt-10">
         <h2 id="next" className="mb-4 text-2xl font-bold">

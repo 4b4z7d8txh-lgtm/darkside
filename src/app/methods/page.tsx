@@ -141,6 +141,12 @@ async function InstrumentDetails({ instrument }: { instrument: InstrumentSummary
             {instrument.itemTextSource.summary}
             <Sources ids={instrument.itemTextSource.sources} />
           </Row>
+          {instrument.observer ? (
+            <Row label={t("observer")}>
+              {instrument.observer.note}
+              <Sources ids={[instrument.observer.method]} />
+            </Row>
+          ) : null}
           {instrument.retest.length > 0 ? (
             <Row label={t("retest")}>
               {instrument.retest.map((retest) => (

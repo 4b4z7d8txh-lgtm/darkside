@@ -24,6 +24,8 @@ const itemSchema = z.strictObject({
   id,
   number: z.number().int().positive(),
   text: z.string().min(1),
+  /** The same statement for someone who answers about another person. */
+  observerText: z.string().min(1).optional(),
   reverse: z.boolean(),
   /** Content some people would rather know about before they start. */
   topics: z.array(z.enum(["sex", "law", "violence"])).optional(),
@@ -108,6 +110,16 @@ export const instrumentSchema = z
     }),
     instructions: z.string().min(1),
     instructionsSource: z.union([z.literal("own-wording"), referenceId]),
+    /** Set when other people can answer it too, in the 360° mirror. */
+    observer: z
+      .strictObject({
+        name: z.string().min(1),
+        instructions: z.string().min(1),
+        /** The study that supports turning the statements around like this. */
+        method: referenceId,
+        note: z.string().min(1),
+      })
+      .optional(),
     responseScale: z
       .strictObject({
         min: z.number().int(),
@@ -160,6 +172,10 @@ export const instrumentSchema = z
     if (known.size !== itemIds.length) fail("Item ids must be unique.");
     if (new Set(instrument.items.map((item) => item.number)).size !== itemIds.length) {
       fail("Item numbers must be unique.");
+    }
+
+    if (instrument.items.some((item) => Boolean(item.observerText) !== Boolean(instrument.observer))) {
+      fail("Every statement needs a version for observers, or none of them.");
     }
 
     const scored = instrument.subscales.flatMap((subscale) => subscale.itemIds);

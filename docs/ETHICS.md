@@ -57,7 +57,8 @@ Someone could fill in a questionnaire "as" their partner, or make a partner, emp
 take one.
 
 - The terms say that Mirror is about oneself, and people confirm that before they start.
-- Statements are in the first person, and there is no page for comparing two people.
+- Statements are in the first person, and there is no page for comparing two people. The 360° mirror
+  is the one exception, and only the person it's about can start it. Observers never see a result.
 - There is no way to publish a result or send it from the app.
 - The terms name decisions Mirror must not be used for: jobs, relationships, custody, treatment.
 
@@ -67,15 +68,26 @@ What is left: this is a request, and nobody can enforce it.
 
 An invitation to rate someone can be a trap when that person has power over you.
 
-- The page for observers starts with "you don't have to do this" and says what the other person
-  will and won't find out.
-- The owner sees averages only, once, and only when at least three people have answered. No names,
-  no dates, no free text.
-- Observers can take their answers back with a code until the round closes.
-- The page has a quick way out and links to support.
+- Before anything else, the page for observers says: "If this person scares or hurts you, you don't
+  owe them an answer." It links to support and has a quick way out.
+- It says that answering is up to them, what is stored, and what the other person gets to see.
+- The owner sees averages only, once, and only when at least three people have answered. There are
+  no names, no dates and no free text.
+- Observers can take their answers back with a code until the round closes. Nothing is saved in
+  their browser.
+- The owner promises to ask only adults who can freely say no, and not to try to find out who said
+  what. After the result the page says: "Thank everyone, and leave it at that."
 
-What is left: with three observers, an extreme average says something about all of them. If people
-know each other well, they may guess. The page for observers says so.
+What is left:
+
+- With three observers, an extreme average says something about all of them. If people know each
+  other well, they may guess.
+- An owner can fill in the form themselves, pretending to be two observers, and work out what the
+  third person said. We can't detect this without collecting data about observers.
+- An owner can ask someone to answer while they watch.
+
+The page for observers doesn't hide this: "With so few people they may still guess, and someone
+determined could work it out. Only say what you could live with them knowing."
 
 ### Learning to manipulate better
 
@@ -142,7 +154,7 @@ What is left: we have no better data.
 - Rankings, badges for scores, or results made for sharing
 - Text about a person written by a language model
 - Selling or sharing data, or trackers
-- Tests of other people
+- Tests of other people, unless the person asks for it themselves
 - Invented test statements, averages or research
 
 ## Before real people use it

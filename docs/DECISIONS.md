@@ -340,3 +340,74 @@ reasonable default whenever something was unclear.
   wider text spacing, and a full questionnaire with the keyboard only.
 - **Why:** these checks catch regressions, but only people can say whether the app is pleasant to
   use with a screen reader. That is in ETHICS.md as a step before launch.
+
+## 360° mirror
+
+### 53. Observers answer the same statements
+- **Considered:** a separate questionnaire for observers; statements of our own.
+- **Chosen:** the 20 IPIP statements about how someone treats people, with "I" changed to "This
+  person" by one fixed rule. Same scales, same keys, same scoring.
+- **Why:** a gap only means something when both sides answer the same question. Simms et al. (2010)
+  describe this as the usual way to build an observer form. Nobody has tested this exact form, so
+  the page says so and shows no comparison group for others' ratings.
+
+### 54. No 360° version of the dark trait questionnaires
+- **Considered:** letting observers fill in the SD3, SD4 or a D scale.
+- **Chosen:** only behaviour that other people can see.
+- **Why:** many dark trait statements are about thoughts and motives. Asking friends to rate
+  someone's "dark side" would also invite the labels this app wants to avoid.
+
+### 55. The key sits behind the "#" in the link
+- **Considered:** `/rate/<key>`; a key in the query.
+- **Chosen:** `/rate#<key>`, and keys in a header for every request.
+- **Why:** browsers never send that part of an address. The key stays out of access logs, link
+  previews and the history of any proxy.
+
+### 56. Five totals for each observer, and nothing else
+- **Considered:** single answers; a date for each answer; a text box for comments.
+- **Chosen:** the observer's browser adds up the answers and sends five totals.
+- **Why:** single answers and dates make people easier to recognise, and so does the way someone
+  writes. Comments can also hurt, with nobody there to help.
+
+### 57. Averages once, from three people, then the answers are gone
+- **Considered:** showing averages as soon as three people have answered and updating them; keeping
+  answers so that a later version can recalculate.
+- **Chosen:** the owner closes the round, sees one average for each habit, and the answers are
+  deleted in the same step. A habit with fewer than three ratings has no average.
+- **Why:** two averages with one answer in between give away that answer.
+
+### 58. A gap counts when it's larger than the margin of error
+- **Considered:** showing every difference; a fixed limit such as half a point; a statistical test.
+- **Chosen:** a gap is named when the others' average lies outside the 95% range of the own score.
+- **Why:** small differences are noise. The observer form has no published margin of error, so the
+  page says that only one side of the comparison has one.
+
+### 59. An honest warning instead of a promise of anonymity
+- **Considered:** calling the answers anonymous, as many tools of this kind do.
+- **Chosen:** the page says that people may guess, and that someone determined could work it out.
+- **Why:** with three to five people it's true, and someone may decide what to say on that basis.
+
+### 60. A code to take answers back
+- **Considered:** no way back; a cookie that remembers the observer.
+- **Chosen:** a code of 16 letters and digits. It works until the round is closed.
+- **Why:** it needs no data about the person and leaves nothing on their device, which someone else
+  might look at. Without a mark on the device, one person can answer twice. We accept that.
+
+### 61. A promise by the owner
+- **Considered:** a list of rules; no question at all.
+- **Chosen:** one box to tick: only adults who can freely say no, and no attempts to find out who
+  said what.
+- **Why:** nobody can check it, but a promise made on purpose is remembered better than small print.
+
+### 62. No database, no 360° mirror, everything else works
+- **Considered:** requiring a database for the whole app.
+- **Chosen:** without `DATABASE_URL` the links disappear, and the page says that this copy of Mirror
+  doesn't offer it. SQLite for development, PostgreSQL for production, with one schema file each.
+- **Why:** nothing else needs a server that remembers things. Someone can run Mirror without ever
+  holding other people's data.
+
+### 63. Request limits in memory
+- **Considered:** a table with addresses; a service such as a captcha; none.
+- **Chosen:** counters in memory with hashed addresses, forgotten after an hour at most.
+- **Why:** it stops simple floods without writing addresses down or sending visitors to another
+  company. It doesn't stop a large attack, which is a job for the host.

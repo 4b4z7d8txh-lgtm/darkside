@@ -874,5 +874,47 @@
     "doi": "10.1159/000511921",
     "licence": "CC BY-NC 4.0",
     "read": "full-text"
+  },
+  "simms-2010": {
+    "authors": "Simms, L. J., Zelazny, K., Yam, W. H., & Gros, D. F.",
+    "year": 2010,
+    "title": "Self-informant agreement for personality and evaluative person descriptors: Comparing methods for creating informant measures",
+    "container": "European Journal of Personality, 24(3), 207–221",
+    "doi": "10.1002/per.763",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3084005/",
+    "read": "full-text"
+  },
+  "kim-2019": {
+    "authors": "Kim, H., Di Domenico, S. I., & Connelly, B. S.",
+    "year": 2019,
+    "title": "Self–other agreement in personality reports: A meta-analytic comparison of self- and informant-report means",
+    "container": "Psychological Science, 30(1), 129–138",
+    "doi": "10.1177/0956797618810000",
+    "read": "search-summary"
+  },
+  "connelly-ones-2010": {
+    "authors": "Connelly, B. S., & Ones, D. S.",
+    "year": 2010,
+    "title": "An other perspective on personality: Meta-analytic integration of observers’ accuracy and predictive validity",
+    "container": "Psychological Bulletin, 136(6), 1092–1122",
+    "doi": "10.1037/a0021212",
+    "read": "search-summary"
+  },
+  "smither-2005": {
+    "authors": "Smither, J. W., London, M., & Reilly, R. R.",
+    "year": 2005,
+    "title": "Does performance improve following multisource feedback? A theoretical model, meta-analysis, and review of empirical findings",
+    "container": "Personnel Psychology, 58, 33–66",
+    "url": "https://researchconnect.stonybrook.edu/en/publications/does-performance-improve-following-multisource-feedback-a-theoret/",
+    "read": "search-summary"
+  },
+  "rico-bordera-2025": {
+    "authors": "Rico-Bordera, P., Pineda, D., Galán, M., & Piqueras, J. A.",
+    "year": 2025,
+    "title": "Assessing the dark personality traits with observer reports: A meta-analysis of inter-rater agreement on the Dark Triad and Dark Tetrad traits",
+    "container": "Personality and Mental Health, 19(1)",
+    "doi": "10.1002/pmh.1639",
+    "read": "search-summary",
+    "scope": "research-notes"
   }
 }

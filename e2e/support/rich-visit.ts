@@ -73,6 +73,34 @@ export async function startRichVisit(page: Page) {
         })),
         unsaved: { "full-apology": { sorry: "I’m sorry I laughed at you." } },
       },
+      rounds: [
+        {
+          id: uuid(60),
+          instrumentId: "ipip-impact",
+          createdAt: at("2026-08-02"),
+          lastDay: "2026-09-01",
+          linkKey: "a".repeat(43),
+          ownerKey: null,
+          answered: 3,
+          closed: {
+            at: at("2026-08-20"),
+            averages: { morality: 3.3, altruism: 3, cooperation: 2.8, modesty: null, sympathy: 2 },
+          },
+        },
+        {
+          id: uuid(61),
+          instrumentId: "ipip-impact",
+          createdAt: at("2026-10-17"),
+          lastDay: "2026-11-16",
+          linkKey: "b".repeat(43),
+          ownerKey: null,
+          answered: 4,
+          closed: {
+            at: at("2026-11-02"),
+            averages: { morality: 3.2, altruism: 3.9, cooperation: 2.1, modesty: 3.6, sympathy: 2.4 },
+          },
+        },
+      ],
     },
   );
 }

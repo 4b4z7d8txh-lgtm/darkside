@@ -9,6 +9,8 @@ const envSchema = z.object({
   /** Who runs this copy of the app. Shown on the privacy page. */
   OPERATOR_NAME: optional(z.string().trim().min(1)),
   OPERATOR_EMAIL: optional(z.email()),
+  /** Only the 360° mirror needs a database. Without one, the rest of the app works as usual. */
+  DATABASE_URL: optional(z.string().regex(/^(file:|postgres(ql)?:\/\/)/)),
 });
 
 let cache: z.infer<typeof envSchema> | null = null;

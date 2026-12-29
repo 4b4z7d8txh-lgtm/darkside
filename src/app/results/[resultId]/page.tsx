@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { ResultView } from "@/components/results/result-view";
 import { Container } from "@/components/ui/page";
 import { getCitations, getSummaries } from "@/lib/instruments/registry";
+import { roundsAvailable } from "@/lib/round/form";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Results");
@@ -17,6 +18,7 @@ export default async function ResultPage({ params }: PageProps<"/results/[result
         resultId={resultId}
         instruments={[...getSummaries("live"), ...getSummaries("demo")]}
         citations={getCitations()}
+        rounds={roundsAvailable()}
       />
     </Container>
   );

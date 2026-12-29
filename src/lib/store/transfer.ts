@@ -57,10 +57,18 @@ export function readFile(
   return file.success ? { ok: true, file: file.data } : no("damaged");
 }
 
-/** Put a file in place of what's saved. An agreement given in this browser stays valid. */
+/**
+ * Put a file in place of what's saved. An agreement given in this browser stays valid, and a
+ * round that's still open stays too: its key exists nowhere else.
+ */
 export const loadFile =
   (file: SavedFile) =>
-  (state: StoreState): StoreState => ({
-    ...file.data,
-    consent: state.consent ?? file.data.consent,
-  });
+  (state: StoreState): StoreState => {
+    const loaded = new Set(file.data.rounds.map((round) => round.id));
+    const open = state.rounds.filter((round) => !round.closed && !loaded.has(round.id));
+    return {
+      ...file.data,
+      consent: state.consent ?? file.data.consent,
+      rounds: [...file.data.rounds, ...open],
+    };
+  };

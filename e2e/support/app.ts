@@ -59,7 +59,7 @@ interface SavedResult {
 export async function startWithResults(
   page: Page,
   saved: SavedResult[],
-  extra: Partial<Pick<StoreState, "growth" | "drafts">> = {},
+  extra: Partial<Pick<StoreState, "growth" | "drafts" | "rounds">> = {},
 ) {
   const results = saved.map(({ id, instrumentId, day, scores, version }) => {
     const file = JSON.parse(
@@ -105,3 +105,8 @@ export async function startWithResults(
 }
 
 export const uuid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+
+/** An internet address of its own, so the request limits of one test don't touch another. */
+export const ownAddress = () => ({
+  "x-forwarded-for": Array.from({ length: 4 }, () => Math.floor(Math.random() * 256)).join("."),
+});

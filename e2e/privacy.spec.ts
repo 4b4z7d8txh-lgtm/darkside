@@ -36,7 +36,7 @@ test("everything can be downloaded, deleted and loaded again", async ({ page }) 
   expect(await readStore(page)).toBe(before);
   await page.getByRole("button", { name: "Delete everything" }).click();
   await dialog.getByRole("button", { name: "Delete everything" }).click();
-  await expect(page.getByText("Everything is deleted from this browser.")).toBeVisible();
+  await expect(page.getByText("Everything is deleted.")).toBeVisible();
   await expect(page.getByText("Nothing you’ve answered or written is saved here.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Delete everything" })).toHaveCount(0);
   expect(await traces(page)).toEqual({ device: {}, tab: {} });

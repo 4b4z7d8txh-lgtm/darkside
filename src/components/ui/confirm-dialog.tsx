@@ -15,6 +15,7 @@ export function ConfirmDialog({
   title,
   body,
   confirm,
+  confirmVariant = "danger",
   cancel,
   onConfirm,
 }: {
@@ -26,6 +27,7 @@ export function ConfirmDialog({
   title: string;
   body: ReactNode;
   confirm: string;
+  confirmVariant?: ButtonVariant;
   cancel: string;
   onConfirm: () => void;
 }) {
@@ -58,7 +60,7 @@ export function ConfirmDialog({
             {cancel}
           </Button>
           <Button
-            variant="danger"
+            variant={confirmVariant}
             onClick={() => {
               dialog.current?.close();
               onConfirm();

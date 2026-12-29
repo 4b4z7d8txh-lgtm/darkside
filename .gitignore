@@ -22,7 +22,6 @@ next-env.d.ts
 
 # generated
 src/generated/
-prisma/postgres/schema.prisma
 
 # tests
 coverage/

@@ -10,6 +10,8 @@ import { Choice } from "@/components/ui/field";
 import { LoadingBlock } from "@/components/ui/page";
 import { useLocalDate } from "@/i18n/use-local-date";
 import { downloadText } from "@/lib/download";
+import { eraseRound } from "@/lib/round/api";
+import { onServer, openRound } from "@/lib/round/state";
 import { countSaved, type StoreState } from "@/lib/store/schema";
 import {
   loadFile,
@@ -19,12 +21,15 @@ import {
   type FileProblem,
   type SavedFile,
 } from "@/lib/store/transfer";
-import { deleteEverything, useMirror } from "@/lib/store/use-mirror";
+import { deleteEverything, getStore, useMirror } from "@/lib/store/use-mirror";
 
 type Message =
   | { kind: "downloaded"; name: string }
   | { kind: "loaded" }
+  | { kind: "deleting" }
   | { kind: "deleted" }
+  /** A 360° round is still on the server, and the only key to it is here. */
+  | { kind: "server-left"; lastDay: string }
   | { kind: "problem"; problem: FileProblem };
 
 function useSavedList() {
@@ -54,12 +59,33 @@ export function YourData() {
   const { mode, snapshot, store } = mirror;
   const { state, persistence, damaged } = snapshot;
   const saved = countSaved(state).length > 0;
+  const rounds = openRound(getStore("live").getSnapshot().state) !== null;
   const anyTrace = saved || Boolean(state.consent || state.settings.region || damaged);
 
   const load = (file: SavedFile) => {
     store.update(loadFile(file));
     setWaiting(null);
     setMessage({ kind: "loaded" });
+  };
+
+  const removeHere = () => {
+    deleteEverything();
+    setMessage({ kind: "deleted" });
+  };
+
+  /** The server first. Without the key kept here, nobody could delete a round there. */
+  const removeEverything = async () => {
+    setWaiting(null);
+    const rounds = onServer(getStore("live").getSnapshot().state);
+    if (rounds.length > 0) {
+      setMessage({ kind: "deleting" });
+      const replies = await Promise.all(rounds.map((round) => eraseRound(round.ownerKey)));
+      if (replies.some((reply) => !reply.ok)) {
+        const lastDay = rounds.map((round) => round.lastDay).sort().at(-1)!;
+        return setMessage({ kind: "server-left", lastDay });
+      }
+    }
+    removeHere();
   };
 
   const choose = async (file: File | undefined) => {
@@ -118,14 +144,10 @@ export function YourData() {
               </>
             }
             title={t("deleteTitle")}
-            body={t("deleteBody")}
+            body={rounds ? `${t("deleteBody")} ${t("deleteRound")}` : t("deleteBody")}
             confirm={t("deleteConfirm")}
             cancel={t("deleteCancel")}
-            onConfirm={() => {
-              deleteEverything();
-              setWaiting(null);
-              setMessage({ kind: "deleted" });
-            }}
+            onConfirm={() => void removeEverything()}
           />
         ) : null}
       </div>
@@ -135,14 +157,27 @@ export function YourData() {
           {message?.kind === "problem" ? <p>{t(`problem.${message.problem}`)}</p> : null}
           {message?.kind === "downloaded" ? <p>{t("downloaded", { name: message.name })}</p> : null}
           {message?.kind === "loaded" ? <p>{t("loaded")}</p> : null}
+          {message?.kind === "deleting" ? <p>{t("deleting")}</p> : null}
           {message?.kind === "deleted" ? <p>{t("deleted")}</p> : null}
+          {message?.kind === "server-left" ? (
+            <>
+              <p>{t("serverLeft", { date: localDate(`${message.lastDay}T12:00:00Z`) })}</p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Button onClick={() => void removeEverything()}>{t("tryAgain")}</Button>
+                <Button variant="danger" onClick={removeHere}>
+                  {t("deleteLocal")}
+                </Button>
+              </div>
+            </>
+          ) : null}
           {waiting ? (
             <>
               <p>
                 {t("replace", {
                   date: localDate(waiting.exportedAt),
                   items: countSaved(waiting.data).length ? list(waiting.data) : t("count.none"),
-                })}
+                })}{" "}
+                {openRound(state) ? t("replaceRound") : null}
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
                 <Button variant="danger" onClick={() => load(waiting)}>

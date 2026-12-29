@@ -122,6 +122,25 @@ export const emptyGrowth = (): GrowthState => ({
   unsaved: {},
 });
 
+/** A round of the 360° mirror. The keys open it on the server. */
+export const roundSchema = z.object({
+  id: z.uuid(),
+  instrumentId: slug,
+  createdAt: timestamp,
+  /** The last day on which people can answer. */
+  lastDay: z.iso.date(),
+  /** The key in the link for observers. */
+  linkKey: z.string(),
+  /** null once nothing about this round is left on the server. */
+  ownerKey: z.string().nullable(),
+  /** How many people had answered when we last asked. */
+  answered: z.number().int().nonnegative(),
+  closed: z
+    .object({ at: timestamp, averages: z.record(slug, z.number().nullable()) })
+    .nullable(),
+});
+export type Round = z.infer<typeof roundSchema>;
+
 /** Parts added after the first version get a default, so older documents still open. */
 export const storeSchema = z.object({
   schemaVersion: z.literal(1),
@@ -130,6 +149,7 @@ export const storeSchema = z.object({
   drafts: z.record(slug, draftSchema),
   results: z.array(resultSchema),
   growth: growthSchema.default(emptyGrowth),
+  rounds: z.array(roundSchema).default(() => []),
 });
 export type StoreState = z.infer<typeof storeSchema>;
 
@@ -141,6 +161,7 @@ export function emptyState(): StoreState {
     drafts: {},
     results: [],
     growth: emptyGrowth(),
+    rounds: [],
   };
 }
 
@@ -149,10 +170,17 @@ export function hasConsent(state: StoreState): boolean {
 }
 
 export type SavedKind =
-  "results" | "drafts" | "done" | "entries" | "experiments" | "checkIns" | "unsaved";
+  | "results"
+  | "drafts"
+  | "done"
+  | "entries"
+  | "experiments"
+  | "checkIns"
+  | "unsaved"
+  | "rounds";
 
 /** What a person would miss if it were deleted. Kinds with nothing in them are left out. */
-export function countSaved({ results, drafts, growth }: StoreState): [SavedKind, number][] {
+export function countSaved({ results, drafts, growth, rounds }: StoreState): [SavedKind, number][] {
   const counts: [SavedKind, number][] = [
     ["results", results.length],
     ["drafts", Object.keys(drafts).length],
@@ -161,6 +189,7 @@ export function countSaved({ results, drafts, growth }: StoreState): [SavedKind,
     ["experiments", growth.experiments.length],
     ["checkIns", growth.checkIns.length],
     ["unsaved", Object.keys(growth.unsaved).length],
+    ["rounds", rounds.length],
   ];
   return counts.filter(([, count]) => count > 0);
 }

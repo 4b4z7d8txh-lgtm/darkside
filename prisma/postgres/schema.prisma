@@ -1,0 +1,44 @@
+// The only data Mirror keeps on a server: open rounds of the 360° mirror and the answers in them.
+// There are no names, addresses or times here on purpose.
+//
+// Change this file and prisma/schema.prisma together. A test compares them.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Round {
+  id        String   @id
+  /// SHA-256 of the key that only the owner's browser has.
+  ownerHash String   @unique
+  /// SHA-256 of the key in the link for observers.
+  linkHash  String   @unique
+  /// The questionnaire and its version, such as "ipip-impact@1.0.0".
+  form      String
+  /// Midnight (UTC) at the start of the day the round is deleted.
+  expiresAt DateTime
+  open      Boolean  @default(true)
+  answered  Int      @default(0)
+  /// Averages for each scale. Written when the round is closed, when the answers are deleted.
+  averages  Json?
+  answers   Answer[]
+
+  @@index([expiresAt])
+}
+
+model Answer {
+  id           String @id
+  roundId      String
+  /// SHA-256 of the code an observer can use to take the answer back.
+  withdrawHash String @unique
+  /// One total for each scale, or null where the observer couldn't judge.
+  totals       Json
+  round        Round  @relation(fields: [roundId], references: [id], onDelete: Cascade)
+
+  @@index([roundId])
+}

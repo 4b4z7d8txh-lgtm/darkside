@@ -7,6 +7,7 @@ import Link from "next/link";
 import { BandKey } from "@/components/results/band-key";
 import { FindingList } from "@/components/results/findings";
 import { LimitsNotice, LimitsSummary } from "@/components/results/limits";
+import { RoundLink } from "@/components/round/round-link";
 import { LinkButton } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Notice } from "@/components/ui/notice";
@@ -32,9 +33,12 @@ type Scores = Map<string, LatestScore> | null;
 export function ImpactView({
   instruments,
   citations,
+  rounds,
 }: {
   instruments: InstrumentSummary[];
   citations: Citations;
+  /** Whether people can start a 360° round on this site. */
+  rounds: boolean;
 }) {
   const t = useTranslations("Impact");
   const mirror = useMirror();
@@ -137,6 +141,12 @@ export function ImpactView({
       ) : null}
 
       {hasScores && suggestions.length > 0 ? <Suggestions instruments={suggestions} /> : null}
+
+      {rounds || mirror.mode === "demo" ? (
+        <div className="mt-12">
+          <RoundLink />
+        </div>
+      ) : null}
 
       <Notice tone="brand" title={t("support.title")} className="mt-12">
         <p>{t("support.body")}</p>

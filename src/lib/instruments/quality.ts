@@ -11,6 +11,13 @@ export interface QualityReport {
   skipped: number;
 }
 
+/** Whether every answer is the same, although some statements mean the opposite of others. */
+export function hasNoVariance(instrument: InstrumentFile, answers: Answers): boolean {
+  if (!instrument.quality.flagNoVariance) return false;
+  const given = instrument.items.flatMap((item) => answers[item.id] ?? []);
+  return given.length > 1 && given.every((answer) => answer === given[0]);
+}
+
 /**
  * Advice on how much weight to give a result. Never changes a score.
  *
@@ -39,13 +46,7 @@ export function checkQuality(
   if (secondsPerItem !== null && secondsPerItem < instrument.quality.minSecondsPerItem) {
     flags.push("fast");
   }
-  if (
-    instrument.quality.flagNoVariance &&
-    given.length > 1 &&
-    given.every((answer) => answer === given[0])
-  ) {
-    flags.push("no-variance");
-  }
+  if (hasNoVariance(instrument, answers)) flags.push("no-variance");
   if (attentionMissed > 0) flags.push("attention");
   if (skipped > 0) flags.push("skipped");
 

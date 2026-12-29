@@ -15,15 +15,16 @@ Browser (all personal data lives here)          Server (Next.js)
 │ scoring engine (pure functions)   │           │   refuses placeholder items      │
 │ quality flags                     │           │                                  │
 │ safety checks on free text        │           │ 360° mirror API  ── Prisma ── DB │
-│ charts                            │ ────────► │   anonymous observer answers     │
+│ charts                            │ ────────► │   five totals per observer       │
 └───────────────────────────────────┘  360 only └──────────────────────────────────┘
 ```
 
 **Self-assessment data never reaches the server.** Answers are scored in the browser and
 the item-level answers are thrown away once scored; only scale scores are kept. The one
 feature that needs a server is the 360° mirror, because other people have to be able to
-answer. The database therefore holds observer answers only, with no names, emails, IP
-addresses or exact timestamps.
+answer. The database therefore holds what observers send and nothing else: five totals each, with
+no names, emails, IP addresses or times. Without a database that feature is off and everything
+else works.
 
 ## 2. Stack
 
@@ -46,8 +47,8 @@ data/
   instruments/demo/*.json   obviously fake questionnaires (demo mode only)
   support/regions.json      helplines per region, each with source and check date
 docs/                       this file, ethics, citations, decisions, research
-prisma/                     schema and migrations (SQLite), postgres/ (generated)
-scripts/                    norm pooling, item-text verification, purge, schema sync
+prisma/                     schema and migrations for SQLite, and in postgres/ for PostgreSQL
+scripts/                    clean-up of old rounds
 messages/en-GB.json         interface text
 src/
   app/                      routes
@@ -57,8 +58,8 @@ src/
   lib/results/ lib/impact/  reading saved scores, history, patterns of behaviour
   lib/growth/               exercises, progress, suggestions, calendar file
   lib/store/                browser data: schema, migrations, export, import, delete
-  lib/safety/               support routing, free-text checks
-  lib/mirror/               360° mirror: rules, tokens, aggregation
+  lib/support/              helplines by country, phrase check for the journal
+  lib/round/                360° mirror: rules, keys, database, API client, comparison
 tests/                      unit and integration tests
 e2e/                        Playwright tests
 ```
@@ -142,7 +143,7 @@ Unfinished text is kept there too, by form, until the person saves or clears it.
 One versioned document per mode, validated with zod on every read:
 
 ```
-mirror:live   { consent, settings, drafts, results, growth, mirrors }
+mirror:live   { consent, settings, drafts, results, growth, rounds }
 mirror:demo   the same shape, never mixed with live data
 ```
 
@@ -150,8 +151,9 @@ mirror:demo   the same shape, never mixed with live data
   tab", which uses `sessionStorage`.
 - Export is one JSON file. Import accepts that file and replaces what is there. This is how
   data moves between devices, which is why there are no accounts (`lib/store/transfer.ts`).
-- Delete removes both documents, the agreement included, and asks the server to delete any 360°
-  mirrors. If the server cannot be reached, the page says so and keeps the key needed to try again.
+- Delete removes both documents, the agreement included. It asks the server to delete an open 360°
+  round first. If the server can't be reached, nothing is deleted, because the only key to the
+  round is in the document. The page then offers to try again or to delete only what's here.
 - Nothing is written before someone agrees to it. The one exception is the country for helplines,
   which then lasts until the tab closes.
 - When the browser refuses to save, or can't read an older document, every page says so
@@ -163,18 +165,50 @@ mirror:demo   the same shape, never mixed with live data
 ## 6. 360° mirror
 
 ```
-owner's browser ── create ──► Mirror (id, hashed owner key, hashed link token, expiry)
-observer        ── answer ──► MirrorResponse (facet scores only, no metadata)
-owner's browser ── close ───► averages, only if ≥ 3 responses; then answers are deleted
+owner's browser                     server                         observer's browser
+create round ─────────────────────► Round: two hashes, end date
+  ◄── owner key, link key, last day
+/rate#<link key> ─────────────── by chat or email ───────────────► answers 20 statements,
+                                    Answer: five totals, hash ◄──── scores them itself
+                                      code to take them back ─────►
+close round (3 to 5 answers) ─────► averages, answers deleted
+  ◄── averages, saved here
+delete round ─────────────────────► nothing left
+compares with the own scores
 ```
 
-- One link, at most five answers.
-- Averages appear once, after the owner closes the round, and closing needs at least three
-  answers. Without this rule an owner could look at three answers, wait for a fourth and
-  work out what the fourth person said.
-- The owner sees how many people have answered, never who or when.
-- The owner's own scores stay in their browser. The comparison is made there.
-- Rounds expire after 30 days and are purged.
+| Request | Key in the header | What it does |
+| --- | --- | --- |
+| `POST /api/round` | none | starts a round |
+| `GET /api/round` | owner | how many have answered, and the averages once it's closed |
+| `POST /api/round/close` | owner | closes the round and returns the averages |
+| `DELETE /api/round` | owner | deletes the round with everything in it |
+| `GET /api/round/invitation` | link | open, full or ended |
+| `POST /api/round/answers` | link | adds five totals and returns the code |
+| `DELETE /api/round/answers` | code | takes the answers back |
+
+- **Form.** Observers answer the statements of `ipip-impact` with "I" changed to "This person"
+  (`observerText` in the data file). Scales, keys and the scoring function are the same.
+- **Keys.** The link carries its key behind the "#", which browsers never send, so it stays out of
+  server logs and link previews. Requests carry keys in the `Authorization` header. The database
+  holds SHA-256 hashes only. The owner's key exists in one browser.
+- **Closing.** Averages appear once, after the owner closes the round, and closing needs at least
+  three answers. Otherwise an owner could look at three answers, wait for a fourth and work out what
+  the fourth person said. Closing, averaging and deleting the answers happen in one transaction.
+  Asking again returns the same averages, in case the first reply got lost.
+- **Counting.** One conditional update counts an answer and checks the limit of five, so a sixth
+  can't slip in when two arrive at the same moment. The tests try it.
+- **Comparison.** It's made in the owner's browser. A gap counts when the others' average lies
+  outside the 95% range of the own score. The own result is the last one from before the round was
+  closed, because later answers may be shaped by what others said.
+- **End.** A round is deleted after 30 days. The app cleans up once an hour while it's in use, and
+  `npm run db:purge` does it from a scheduler.
+- **Wording changes.** A round remembers the version of the statements (`ipip-impact@1.0.0`). When
+  that changes, open rounds take no more answers, so old and new wording never share an average.
+
+There are two Prisma schemas, because a schema is tied to one kind of database. `prisma.config.ts`
+picks one by the address in `DATABASE_URL`, and a test compares the two. The generated client
+belongs to one of them, so run `npm run build` after switching.
 
 ## 7. Safety
 
@@ -193,8 +227,16 @@ owner's browser ── close ───► averages, only if ≥ 3 responses; the
 ## 8. Security
 
 - Security headers and a content security policy that only allows this origin.
-- API input is validated with zod, size-limited and rate-limited in memory.
-- Tokens are 256-bit random values. Only SHA-256 hashes are stored.
+- API input is validated with zod and limited to 2,000 bytes. Requests from other websites are
+  turned away.
+- Requests are counted in memory: 10 new rounds and 40 answers an hour from one address, 60 reads a
+  minute, and an upper limit for everyone together. Addresses are hashed with a random salt that
+  changes with every start, and forgotten when the window ends. Each server process counts for
+  itself.
+- The address comes from the last entry of `X-Forwarded-For`, which the proxy in front of the app
+  adds. Behind two proxies all visitors look like one, so the limits have to be handled there.
+- Keys are 256-bit random values, codes 80-bit. Only SHA-256 hashes are stored.
+- A failed request logs the kind of error and nothing from the request.
 - No analytics, no third-party scripts, no fonts or images from other hosts.
 - Secrets only come from environment variables. `.env` is git-ignored.
 
@@ -203,7 +245,7 @@ owner's browser ── close ───► averages, only if ≥ 3 responses; the
 | Layer | What is covered |
 | --- | --- |
 | Unit | scoring against hand-calculated examples for every instrument, norms, quality flags, change over time, store migrations, safety checks, aggregation |
-| Integration | API routes against a real SQLite database |
+| Integration | API routes against a real SQLite database, and against PostgreSQL when `TEST_DATABASE_URL` is set |
 | End to end | consent gate, taking a questionnaire, results, history, growth, export, delete, 360° round, demo mode, keyboard-only use |
 | Accessibility | axe on every page, in light and dark themes, at phone and desktop widths |
 

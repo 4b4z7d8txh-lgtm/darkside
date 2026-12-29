@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { ImpactView } from "@/components/impact/impact-view";
 import { Container, PageHeader } from "@/components/ui/page";
 import { getCitations, getSummaries } from "@/lib/instruments/registry";
+import { roundsAvailable } from "@/lib/round/form";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Impact");
@@ -17,6 +18,7 @@ export default async function ImpactPage() {
       <ImpactView
         instruments={[...getSummaries("live"), ...getSummaries("demo")]}
         citations={getCitations()}
+        rounds={roundsAvailable()}
       />
     </Container>
   );

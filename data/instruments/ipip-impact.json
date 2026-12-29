@@ -26,6 +26,12 @@
   },
   "instructions": "How well does each statement describe you as you are now? Answer for how you usually are, not how you would like to be.",
   "instructionsSource": "own-wording",
+  "observer": {
+    "name": "How this person treats people",
+    "instructions": "How well does each statement describe this person? Think of how they usually are, not how they would like to be.",
+    "method": "simms-2010",
+    "note": "“I” became “this person” and the grammar was adjusted. Nothing else was changed. Researchers often build observer forms this way, but nobody has tested this exact form."
+  },
   "responseScale": {
     "min": 1,
     "max": 5,
@@ -39,120 +45,140 @@
       "id": "ipip-9",
       "number": 9,
       "text": "I use others for my own ends.",
+      "observerText": "This person uses others for their own ends.",
       "reverse": true
     },
     {
       "id": "ipip-14",
       "number": 14,
       "text": "I love to help others.",
+      "observerText": "This person loves to help others.",
       "reverse": false
     },
     {
       "id": "ipip-19",
       "number": 19,
       "text": "I love a good fight.",
+      "observerText": "This person loves a good fight.",
       "reverse": true
     },
     {
       "id": "ipip-24",
       "number": 24,
       "text": "I believe that I am better than others.",
+      "observerText": "This person believes that they are better than others.",
       "reverse": true
     },
     {
       "id": "ipip-29",
       "number": 29,
       "text": "I sympathize with the homeless.",
+      "observerText": "This person sympathizes with the homeless.",
       "reverse": false
     },
     {
       "id": "ipip-39",
       "number": 39,
       "text": "I cheat to get ahead.",
+      "observerText": "This person cheats to get ahead.",
       "reverse": true
     },
     {
       "id": "ipip-44",
       "number": 44,
       "text": "I am concerned about others.",
+      "observerText": "This person is concerned about others.",
       "reverse": false
     },
     {
       "id": "ipip-49",
       "number": 49,
       "text": "I yell at people.",
+      "observerText": "This person yells at people.",
       "reverse": true
     },
     {
       "id": "ipip-54",
       "number": 54,
       "text": "I think highly of myself.",
+      "observerText": "This person thinks highly of themselves.",
       "reverse": true
     },
     {
       "id": "ipip-59",
       "number": 59,
       "text": "I feel sympathy for those who are worse off than myself.",
+      "observerText": "This person feels sympathy for those who are worse off than themselves.",
       "reverse": false
     },
     {
       "id": "ipip-69",
       "number": 69,
       "text": "I take advantage of others.",
+      "observerText": "This person takes advantage of others.",
       "reverse": true
     },
     {
       "id": "ipip-74",
       "number": 74,
       "text": "I am indifferent to the feelings of others.",
+      "observerText": "This person is indifferent to the feelings of others.",
       "reverse": true
     },
     {
       "id": "ipip-79",
       "number": 79,
       "text": "I insult people.",
+      "observerText": "This person insults people.",
       "reverse": true
     },
     {
       "id": "ipip-84",
       "number": 84,
       "text": "I have a high opinion of myself.",
+      "observerText": "This person has a high opinion of themselves.",
       "reverse": true
     },
     {
       "id": "ipip-89",
       "number": 89,
       "text": "I am not interested in other people’s problems.",
+      "observerText": "This person is not interested in other people’s problems.",
       "reverse": true
     },
     {
       "id": "ipip-99",
       "number": 99,
       "text": "I obstruct others’ plans.",
+      "observerText": "This person obstructs others’ plans.",
       "reverse": true
     },
     {
       "id": "ipip-104",
       "number": 104,
       "text": "I take no time for others.",
+      "observerText": "This person takes no time for others.",
       "reverse": true
     },
     {
       "id": "ipip-109",
       "number": 109,
       "text": "I get back at others.",
+      "observerText": "This person gets back at others.",
       "reverse": true
     },
     {
       "id": "ipip-114",
       "number": 114,
       "text": "I boast about my virtues.",
+      "observerText": "This person boasts about their virtues.",
       "reverse": true
     },
     {
       "id": "ipip-119",
       "number": 119,
       "text": "I try not to think about the needy.",
+      "observerText": "This person tries not to think about the needy.",
       "reverse": true
     }
   ],

@@ -26,7 +26,8 @@
     "support": "Support",
     "methods": "Methods and sources",
     "professionalHelp": "Professional help",
-    "privacy": "Privacy and your data"
+    "privacy": "Privacy and your data",
+    "round": "360° mirror"
   },
   "Home": {
     "title": "Self-reflection on dark personality traits",
@@ -631,6 +632,7 @@
       "format": "Format",
       "formatBody": "{count} statements, {reverse, plural, =0 {none} other {#}} of them worded the other way round. Answers run from {min} ({minLabel}) to {max} ({maxLabel}). A score is the {method, select, sum {sum} other {average}} of the answers.",
       "wording": "Where the wording comes from",
+      "observer": "Wording for other people",
       "retest": "Taking it twice",
       "retestBody": "Scores {interval} apart correlated at {value}.",
       "limits": "Limits",
@@ -706,6 +708,7 @@
   "Privacy": {
     "title": "Privacy and your data",
     "intro": "No accounts, no cookies, no trackers. What you answer and write stays in this browser.",
+    "introRound": "No accounts, no cookies, no trackers. What you say about yourself stays in this browser. Only the 360° mirror uses our server.",
     "yours": {
       "title": "Saved in this browser",
       "nothing": "Nothing you’ve answered or written is saved here.",
@@ -718,7 +721,8 @@
         "entries": "{count, plural, one {# journal entry} other {# journal entries}}",
         "experiments": "{count, plural, one {# experiment} other {# experiments}}",
         "checkIns": "{count, plural, one {# check-in} other {# check-ins}}",
-        "unsaved": "some unfinished text"
+        "unsaved": "some unfinished text",
+        "rounds": "{count, plural, one {# round of the 360° mirror} other {# rounds of the 360° mirror}}"
       },
       "download": "Download my data",
       "downloaded": "Your data is in the file {name}. Anyone who opens it can read it, so keep it somewhere safe.",
@@ -736,10 +740,10 @@
       },
       "delete": "Delete everything",
       "deleteTitle": "Delete everything in this browser?",
-      "deleteBody": "Your results, journal, check-ins and settings will be gone for good. It also takes back your agreement to save them. Download your data first if you want to keep it.",
+      "deleteBody": "Your results, journal, check-ins and settings will be gone for good, and it takes back your agreement to save them. Download your data first if you want to keep it.",
       "deleteConfirm": "Delete everything",
       "deleteCancel": "Keep my data",
-      "deleted": "Everything is deleted from this browser.",
+      "deleted": "Everything is deleted.",
       "keep": {
         "title": "How long this browser keeps it",
         "device": {
@@ -751,7 +755,13 @@
           "hint": "Best on a shared device. Everything is gone when the tab closes."
         }
       },
-      "agreed": "You agreed to saving on {date}. Deleting everything takes that back."
+      "agreed": "You agreed to saving on {date}. Deleting everything takes that back.",
+      "deleting": "Deleting…",
+      "serverLeft": "We couldn’t reach the server, so your open 360° round is still there and nothing has been deleted. Try again, or delete only what’s in this browser. The round on the server then ends by itself on {date}.",
+      "tryAgain": "Try again",
+      "deleteLocal": "Delete only this browser’s data",
+      "replaceRound": "Your open 360° round stays.",
+      "deleteRound": "Your open 360° round and the answers in it will be deleted on our server too."
     },
     "saved": {
       "title": "What is saved, and for how long",
@@ -780,9 +790,30 @@
       "title": "Who else could read it",
       "body": "Anyone who uses this browser could open Mirror and read what’s saved, because there’s no password. On a shared device, choose “Until I close this tab” or use a private window."
     },
+    "round": {
+      "title": "The 360° mirror",
+      "body": "When you ask other people about yourself, their answers have to meet somewhere. That’s the only thing our server stores.",
+      "round": {
+        "what": "A round",
+        "long": "The day it ends, how many people have answered, and scrambled keys. Your own key is only in your browser. It’s all deleted when you close or delete the round, and after {days} days at the latest."
+      },
+      "answers": {
+        "what": "Answers from other people",
+        "long": "Five totals for each person, without a name, an address or the time. They’re deleted the moment the round is closed."
+      },
+      "averages": {
+        "what": "Averages",
+        "long": "Sent to the person who asked, and then only in that person’s browser."
+      },
+      "requests": {
+        "what": "Requests",
+        "long": "To stop floods of requests, the server counts them for up to an hour. For that it holds a scrambled form of internet addresses in memory, never on disk."
+      },
+      "takeBack": "If you answered about someone else, you can <link>take your answers back</link> with your code until the round is closed. Without the code we can’t tell which answers are yours."
+    },
     "server": {
       "title": "What the server sees",
-      "sees": "Your browser asks our server for each page. As with any website, the server sees your internet address and which page you open, for example which questionnaire. It never gets your answers, scores or writing. Mirror keeps no record of visits, but the company that hosts it may keep access logs for a short time.",
+      "sees": "Your browser asks our server for each page. As with any website, the server sees your internet address and which page you open, for example which questionnaire. It never gets your scores, your writing or your answers about yourself. Mirror keeps no record of visits, but the company that hosts it may keep access logs for a short time.",
       "never": "There are no adverts and no visitor statistics, and nothing is sold or passed on. Fonts and scripts come from this site, so no other company learns that you were here."
     },
     "rights": {
@@ -810,5 +841,198 @@
       }
     },
     "link": "Download or delete your data"
+  },
+  "Round": {
+    "title": "360° mirror",
+    "intro": "Ask three to five people how you treat others. Then compare their average with your own answers.",
+    "off": {
+      "title": "Not available on this site",
+      "body": "The 360° mirror needs a database, and this copy of Mirror runs without one. Everything else works."
+    },
+    "how": {
+      "title": "How a round works",
+      "own": "You rate yourself on {count} statements.",
+      "send": "You send a link to people who know you well. They rate the same statements about you, which takes about {minutes} minutes.",
+      "close": "Once {min} people have answered, you can close the round. You see one average for each of {scales} habits, and their answers are deleted."
+    },
+    "own": {
+      "title": "Rate yourself first",
+      "body": "You need your own answers to compare with. They stay in this browser.",
+      "action": "Rate yourself",
+      "done": "You rated yourself on {date}."
+    },
+    "start": {
+      "title": "Start a round",
+      "titleAgain": "Start another round",
+      "who": "Ask adults who know you well and can say no without worrying. Don’t ask your children, people who work for you or anyone who may be afraid of you.",
+      "server": "This is the only part of Mirror that uses our server. For each person it keeps five totals, without a name, an address or the time. All of it is deleted when you close or delete the round, and after {days} days at the latest. <link>More about your data</link>",
+      "promise": "I’ll only ask adults who can freely say no, and I won’t try to find out who said what.",
+      "promiseError": "Tick this box if you agree. A round only works if people can trust you with it.",
+      "action": "Create the link",
+      "working": "Creating the link…",
+      "tabOnly": "This browser forgets everything when you close this tab, and the key to your round with it. Either <link>keep your data on this device</link> or leave the tab open until you’ve closed the round."
+    },
+    "demo": {
+      "title": "No links in the demo",
+      "body": "You can’t ask real people from the demo.",
+      "madeUp": "The people and numbers below are made up."
+    },
+    "open": {
+      "title": "Your open round",
+      "answered": "{answered, plural, =0 {Nobody has answered yet.} one {One person has answered.} other {# people have answered.}}",
+      "room": "{left, plural, =0 {That’s as many as a round takes.} one {There’s room for one more.} other {There’s room for # more.}}",
+      "until": "People can answer until {date}. After that day the round and its answers are deleted, even if you haven’t closed it.",
+      "check": "Check for new answers",
+      "checking": "Checking…",
+      "messageLabel": "Message to send",
+      "message": "Hi, I’d like to find out how I treat people. Would you rate {count} statements about me? It takes about {minutes} minutes, and it’s fine to say no. I only get to see averages.",
+      "copyMessage": "Copy the message",
+      "copyLink": "Copy only the link",
+      "copied": "Copied. Now paste it into a chat or an email.",
+      "copyFailed": "This browser won’t copy it. Please select the text and copy it yourself.",
+      "wait": "You can close the round once {min} people have answered. An average of one or two would give away what they said.",
+      "close": "Close the round",
+      "closeTitle": "Close the round now?",
+      "closeBody": "Nobody can answer after that. You’ll see the averages, and the answers behind them are deleted for good.",
+      "closeConfirm": "Close it and see the averages",
+      "closeCancel": "Keep it open",
+      "delete": "Delete the round",
+      "deleteTitle": "Delete this round?",
+      "deleteBody": "The link stops working and all answers are deleted. You won’t see an average.",
+      "deleteConfirm": "Delete the round",
+      "deleteCancel": "Keep the round"
+    },
+    "ended": {
+      "title": "Your round is over",
+      "body": "Its last day has passed, or it was closed in another browser. The answers are deleted."
+    },
+    "result": {
+      "title": "How others see you",
+      "from": "Average of {count} people, {date}",
+      "rough": "Your scores come from your own answers on one day, and the averages from a few people you chose. Read both as a rough guide, not as a verdict. <link>More about the limits</link>",
+      "allClose": "Others see you much as you see yourself. No gap is larger than the margin of error of your own scores.",
+      "lower": "Others rate you lower than you rate yourself on {habits}.",
+      "higher": "Others rate you higher than you rate yourself on {habits}.",
+      "rest": "The other gaps are within the margin of error of your own scores.",
+      "others": "Others’ average",
+      "scores": "You {own}, others {others}, on a scale from {min} to {max}.",
+      "gap": {
+        "higher": "Others rate you higher.",
+        "lower": "Others rate you lower.",
+        "close": "The gap is within the margin of error of your own score."
+      },
+      "noOthers": "Fewer than {min} people could judge this, so there’s no average. You gave yourself {own}.",
+      "noOwn": "Others gave you {others}. You have no score of your own here.",
+      "neither": "There’s no average and no score of your own here.",
+      "questions": "Questions to think about",
+      "questionLower": "What might people have noticed that you didn’t?",
+      "questionLower2": "What were you trying to do in such moments, and how could it have looked to them?",
+      "questionHigher": "What do people value in you that you tend to play down?",
+      "questionSurprise": "Which result surprised you most?",
+      "questionNext": "What would you like them to notice a month from now?",
+      "limits": "Keep in mind",
+      "limitSelf": "Your own scores show how you saw yourself on one day. Most of us see ourselves a bit too kindly or too harshly.",
+      "limitSmall": "Three to five people are a small group. One of them can move an average a lot.",
+      "limitChosen": "You chose who to ask. Friends may be kinder than others would be, and some people hold back.",
+      "limitRight": "A gap shows that views differ. It doesn’t show who’s right.",
+      "limitRange": "Only your own scores have a margin of error. Nobody has published one for the others’ average.",
+      "limitWording": "In the statements for others, “I” became “this person”. Researchers often do that, but nobody has tested this exact form.",
+      "next": "What to do next",
+      "thanks": "Thank everyone, and leave it at that. Asking who said what would break your promise.",
+      "sting": "Results like these can sting. If they do, start with “<link>{exercise}</link>”.",
+      "toGrowth": "Choose an exercise",
+      "studies": "What studies say about such gaps",
+      "delete": "Delete this result",
+      "deleteTitle": "Delete this result?",
+      "deleteBody": "The averages will be gone for good. There’s no copy anywhere else.",
+      "deleteConfirm": "Delete it",
+      "deleteCancel": "Keep it",
+      "earlier": "Round closed on {date}",
+      "earlierTitle": "Earlier rounds"
+    },
+    "problem": {
+      "offline": "We couldn’t reach the server. Check your connection and try again.",
+      "slow-down": "There were too many requests from your network. Please try again in an hour.",
+      "failed": "Something went wrong on our side. Please try again later.",
+      "off": "The 360° mirror isn’t available on this site right now."
+    },
+    "link": {
+      "title": "Ask people who know you",
+      "body": "Your own answers show one side. With the 360° mirror, three to five people who know you rate how you treat others, without giving their names.",
+      "action": "Open the 360° mirror"
+    },
+    "deleted": {
+      "round": "The round and its answers are deleted.",
+      "result": "The result is deleted."
+    }
+  },
+  "Rate": {
+    "title": "How do you see this person?",
+    "description": "Rate how someone you know treats people. Answering is up to you.",
+    "intro": "Someone you know would like to find out how they treat others, and sent you this link.",
+    "who": "We don’t know who it is, so every statement says “this person”. If you’re not sure who sent it, ask them before you answer.",
+    "checking": "Checking the link…",
+    "before": {
+      "title": "Before you start",
+      "free": "It’s up to you. If you’d rather not answer, close the page. Nobody is told.",
+      "averages": "The person sees averages, and only if at least {min} people answer. Mirror never shows them your answers.",
+      "guess": "With so few people they may still guess, and someone determined could work it out. Only say what you could live with them knowing.",
+      "stored": "Our server keeps five totals, without your name, your address or the time. They’re deleted when the round closes, after {days} days at the latest.",
+      "length": "There are {count} statements, and they take about {minutes} minutes. You can skip any you can’t judge."
+    },
+    "safetyTitle": "If this person scares or hurts you",
+    "safety": "You don’t owe them an answer. You can <link>talk to someone in confidence</link> instead.",
+    "agree": "I’m 18 or older, and I’m answering because I want to.",
+    "agreeError": "Tick this box if that’s true. If it isn’t, please close the page.",
+    "start": "Start answering",
+    "unsent": "Nothing is sent until the end. If you close the page before that, your answers are gone.",
+    "send": "Send my answers",
+    "sending": "Sending your answers…",
+    "back": "Go back to the statements",
+    "retry": "Try again",
+    "same": {
+      "title": "All your answers are the same",
+      "body": "Some statements mean the opposite of others, so people rarely intend that.",
+      "send": "Send them anyway"
+    },
+    "nothing": {
+      "title": "There’s nothing to add up yet",
+      "body": "Every habit has a statement you skipped. We can only add up a habit when all its statements are answered."
+    },
+    "notSent": "Your answers weren’t sent",
+    "done": {
+      "title": "Thank you, your answers are in",
+      "body": "The person only sees that one more person has answered. You can close this page now.",
+      "changeTitle": "If you change your mind",
+      "changeBody": "You can take your answers back until the round is closed. To do that later, open the link again and enter this code:",
+      "copy": "Copy the code",
+      "copied": "Copied.",
+      "takeBack": "Take back my answers"
+    },
+    "takenBack": {
+      "title": "Your answers are deleted",
+      "body": "The person can’t see that you took them back, only how many people have answered so far."
+    },
+    "full": {
+      "title": "This round is full",
+      "body": "Five people have already answered, and a round doesn’t take more. Thank you anyway."
+    },
+    "ended": {
+      "title": "This round is over",
+      "body": "The link doesn’t take answers any more. If you answered earlier, your answers are already deleted."
+    },
+    "incomplete": {
+      "title": "This link isn’t complete",
+      "body": "Part of it is missing. Please ask for it again, or copy the whole link into the address bar."
+    },
+    "code": {
+      "title": "Take back answers you sent earlier",
+      "label": "Your code",
+      "hint": "16 letters and digits, such as 7K2M-XQ94-D0TR-5HBV",
+      "action": "Delete my answers",
+      "working": "Deleting your answers…",
+      "invalid": "That isn’t a whole code. It has 16 letters and digits.",
+      "unknown": "We found no answers for this code. Check it for typing mistakes. If it’s right, the round is over and your answers are already deleted."
+    }
   }
 }

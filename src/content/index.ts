@@ -17,6 +17,7 @@ import {
   scaleNotes as scaleNotesEnGb,
   type PatternText,
 } from "./en-GB/impact";
+import { roundFindings as roundFindingsEnGb } from "./en-GB/round";
 
 /**
  * Long-form text by language. English is the only one so far. To add another, translate the
@@ -31,6 +32,11 @@ export function getConstruct(id: string): ConstructText {
 /** What research says about a questionnaire as a whole. */
 export function getInstrumentFindings(instrumentId: string): Finding[] {
   return instrumentFindingsEnGb[instrumentId] ?? [];
+}
+
+/** What research says about how others see someone. */
+export function getRoundFindings(): Finding[] {
+  return roundFindingsEnGb;
 }
 
 export function getPattern(pattern: Pattern): PatternText {

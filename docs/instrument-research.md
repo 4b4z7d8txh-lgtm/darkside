@@ -112,6 +112,28 @@ The page needed evidence that these behaviours matter to other people. We used o
 
 Most of these studies are correlational. They don’t show that one person’s behaviour caused another’s symptoms, and the page doesn’t claim that.
 
+## The 360° mirror: asking other people
+
+The person rates themselves on the 20 IPIP statements above, and three to five people who know them answer the same statements about them.
+
+**Why the same statements.** A gap only means something when both sides answer the same question. The other choice was a separate questionnaire for observers, but then a gap could come from different wording. Writing statements of our own was ruled out from the start.
+
+**Is it all right to turn “I” into “this person”?** Simms et al. (2010, read in full) call this the most common way to build an observer form. They compared it with asking observers to guess how the person sees themselves, using 303 pairs of friends. It works well for things others can watch, and how someone treats people is exactly that. The five scales are about behaviour, with one exception: some modesty statements are about self-image. They’re worded as what the person thinks or says about themselves, so an observer can still answer.
+
+**What we changed.** “I” became “this person” and the verb was adjusted, by one fixed rule that a test checks. Scales, reverse-keyed statements and scoring are the same. Nobody has tested this exact form, there are no averages for it, and we found no page on ipip.ori.org about rewording. The app says so and shows no comparison group for other people’s ratings.
+
+**What to expect from gaps.**
+
+| Finding | Source | How we know |
+| --- | --- | --- |
+| Friends’ ratings and self-ratings correlated at .40 on average for the Big Five, and at .29 for strongly judgemental words. | Simms et al., 2010 | full text |
+| Self-ratings and ratings by people who know someone have nearly the same average (δ = −.038; 152 samples, 33,033 people). Strangers are more critical. | Kim, Di Domenico & Connelly, 2019 | search excerpt |
+| The closer the relationship, the more accurate the ratings (263 samples). | Connelly & Ones, 2010 | search excerpt |
+| After feedback from several others at work, people improved only a little (24 studies). Setting goals and acting on them seems to matter. | Smither, London & Reilly, 2005 | search excerpt |
+| For dark traits, self and observer ratings correlate at .41 (Machiavellianism), .44 (narcissism) and .47 (psychopathy) in 24 studies. | Rico-Bordera et al., 2025 | search excerpt |
+
+**Why there’s no 360° version of the dark trait questionnaires.** Many of their statements are about thoughts and motives, which others can’t see. Asking friends to rate someone’s “dark side” would also invite the labels this app wants to avoid.
+
 ## Custom questions
 
 This module has none. Everything it shows comes from a published scale. The weekly check-in in the growth program has a few questions of its own. They’re marked “experimental, unvalidated”, and they never touch a questionnaire result.

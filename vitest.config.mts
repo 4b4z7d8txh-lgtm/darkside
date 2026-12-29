@@ -11,6 +11,8 @@ export default defineConfig({
     },
   },
   test: {
+    // On PostgreSQL the files share one database, so they have to take turns.
+    fileParallelism: !process.env.TEST_DATABASE_URL,
     environment: "node",
     include: ["tests/**/*.test.{ts,tsx}"],
   },

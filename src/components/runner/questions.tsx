@@ -3,7 +3,7 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { buildPrompts, paginate } from "@/lib/instruments/order";
 import type { InstrumentFile } from "@/lib/instruments/schema";
@@ -17,11 +17,16 @@ const PAGE_SIZE = 6;
 export function Questions({
   instrument,
   draft,
+  finishLabel,
+  footer,
   onChange,
   onFinish,
 }: {
   instrument: InstrumentFile;
   draft: Draft;
+  /** What the last button says and what stands below it, when answers aren't kept as a draft. */
+  finishLabel?: string;
+  footer?: ReactNode;
   onChange: (draft: Draft) => void;
   onFinish: (draft: Draft) => void;
 }) {
@@ -157,19 +162,20 @@ export function Questions({
           <span />
         )}
         <Button onClick={onNext}>
-          {isLast ? t("finish") : t("next")}
+          {isLast ? (finishLabel ?? t("finish")) : t("next")}
           {isLast ? null : <ArrowRight aria-hidden="true" />}
         </Button>
       </div>
 
       <p className="mt-8 text-muted">
-        {t.rich("saved", {
-          link: (chunks) => (
-            <Link href="/assess" className="link">
-              {chunks}
-            </Link>
-          ),
-        })}
+        {footer ??
+          t.rich("saved", {
+            link: (chunks) => (
+              <Link href="/assess" className="link">
+                {chunks}
+              </Link>
+            ),
+          })}
       </p>
     </div>
   );

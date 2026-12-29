@@ -22,7 +22,8 @@ export default defineConfig({
     { name: "phone", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
-    command: `npm run build && npm run start -- --port ${port}`,
+    command: `npm run build && npm run db:migrate && npm run start -- --port ${port}`,
+    env: { DATABASE_URL: process.env.DATABASE_URL ?? "file:./e2e.db" },
     url: `http://localhost:${port}`,
     reuseExistingServer: !process.env.CI,
     timeout: 240_000,
